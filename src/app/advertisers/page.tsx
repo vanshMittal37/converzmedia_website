@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, ShieldCheck } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PageTheme } from "@/components/page-theme";
 import { AdvertiserInquiryForm } from "@/components/advertiser-inquiry-form";
-import { ReportingMockup } from "@/components/home/reporting-mockup";
+import { AnimatedReportingChart } from "@/components/home/animated-reporting-chart";
 import {
-  CTABand,
-  FAQAccordion,
-  FeatureCard,
-  Reveal,
-  Section,
-  SectionHeading,
-  StepCard,
-} from "@/components/sections";
+  FloatingGlassCard,
+  GradientBlobs,
+  HorizontalScroll,
+  MagneticButton,
+  ParallaxImage,
+  RevealText,
+  StickyStory,
+  TiltCard,
+} from "@/components/motion/index";
+import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { getAdvertisersPageContent, getAllVerticals, getSiteContent } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
@@ -27,6 +31,13 @@ export function generateMetadata(): Metadata {
     ogImage: page.seo.ogImage,
   });
 }
+
+const ONBOARD_IMAGES = [
+  "/media/team-collab.jpg",
+  "/media/hero-services.jpg",
+  "/media/hero-home.jpg",
+  "/media/hero-advertisers.jpg",
+];
 
 export default async function AdvertisersPage({
   searchParams,
@@ -44,236 +55,401 @@ export default async function AdvertisersPage({
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || undefined;
 
   return (
-    <>
-      <PageHero
-        eyebrow={page.hero.eyebrow}
-        title={page.hero.title}
-        subtitle={page.hero.subtitle}
-        primaryButton={page.hero.primaryButton}
-        secondaryButton={page.hero.secondaryButton}
-        breadcrumbs={[
-          { name: site.ui.breadcrumbHome, path: "/" },
-          { name: page.hero.eyebrow, path: "/advertisers" },
-        ]}
-      />
+    <PageTheme theme={page.theme ?? "advertisers"}>
+      {/* 1. FULL-BLEED PHOTO HERO: Deep Navy -> Blue + Amber accents */}
+      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+        <ParallaxImage
+          src="/media/hero-advertisers.jpg"
+          alt="Executive strategy room representing US CPL advertisers"
+          priority
+          className="absolute inset-0"
+          imageClassName="opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(125deg, rgba(11,27,63,0.95) 0%, rgba(30,58,138,0.82) 55%, rgba(37,99,235,0.68) 100%)",
+          }}
+        />
+        <GradientBlobs />
+        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
 
-      {/* 6 Benefits */}
-      <Section variant="white">
-        <Reveal>
-          <SectionHeading
-            eyebrow={page.benefits.eyebrow}
-            title={page.benefits.title}
-          />
-        </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {page.benefits.items.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 0.04}>
-              <FeatureCard
-                icon={item.icon}
-                title={item.title}
-                description={item.description}
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
+            <Breadcrumbs
+              items={[
+                { name: site.ui.breadcrumbHome, path: "/" },
+                { name: page.hero.eyebrow, path: "/advertisers" },
+              ]}
+            />
+          </div>
+
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FCD34D] backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#F59E0B]" aria-hidden="true" />
+                {page.hero.eyebrow}
+              </span>
+
+              <RevealText
+                as="h1"
+                text={page.hero.title}
+                highlightPhrase="Verified, High-Intent"
+                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+                highlightClassName="bg-gradient-to-r from-[#FCD34D] via-[#FFFFFF] to-[#38BDF8] bg-clip-text text-transparent"
               />
-            </Reveal>
-          ))}
-        </div>
-      </Section>
 
-      {/* What You Can Buy (Per Vertical w/ Color Pills) */}
-      <Section variant="slate">
-        <Reveal>
-          <SectionHeading
-            eyebrow={page.whatYouCanBuy.eyebrow}
-            title={page.whatYouCanBuy.title}
-            subtext={page.whatYouCanBuy.subtitle}
-          />
-        </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {page.whatYouCanBuy.items.map((item, idx) => {
-            const v = verticalMap.get(item.verticalSlug);
-            const color = v?.color ?? "#2563EB";
+              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
+                {page.hero.subtitle}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <MagneticButton href={page.hero.primaryButton.href} variant="amber">
+                  {page.hero.primaryButton.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </MagneticButton>
+                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
+                  {page.hero.secondaryButton.label}
+                </MagneticButton>
+              </div>
+            </div>
+
+            <div className="space-y-3 lg:col-span-5">
+              <FloatingGlassCard
+                label="Verified US CPL Leads"
+                sublabel="Filtered to your buyer spec"
+                icon="shield"
+                delay={0}
+              />
+              <FloatingGlassCard
+                label="Real-Time CRM Post"
+                sublabel="API, webhook & ping-post"
+                icon="zap"
+                delay={0.8}
+                className="sm:ml-6"
+              />
+              <FloatingGlassCard
+                label="Sub-ID Transparency"
+                sublabel="Full source-level visibility"
+                icon="check"
+                delay={1.6}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. WHITE: Asymmetric 6-Benefit Bento Grid */}
+      <Section variant="white">
+        <SectionHeading eyebrow={page.benefits.eyebrow} title={page.benefits.title} />
+        <div className="mt-12 grid gap-5 md:grid-cols-12">
+          {page.benefits.items.map((item, idx) => {
+            const Icon = getIcon(item.icon);
+            const span = idx === 0 || idx === 3 ? "md:col-span-6 lg:col-span-5" : "md:col-span-6 lg:col-span-3.5";
+            const gridSpan =
+              idx === 0
+                ? "lg:col-span-5"
+                : idx === 1
+                  ? "lg:col-span-4"
+                  : idx === 2
+                    ? "lg:col-span-3"
+                    : idx === 3
+                      ? "lg:col-span-4"
+                      : idx === 4
+                        ? "lg:col-span-4"
+                        : "lg:col-span-4";
             return (
-              <Reveal key={item.verticalSlug} delay={idx * 0.04}>
-                <div className="flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
-                  <Link
-                    href={`/verticals/${item.verticalSlug}`}
-                    className="inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-bold"
-                    style={{
-                      backgroundColor: hexToRgba(color, 0.12),
-                      color,
-                    }}
-                  >
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: color }}
-                      aria-hidden="true"
-                    />
-                    {v?.shortName ?? item.verticalSlug}
-                  </Link>
-                  <h3 className="mt-4 font-heading text-base font-bold text-[#0B1B3F]">
-                    {item.leadType}
-                  </h3>
-                  <ul className="mt-3 flex-1 space-y-1.5">
-                    {item.filters.map((filter) => (
-                      <li key={filter} className="text-xs leading-5 text-[#475569]">
-                        • {filter}
-                      </li>
-                    ))}
-                  </ul>
+              <TiltCard
+                key={item.title}
+                className={`rounded-3xl border p-7 shadow-sm ${
+                  idx === 0
+                    ? "border-[#FDE68A] bg-[#FFFBEB] md:col-span-6"
+                    : "border-[#E2E8F0] bg-[#F8FAFC] md:col-span-6"
+                } ${gridSpan} ${span ? "" : ""}`}
+              >
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                    idx === 0 ? "bg-[#F59E0B] text-[#0B1B3F]" : "theme-icon-chip"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-              </Reveal>
+                <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
+              </TiltCard>
             );
           })}
         </div>
       </Section>
 
-      {/* 4-Step Onboarding */}
-      <Section variant="tinted">
-        <Reveal>
+      {/* 3. SOFT TINTED: HorizontalScroll Vertical Filter Cards */}
+      <section className="overflow-hidden border-y border-[#DBEAFE] bg-[#EFF6FF] py-20">
+        <div className="mx-auto mb-10 max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow={page.onboarding.eyebrow}
-            title={page.onboarding.title}
-            align="center"
+            eyebrow={page.whatYouCanBuy.eyebrow}
+            title={page.whatYouCanBuy.title}
+            subtext={page.whatYouCanBuy.subtitle}
           />
-        </Reveal>
-        <div className="relative mt-14">
-          <div
-            className="process-connector-line pointer-events-none absolute left-[12%] right-[12%] top-11 hidden h-1 rounded-full opacity-75 lg:block"
-            aria-hidden="true"
-          />
-          <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {page.onboarding.steps.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.05}>
-                <StepCard
-                  number={step.number}
-                  title={step.title}
-                  description={step.description}
-                />
-              </Reveal>
-            ))}
-          </div>
         </div>
-      </Section>
 
-      {/* Lead Quality Guarantee / Returns Policy */}
-      <Section variant="white" size="sm">
-        <Reveal>
-          <div className="rounded-3xl border border-[#BFDBFE] bg-[#EFF6FF] p-8 sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563EB] text-white">
-                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+        <HorizontalScroll className="px-4 sm:px-6 lg:px-8">
+          {page.whatYouCanBuy.items.map((item) => {
+            const v = verticalMap.get(item.verticalSlug);
+            const color = v?.color ?? "#2563EB";
+            const Icon = getIcon(v?.icon ?? "ShieldCheck");
+            return (
+              <Link
+                key={item.verticalSlug}
+                href={`/verticals/${item.verticalSlug}`}
+                className="card-tilt flex w-[270px] shrink-0 snap-start flex-col rounded-3xl border bg-white p-6 shadow-md sm:w-[290px]"
+                style={{ borderTop: `4px solid ${color}`, borderColor: hexToRgba(color, 0.25) }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="flex h-10 w-10 items-center justify-center rounded-xl"
+                    style={{ backgroundColor: hexToRgba(color, 0.14), color }}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span
+                    className="rounded-full px-3 py-1 text-[11px] font-bold"
+                    style={{ backgroundColor: hexToRgba(color, 0.12), color }}
+                  >
+                    {v?.shortName ?? item.verticalSlug}
+                  </span>
                 </div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                  {page.guarantee.eyebrow}
-                </p>
-                <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0B1B3F] sm:text-3xl">
-                  {page.guarantee.title}
-                </h2>
-              </div>
-              <div className="lg:col-span-7">
-                <p className="text-base leading-7 text-[#334155]">{page.guarantee.description}</p>
-                <ul className="mt-5 space-y-2.5">
-                  {page.guarantee.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2.5 text-sm font-medium text-[#0B1B3F]">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                      <span>{pt}</span>
+                <h3 className="mt-5 font-heading text-lg font-extrabold text-[#0B1B3F]">
+                  {item.leadType}
+                </h3>
+                <ul className="mt-3 flex-1 space-y-2">
+                  {item.filters.map((f) => (
+                    <li key={f} className="flex items-center gap-2 text-xs font-medium text-[#475569]">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: color }}
+                        aria-hidden="true"
+                      />
+                      {f}
                     </li>
                   ))}
                 </ul>
+                <span
+                  className="mt-5 inline-flex items-center gap-1 text-xs font-bold"
+                  style={{ color }}
+                >
+                  Explore vertical <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            );
+          })}
+        </HorizontalScroll>
+      </section>
+
+      {/* 4. WHITE: StickyStory + DrawLine Onboarding */}
+      <Section variant="white">
+        <SectionHeading
+          eyebrow={page.onboarding.eyebrow}
+          title={page.onboarding.title}
+          className="mb-14"
+        />
+        <StickyStory
+          steps={page.onboarding.steps.map((s, idx) => ({
+            number: s.number,
+            title: s.title,
+            description: s.description,
+            image: ONBOARD_IMAGES[idx % ONBOARD_IMAGES.length] ?? "/media/team-collab.jpg",
+            imageAlt: `${s.title} — Advertiser onboarding`,
+          }))}
+        />
+      </Section>
+
+      {/* 5. Split Guarantee Photo Band */}
+      <Section variant="slate" size="sm">
+        <div className="overflow-hidden rounded-3xl border border-[#BFDBFE] bg-white shadow-xl">
+          <div className="grid items-stretch lg:grid-cols-12">
+            <div className="p-8 sm:p-10 lg:col-span-7">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#F59E0B] text-[#0B1B3F]">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+                {page.guarantee.eyebrow}
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0B1B3F] sm:text-3xl">
+                {page.guarantee.title}
+              </h2>
+              <p className="mt-3 text-base leading-7 text-[#475569]">
+                {page.guarantee.description}
+              </p>
+              <ul className="mt-5 space-y-2.5">
+                {page.guarantee.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5 text-sm font-medium text-[#0B1B3F]">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" aria-hidden="true" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-        </Reveal>
-      </Section>
-
-      {/* Tracking & Reporting */}
-      <Section variant="slate">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <SectionHeading
-              eyebrow={page.reporting.eyebrow}
-              title={page.reporting.title}
-              subtext={page.reporting.subtitle}
-            />
-            <div className="mt-8 space-y-4">
-              {page.reporting.bullets.map((bullet) => {
-                const Icon = getIcon(bullet.icon);
-                return (
-                  <div
-                    key={bullet.title}
-                    className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-[#0B1B3F]">
-                        {bullet.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-6 text-[#475569]">{bullet.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08} className="lg:col-span-6">
-            <ReportingMockup mockup={page.reporting.mockup} />
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* Advertiser Inquiry Form (#inquiry) */}
-      <Section id="inquiry" variant="white" className="scroll-mt-24">
-        <div className="mx-auto max-w-3xl">
-          <Reveal>
-            <SectionHeading
-              eyebrow={page.inquiryForm.eyebrow}
-              title={page.inquiryForm.title}
-              subtext={page.inquiryForm.subtitle}
-              align="center"
-            />
-          </Reveal>
-          <Reveal delay={0.08} className="mt-10">
-            <div className="rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 shadow-[0_16px_40px_-20px_rgba(11,27,63,0.12)] sm:p-10">
-              <AdvertiserInquiryForm
-                content={page.inquiryForm}
-                verticals={verticals.map((v) => ({
-                  slug: v.slug,
-                  name: v.name,
-                  color: v.color,
-                }))}
-                initialVerticalSlug={rawVertical}
-                turnstileSiteKey={turnstileSiteKey}
+            <div className="relative min-h-[260px] lg:col-span-5">
+              <Image
+                src="/media/hero-quality.jpg"
+                alt="Lead quality validation and returns protection"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(11,27,63,0.45) 0%, rgba(37,99,235,0.35) 100%)",
+                }}
               />
             </div>
-          </Reveal>
+          </div>
         </div>
       </Section>
 
-      {/* FAQ */}
-      <Section variant="slate">
+      {/* 6. DARK NAVY BAND: Tracking & Reporting with AnimatedReportingChart */}
+      <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
+        <GradientBlobs className="opacity-65" />
+        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <SectionHeading
+                eyebrow={page.reporting.eyebrow}
+                title={page.reporting.title}
+                subtext={page.reporting.subtitle}
+                tone="navy"
+              />
+              <div className="mt-8 space-y-4">
+                {page.reporting.bullets.map((bullet) => {
+                  const Icon = getIcon(bullet.icon);
+                  return (
+                    <div
+                      key={bullet.title}
+                      className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F59E0B]/20 text-[#FCD34D]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-base font-bold text-white">
+                          {bullet.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-slate-200">
+                          {bullet.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <AnimatedReportingChart mockup={page.reporting.mockup} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. GLASS FORM CARD OVER BLURRED BACKGROUND PHOTO (#inquiry) */}
+      <section id="inquiry" className="relative scroll-mt-24 overflow-hidden py-20">
+        <Image
+          src="/media/hero-advertisers.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover blur-[2px] scale-105"
+          aria-hidden="true"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(11,27,63,0.88) 0%, rgba(30,58,138,0.82) 55%, rgba(37,99,235,0.78) 100%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={page.inquiryForm.eyebrow}
+            title={page.inquiryForm.title}
+            subtext={page.inquiryForm.subtitle}
+            tone="navy"
+            align="center"
+          />
+          <div className="mt-10 rounded-3xl border border-white/25 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+            <AdvertiserInquiryForm
+              content={page.inquiryForm}
+              verticals={verticals.map((v) => ({
+                slug: v.slug,
+                name: v.name,
+                color: v.color,
+              }))}
+              initialVerticalSlug={rawVertical}
+              turnstileSiteKey={turnstileSiteKey}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FAQ */}
+      <Section variant="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <Reveal>
-              <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
-            </Reveal>
+            <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
           </div>
           <div className="lg:col-span-8">
-            <Reveal delay={0.08}>
-              <FAQAccordion items={page.faq.items} withJsonLd />
-            </Reveal>
+            <FAQAccordion items={page.faq.items} withJsonLd />
           </div>
         </div>
       </Section>
 
-      <CTABand
-        title={page.finalCta.title}
-        subtitle={page.finalCta.subtitle}
-        primaryButton={page.finalCta.primaryButton}
-        secondaryButton={page.finalCta.secondaryButton}
-      />
-    </>
+      {/* 9. FULL-WIDTH PARALLAX CTA BAND */}
+      <section className="relative overflow-hidden py-24 text-center text-white">
+        <ParallaxImage
+          src="/media/hero-advertisers.jpg"
+          alt="Launch a US CPL campaign"
+          className="absolute inset-0"
+          imageClassName="opacity-45"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(125deg, rgba(11,27,63,0.94) 0%, rgba(30,58,138,0.84) 60%, rgba(37,99,235,0.78) 100%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-2xl px-4">
+          <RevealText
+            as="h2"
+            text={page.finalCta.title}
+            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
+          />
+          <p className="mt-4 text-base leading-7 text-slate-100 sm:text-lg">
+            {page.finalCta.subtitle}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton href={page.finalCta.primaryButton.href} variant="amber">
+              {page.finalCta.primaryButton.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+            {page.finalCta.secondaryButton && (
+              <MagneticButton href={page.finalCta.secondaryButton.href} variant="outline-light">
+                {page.finalCta.secondaryButton.label}
+              </MagneticButton>
+            )}
+          </div>
+        </div>
+      </section>
+    </PageTheme>
   );
 }

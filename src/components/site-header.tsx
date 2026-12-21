@@ -2,13 +2,24 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getIcon } from "@/lib/icons";
 import type { SiteContent } from "@/lib/schemas";
 import { cn, hexToRgba } from "@/lib/utils";
+
+const VERTICAL_THUMBS: Record<string, string> = {
+  "auto-insurance": "/media/hero-home.jpg",
+  "home-insurance": "/media/hero-about.jpg",
+  education: "/media/team-collab.jpg",
+  loans: "/media/hero-services.jpg",
+  "debt-relief": "/media/hero-quality.jpg",
+  sweepstakes: "/media/hero-contact.jpg",
+  gaming: "/media/hero-publishers.jpg",
+  "app-installs": "/media/hero-advertisers.jpg",
+};
 
 export function SiteHeader({ site }: { site: SiteContent }) {
   const pathname = usePathname();
@@ -87,10 +98,10 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                   onMouseEnter={() => setMegaOpen(true)}
                   onMouseLeave={() => setMegaOpen(false)}
                 >
-                  <button
-                    type="button"
+                  <Link
+                    href="/verticals"
                     aria-expanded={megaOpen}
-                    onClick={() => setMegaOpen((prev) => !prev)}
+                    onFocus={() => setMegaOpen(true)}
                     className={cn(
                       "inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                       isActive || megaOpen
@@ -106,10 +117,10 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                       )}
                       aria-hidden="true"
                     />
-                  </button>
+                  </Link>
 
                   {megaOpen && (
-                    <div className="absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-3">
+                    <div className="absolute left-1/2 top-full w-[720px] -translate-x-1/2 pt-3">
                       <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_24px_48px_-16px_rgba(11,27,63,0.18)]">
                         <div className="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                           <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#64748B]">
@@ -124,23 +135,33 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                           </Link>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-2 gap-2.5">
                           {verticals.map((v) => {
-                            const Icon = getIcon(v.icon);
+                            const thumb = VERTICAL_THUMBS[v.slug] ?? "/media/hero-home.jpg";
                             return (
                               <Link
                                 key={v.slug}
                                 href={`/verticals/${v.slug}`}
-                                className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#F8FAFC]"
+                                className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#F8FAFC]"
                               >
                                 <span
-                                  className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-                                  style={{
-                                    backgroundColor: hexToRgba(v.color, 0.12),
-                                    color: v.color,
-                                  }}
+                                  className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border"
+                                  style={{ borderColor: hexToRgba(v.color, 0.35) }}
                                 >
-                                  <Icon className="h-4 w-4" aria-hidden="true" />
+                                  <Image
+                                    src={thumb}
+                                    alt={v.name}
+                                    fill
+                                    sizes="48px"
+                                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute inset-0"
+                                    style={{
+                                      background: `linear-gradient(135deg, ${hexToRgba(v.color, 0.25)} 0%, rgba(11,27,63,0.35) 100%)`,
+                                    }}
+                                  />
                                 </span>
                                 <span className="min-w-0">
                                   <span className="flex items-center gap-2 font-heading text-sm font-bold text-[#0B1B3F] group-hover:text-[#2563EB]">
@@ -151,7 +172,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                                     />
                                     <span className="truncate">{v.name}</span>
                                   </span>
-                                  <span className="mt-0.5 block text-xs leading-snug text-[#64748B]">
+                                  <span className="mt-0.5 line-clamp-1 block text-xs leading-snug text-[#64748B]">
                                     {v.shortDescription}
                                   </span>
                                 </span>

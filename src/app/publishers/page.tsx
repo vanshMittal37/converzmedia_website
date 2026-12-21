@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
-import { CheckCircle2, XCircle } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PageTheme } from "@/components/page-theme";
 import { PublisherRegistrationForm } from "@/components/publisher-registration-form";
 import {
-  CTABand,
-  FAQAccordion,
-  FeatureCard,
-  Reveal,
-  Section,
-  SectionHeading,
-  StepCard,
-} from "@/components/sections";
+  FloatingGlassCard,
+  GradientBlobs,
+  MagneticButton,
+  ParallaxImage,
+  RevealText,
+  StickyStory,
+  TiltCard,
+} from "@/components/motion/index";
+import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getPublishersPageContent, getSiteContent } from "@/lib/content";
+import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -24,6 +28,13 @@ export function generateMetadata(): Metadata {
   });
 }
 
+const PUB_IMAGES = [
+  "/media/hero-publishers.jpg",
+  "/media/hero-quality.jpg",
+  "/media/team-collab.jpg",
+  "/media/hero-services.jpg",
+];
+
 export default function PublishersPage() {
   const site = getSiteContent();
   const page = getPublishersPageContent();
@@ -31,168 +42,296 @@ export default function PublishersPage() {
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || undefined;
 
   return (
-    <>
-      <PageHero
-        eyebrow={page.hero.eyebrow}
-        title={page.hero.title}
-        subtitle={page.hero.subtitle}
-        primaryButton={page.hero.primaryButton}
-        secondaryButton={page.hero.secondaryButton}
-        breadcrumbs={[
-          { name: site.ui.breadcrumbHome, path: "/" },
-          { name: page.hero.eyebrow, path: "/publishers" },
-        ]}
-      />
+    <PageTheme theme={page.theme ?? "publishers"}>
+      {/* 1. FULL-BLEED PHOTO HERO: Purple -> Magenta overlay */}
+      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+        <ParallaxImage
+          src="/media/hero-publishers.jpg"
+          alt="Performance media buyer studio desk with purple and magenta lighting"
+          priority
+          className="absolute inset-0"
+          imageClassName="opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(147,51,234,0.78) 52%, rgba(219,39,119,0.68) 100%)",
+          }}
+        />
+        <GradientBlobs />
+        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
 
-      {/* 6 Benefits */}
-      <Section variant="white">
-        <Reveal>
-          <SectionHeading
-            eyebrow={page.benefits.eyebrow}
-            title={page.benefits.title}
-          />
-        </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {page.benefits.items.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 0.04}>
-              <FeatureCard
-                icon={item.icon}
-                title={item.title}
-                description={item.description}
-                accentColor="#06B6D4"
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
+            <Breadcrumbs
+              items={[
+                { name: site.ui.breadcrumbHome, path: "/" },
+                { name: page.hero.eyebrow, path: "/publishers" },
+              ]}
+            />
+          </div>
+
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#F472B6]" aria-hidden="true" />
+                {page.hero.eyebrow}
+              </span>
+
+              <RevealText
+                as="h1"
+                text={page.hero.title}
+                highlightPhrase="Direct CPL & CPI Offers"
+                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+                highlightClassName="bg-gradient-to-r from-[#E9D5FF] via-[#FFFFFF] to-[#FBCFE8] bg-clip-text text-transparent"
               />
-            </Reveal>
-          ))}
+
+              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
+                {page.hero.subtitle}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <MagneticButton href={page.hero.primaryButton.href} variant="theme">
+                  {page.hero.primaryButton.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </MagneticButton>
+                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
+                  {page.hero.secondaryButton.label}
+                </MagneticButton>
+              </div>
+            </div>
+
+            <div className="space-y-3 lg:col-span-5">
+              <FloatingGlassCard
+                label="Evergreen US Verticals"
+                sublabel="8 active CPL & CPI categories"
+                icon="zap"
+                delay={0}
+              />
+              <FloatingGlassCard
+                label="Clear Offer Guidelines"
+                sublabel="No hidden rules or surprises"
+                icon="shield"
+                delay={0.8}
+                className="sm:ml-6"
+              />
+              <FloatingGlassCard
+                label="Direct Partner Support"
+                sublabel="Fast approvals & feedback"
+                icon="check"
+                delay={1.6}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. WHITE: Asymmetric 6-Benefit Bento Grid */}
+      <Section variant="white">
+        <SectionHeading eyebrow={page.benefits.eyebrow} title={page.benefits.title} />
+        <div className="mt-12 grid gap-5 md:grid-cols-12">
+          {page.benefits.items.map((item, idx) => {
+            const Icon = getIcon(item.icon);
+            const span =
+              idx === 0 ? "md:col-span-6 lg:col-span-5" : idx === 1 ? "md:col-span-6 lg:col-span-4" : idx === 2 ? "md:col-span-6 lg:col-span-3" : "md:col-span-6 lg:col-span-4";
+            return (
+              <TiltCard
+                key={item.title}
+                className={`rounded-3xl border border-[#F3E8FF] bg-[#FAF5FF]/60 p-7 shadow-sm ${span}`}
+              >
+                <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
+              </TiltCard>
+            );
+          })}
         </div>
       </Section>
 
-      {/* Traffic Accepted / Not Accepted */}
-      <Section variant="slate">
-        <Reveal>
+      {/* 3. DARK NAVY BAND: Split Photo + Accepted / Not Accepted */}
+      <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
+        <GradientBlobs className="opacity-70" />
+        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={page.approvedTraffic.eyebrow}
             title={page.approvedTraffic.title}
+            tone="navy"
             align="center"
           />
-        </Reveal>
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <Reveal>
-            <div className="h-full rounded-2xl border border-[#A7F3D0] bg-white p-8">
-              <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
-                {page.approvedTraffic.allowedTitle}
-              </h3>
-              <ul className="mt-5 space-y-3.5">
-                {page.approvedTraffic.allowed.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981]"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
 
-          <Reveal delay={0.08}>
-            <div className="h-full rounded-2xl border border-red-200 bg-white p-8">
-              <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
-                {page.approvedTraffic.prohibitedTitle}
-              </h3>
-              <ul className="mt-5 space-y-3.5">
-                {page.approvedTraffic.prohibited.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
-                    <XCircle
-                      className="mt-0.5 h-5 w-5 shrink-0 text-red-500"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="mt-12 grid gap-6 lg:grid-cols-12">
+            <div className="relative min-h-[280px] overflow-hidden rounded-3xl border border-white/15 shadow-2xl lg:col-span-5">
+              <Image
+                src="/media/hero-publishers.jpg"
+                alt="Compliant traffic guidelines"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(147,51,234,0.3) 0%, rgba(11,27,63,0.88) 100%)",
+                }}
+              />
+              <div className="absolute bottom-6 left-6 right-6 text-white">
+                <p className="font-heading text-2xl font-extrabold">Clean Traffic First</p>
+                <p className="mt-1.5 text-sm text-slate-200">
+                  Pre-approved creatives and sub-ID transparency protect long-term partner payouts.
+                </p>
+              </div>
             </div>
-          </Reveal>
-        </div>
-      </Section>
 
-      {/* How It Works */}
-      <Section variant="tinted">
-        <Reveal>
-          <SectionHeading
-            eyebrow={page.howItWorks.eyebrow}
-            title={page.howItWorks.title}
-            align="center"
-          />
-        </Reveal>
-        <div className="relative mt-14">
-          <div
-            className="process-connector-line pointer-events-none absolute left-[12%] right-[12%] top-11 hidden h-1 rounded-full opacity-75 lg:block"
-            aria-hidden="true"
-          />
-          <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {page.howItWorks.steps.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.05}>
-                <StepCard
-                  number={step.number}
-                  title={step.title}
-                  description={step.description}
-                />
-              </Reveal>
-            ))}
+            <div className="grid gap-5 lg:col-span-7">
+              <div className="rounded-2xl border border-[#10B981]/35 bg-white/10 p-7 backdrop-blur-md">
+                <h3 className="font-heading text-lg font-bold text-white">
+                  {page.approvedTraffic.allowedTitle}
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {page.approvedTraffic.allowed.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-100">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#34D399]" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-red-400/35 bg-white/10 p-7 backdrop-blur-md">
+                <h3 className="font-heading text-lg font-bold text-white">
+                  {page.approvedTraffic.prohibitedTitle}
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {page.approvedTraffic.prohibited.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-100">
+                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
+
+      {/* 4. SOFT TINTED: StickyStory + DrawLine */}
+      <Section variant="tinted">
+        <SectionHeading
+          eyebrow={page.howItWorks.eyebrow}
+          title={page.howItWorks.title}
+          className="mb-14"
+        />
+        <StickyStory
+          steps={page.howItWorks.steps.map((s, idx) => ({
+            number: s.number,
+            title: s.title,
+            description: s.description,
+            image: PUB_IMAGES[idx % PUB_IMAGES.length] ?? "/media/hero-publishers.jpg",
+            imageAlt: `${s.title} — Publisher onboarding`,
+          }))}
+        />
       </Section>
 
-      {/* Publisher Registration Form (#register) */}
-      <Section id="register" variant="white" className="scroll-mt-24">
-        <div className="mx-auto max-w-3xl">
-          <Reveal>
-            <SectionHeading
-              eyebrow={page.registerForm.eyebrow}
-              title={page.registerForm.title}
-              subtext={page.registerForm.subtitle}
-              align="center"
+      {/* 5. GLASS FORM CARD OVER BLURRED PHOTO (#register) */}
+      <section id="register" className="relative scroll-mt-24 overflow-hidden py-20">
+        <Image
+          src="/media/hero-publishers.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="scale-105 object-cover blur-[2px]"
+          aria-hidden="true"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(11,27,63,0.9) 0%, rgba(147,51,234,0.78) 55%, rgba(219,39,119,0.72) 100%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={page.registerForm.eyebrow}
+            title={page.registerForm.title}
+            subtext={page.registerForm.subtitle}
+            tone="navy"
+            align="center"
+          />
+          <div className="mt-10 rounded-3xl border border-white/25 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+            <PublisherRegistrationForm
+              content={page.registerForm}
+              verticals={verticals.map((v) => ({
+                slug: v.slug,
+                name: v.name,
+                color: v.color,
+              }))}
+              turnstileSiteKey={turnstileSiteKey}
             />
-          </Reveal>
-          <Reveal delay={0.08} className="mt-10">
-            <div className="rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 shadow-[0_16px_40px_-20px_rgba(11,27,63,0.12)] sm:p-10">
-              <PublisherRegistrationForm
-                content={page.registerForm}
-                verticals={verticals.map((v) => ({
-                  slug: v.slug,
-                  name: v.name,
-                  color: v.color,
-                }))}
-                turnstileSiteKey={turnstileSiteKey}
-              />
-            </div>
-          </Reveal>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      {/* FAQ */}
-      <Section variant="slate">
+      {/* 6. FAQ */}
+      <Section variant="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <Reveal>
-              <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
-            </Reveal>
+            <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
           </div>
           <div className="lg:col-span-8">
-            <Reveal delay={0.08}>
-              <FAQAccordion items={page.faq.items} withJsonLd />
-            </Reveal>
+            <FAQAccordion items={page.faq.items} withJsonLd />
           </div>
         </div>
       </Section>
 
-      <CTABand
-        title={page.finalCta.title}
-        subtitle={page.finalCta.subtitle}
-        primaryButton={page.finalCta.primaryButton}
-        secondaryButton={page.finalCta.secondaryButton}
-      />
-    </>
+      {/* 7. FULL-WIDTH PARALLAX CTA BAND */}
+      <section className="relative overflow-hidden py-24 text-center text-white">
+        <ParallaxImage
+          src="/media/hero-publishers.jpg"
+          alt="Join ConverzMedia publisher network"
+          className="absolute inset-0"
+          imageClassName="opacity-45"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(147,51,234,0.82) 55%, rgba(219,39,119,0.75) 100%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-2xl px-4">
+          <RevealText
+            as="h2"
+            text={page.finalCta.title}
+            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
+          />
+          <p className="mt-4 text-base leading-7 text-slate-100 sm:text-lg">
+            {page.finalCta.subtitle}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton href={page.finalCta.primaryButton.href} variant="theme">
+              {page.finalCta.primaryButton.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+            {page.finalCta.secondaryButton && (
+              <MagneticButton href={page.finalCta.secondaryButton.href} variant="outline-light">
+                {page.finalCta.secondaryButton.label}
+              </MagneticButton>
+            )}
+          </div>
+        </div>
+      </section>
+    </PageTheme>
   );
 }

@@ -141,13 +141,19 @@ export const siteSchema = z.object({
   }),
 });
 
+export const pageThemeNameSchema = z
+  .enum(["home", "about", "services", "advertisers", "publishers", "quality", "contact", "verticals"])
+  .optional();
+
 /* ---------------- pages/home.json ---------------- */
 export const homePageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
     subtitle: z.string().min(1),
+    backgroundImage: z.string().optional(),
     primaryButton: linkSchema,
     secondaryButton: linkSchema,
     video: z
@@ -296,6 +302,7 @@ export const homePageSchema = z.object({
 
 /* ---------------- pages/about.json ---------------- */
 export const aboutPageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),
@@ -355,6 +362,7 @@ export const aboutPageSchema = z.object({
 
 /* ---------------- pages/services.json ---------------- */
 export const servicesPageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),
@@ -442,6 +450,7 @@ export const servicesPageSchema = z.object({
 
 /* ---------------- pages/advertisers.json ---------------- */
 export const advertisersPageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),
@@ -538,6 +547,7 @@ export const advertisersPageSchema = z.object({
 
 /* ---------------- pages/publishers.json ---------------- */
 export const publishersPageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),
@@ -603,6 +613,7 @@ export const publishersPageSchema = z.object({
 
 /* ---------------- pages/quality-compliance.json ---------------- */
 export const qualityPageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),
@@ -657,6 +668,7 @@ export const qualityPageSchema = z.object({
 
 /* ---------------- pages/verticals-index.json ---------------- */
 export const verticalsIndexPageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),
@@ -669,6 +681,7 @@ export const verticalsIndexPageSchema = z.object({
 
 /* ---------------- pages/contact.json ---------------- */
 export const contactPageSchema = z.object({
+  theme: pageThemeNameSchema,
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string().min(1),

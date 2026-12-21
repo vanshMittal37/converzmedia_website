@@ -14,7 +14,7 @@ export function FeatureCard({
   icon,
   title,
   description,
-  accentColor = "#2563EB",
+  accentColor,
   surface = "white",
   className,
 }: FeatureCardProps) {
@@ -23,17 +23,24 @@ export function FeatureCard({
   return (
     <div
       className={cn(
-        "gradient-border-card flex h-full flex-col rounded-2xl p-6 shadow-[0_1px_2px_rgba(11,27,63,0.04),0_8px_24px_-12px_rgba(11,27,63,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(11,27,63,0.06),0_20px_36px_-14px_rgba(37,99,235,0.14)]",
-        surface === "tinted" && "bg-[#EFF6FF] border-[#BFDBFE]",
+        "card-tilt gradient-border-card flex h-full flex-col rounded-2xl p-6 shadow-[0_1px_2px_rgba(11,27,63,0.04),0_8px_24px_-12px_rgba(11,27,63,0.08)]",
+        surface === "tinted" && "theme-soft-bg border",
         className
       )}
     >
       <div
-        className="flex h-11 w-11 items-center justify-center rounded-xl"
-        style={{
-          backgroundColor: hexToRgba(accentColor, 0.12),
-          color: accentColor,
-        }}
+        className={cn(
+          "flex h-11 w-11 items-center justify-center rounded-xl",
+          !accentColor && "theme-icon-chip"
+        )}
+        style={
+          accentColor
+            ? {
+                backgroundColor: hexToRgba(accentColor, 0.14),
+                color: accentColor,
+              }
+            : undefined
+        }
       >
         <Icon className="h-5 w-5" aria-hidden="true" />
       </div>

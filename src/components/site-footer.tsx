@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { FooterWordmark } from "@/components/footer-wordmark";
 import type { SiteContent } from "@/lib/schemas";
 import { isTodoValue } from "@/lib/utils";
 
@@ -21,10 +22,15 @@ function SocialIcon({ platform }: { platform?: string }) {
 export function SiteFooter({ site }: { site: SiteContent }) {
   const currentYear = new Date().getFullYear();
   const copyright = site.footer.copyrightTemplate.replace("{year}", String(currentYear));
-  const whatsappConfigured = !isTodoValue(site.contact.whatsapp);
+  const whatsappConfigured =
+    site.contact.whatsapp.trim().length > 0 && !isTodoValue(site.contact.whatsapp);
   const whatsappHref = whatsappConfigured
     ? `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`
-    : "/contact";
+    : "";
+  const validSocials = site.social.filter((item) => {
+    const href = item.href.trim();
+    return href.length > 0 && !isTodoValue(href) && (href.startsWith("https://") || href.startsWith("http://"));
+  });
 
   return (
     <footer className="relative overflow-hidden bg-[#0B1B3F] text-slate-300">
@@ -97,40 +103,41 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                 {site.contact.email}
               </a>
 
-              <a
-                href={whatsappHref}
-                target={whatsappConfigured ? "_blank" : undefined}
-                rel={whatsappConfigured ? "noopener noreferrer" : undefined}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-2.5 text-sm font-semibold text-[#6EE7B7] transition-colors hover:bg-[#10B981]/20"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp Us
-              </a>
+              {whatsappConfigured && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-2.5 text-sm font-semibold text-[#6EE7B7] transition-colors hover:bg-[#10B981]/20"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp Us
+                </a>
+              )}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              {site.social.map((item) => {
-                const isPlaceholder = isTodoValue(item.href);
-                const href = isPlaceholder ? "/contact" : item.href;
-                return (
+            {validSocials.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                {validSocials.map((item) => (
                   <a
                     key={item.label}
-                    href={href}
-                    target={isPlaceholder ? undefined : "_blank"}
-                    rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={item.label}
-                    title={isPlaceholder ? `${item.label} (configure in /content/site.json)` : item.label}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 hover:text-white"
                   >
                     <SocialIcon platform={item.platform} />
                   </a>
-                );
-              })}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-8">
+        <FooterWordmark text={site.brandName} />
+
+        <div className="mt-8 border-t border-white/10 pt-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <p className="text-xs text-slate-400">{copyright}</p>
             <div className="flex flex-wrap gap-5">

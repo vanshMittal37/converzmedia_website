@@ -32,7 +32,9 @@ export function SectionHeading({
           variant="default"
           className={cn(
             "mb-4",
-            isNavy && "border-[#38BDF8]/40 bg-[#38BDF8]/15 text-[#38BDF8]"
+            isNavy
+              ? "border-white/25 bg-white/12 text-white backdrop-blur-sm"
+              : "theme-pill"
           )}
         >
           {eyebrow}
@@ -50,7 +52,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-4 text-base leading-7 sm:text-lg",
-            isNavy ? "text-slate-300" : "text-[#475569]"
+            isNavy ? "text-slate-200" : "text-[#475569]"
           )}
         >
           {subtext}

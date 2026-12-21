@@ -12,6 +12,16 @@ import {
   StepCard,
   VerticalCard,
 } from "@/components/sections";
+import {
+  DrawLine,
+  FloatingGlassCard,
+  GradientBlobs,
+  MagneticButton,
+  Marquee,
+  ParallaxImage,
+  RevealText,
+  TiltCard,
+} from "@/components/motion/index";
 import { getSiteContent } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -252,6 +262,78 @@ export default function StyleguidePage() {
           <div className="lg:col-span-8">
             <FAQAccordion items={SAMPLE_FAQS} withJsonLd={false} />
           </div>
+        </div>
+      </Section>
+
+      {/* Motion System Demo */}
+      <Section variant="white">
+        <SectionHeading
+          eyebrow="Motion Library"
+          title="Interactive motion components"
+          subtext="Every component respects prefers-reduced-motion."
+        />
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0B1B3F] p-8 text-white">
+            <GradientBlobs />
+            <div className="relative z-10 space-y-5">
+              <RevealText
+                as="h3"
+                text="Word-by-word RevealText with gradient highlight"
+                highlightPhrase="gradient highlight"
+                className="font-heading text-2xl font-extrabold text-white"
+              />
+              <div className="flex flex-wrap gap-3">
+                <MagneticButton variant="amber">Magnetic Amber</MagneticButton>
+                <MagneticButton variant="theme">Magnetic Theme</MagneticButton>
+              </div>
+              <FloatingGlassCard label="Lead validated ✓" sublabel="FloatingGlassCard" />
+            </div>
+          </div>
+
+          <TiltCard className="flex flex-col justify-between rounded-3xl border border-[#CBD5E1] bg-[#F8FAFC] p-8 shadow-sm">
+            <div>
+              <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
+                TiltCard (3D cursor tilt + glow)
+              </h3>
+              <p className="mt-2 text-sm text-[#475569]">
+                Move your cursor across this card on desktop to feel the subtle 3D tilt and ambient radial glow.
+              </p>
+            </div>
+            <div className="mt-6 flex items-center gap-4">
+              <div className="h-24 w-6">
+                <DrawLine className="h-full w-full" />
+              </div>
+              <p className="text-xs font-semibold text-[#475569]">
+                DrawLine SVG path animates smoothly as you scroll through the page.
+              </p>
+            </div>
+          </TiltCard>
+        </div>
+
+        <div className="mt-8 overflow-hidden rounded-3xl">
+          <ParallaxImage
+            src="/media/hero-home.jpg"
+            alt="ParallaxImage demo"
+            className="h-60 w-full rounded-3xl"
+          />
+        </div>
+
+        <div className="mt-8">
+          <Marquee
+            items={[
+              "RevealText",
+              "ParallaxImage",
+              "MagneticButton",
+              "TiltCard",
+              "HorizontalScroll",
+              "StickyStory",
+              "DrawLine",
+              "GradientBlobs",
+              "ScrollProgress",
+              "PageTransition",
+            ]}
+          />
         </div>
       </Section>
 

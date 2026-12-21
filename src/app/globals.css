@@ -47,6 +47,68 @@
 
 :root {
   color-scheme: light;
+  --theme-from: #2563eb;
+  --theme-via: #7c3aed;
+  --theme-to: #06b6d4;
+  --theme-soft: #eff6ff;
+  --theme-border: rgba(37, 99, 235, 0.24);
+}
+
+/* Dynamic Page Theme Utility Classes */
+.theme-gradient-bg {
+  background-image: linear-gradient(120deg, var(--theme-from) 0%, var(--theme-via) 52%, var(--theme-to) 100%);
+}
+
+.theme-gradient-text {
+  background-image: linear-gradient(120deg, var(--theme-from) 0%, var(--theme-via) 55%, var(--theme-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-soft-bg {
+  background-color: var(--theme-soft);
+  border-color: var(--theme-border);
+}
+
+.theme-pill {
+  background-color: var(--theme-soft);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-from);
+}
+
+.theme-icon-chip {
+  background-color: color-mix(in srgb, var(--theme-from) 13%, #ffffff);
+  color: var(--theme-from);
+}
+
+/* Infinite Smooth Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle Agency Card Hover Tilt */
+.card-tilt {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card-tilt:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  box-shadow: 0 22px 44px -18px color-mix(in srgb, var(--theme-from) 26%, rgba(11, 27, 63, 0.14));
+  border-color: var(--theme-border);
 }
 
 @layer base {
@@ -288,7 +350,8 @@
   .hero-mesh-orb-a,
   .hero-mesh-orb-b,
   .svg-flow-dash,
-  .process-connector-line {
+  .process-connector-line,
+  .marquee-track {
     animation: none;
     background-position: 0% 50%;
   }

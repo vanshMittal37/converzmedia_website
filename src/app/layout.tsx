@@ -6,6 +6,7 @@ import { ChromeWrapper } from "@/components/chrome-wrapper";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { CookieConsent } from "@/components/cookie-consent";
 import { MotionProvider } from "@/components/motion";
+import { ScrollProgress, SmoothScroll } from "@/components/motion/index";
 import { JsonLd } from "@/components/json-ld";
 import { getSiteContent } from "@/lib/content";
 import {
@@ -85,15 +86,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
 
         <MotionProvider>
-          <ChromeWrapper>
-            <SiteHeader site={site} />
-          </ChromeWrapper>
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <ChromeWrapper>
-            <SiteFooter site={site} />
-          </ChromeWrapper>
+          <ScrollProgress />
+          <SmoothScroll>
+            <ChromeWrapper>
+              <SiteHeader site={site} />
+            </ChromeWrapper>
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <ChromeWrapper>
+              <SiteFooter site={site} />
+            </ChromeWrapper>
+          </SmoothScroll>
           {site.whatsappFloating && (
             <FloatingWhatsApp
               whatsapp={site.contact.whatsapp}

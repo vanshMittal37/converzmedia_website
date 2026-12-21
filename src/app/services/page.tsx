@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { PageHero } from "@/components/page-hero";
+import { PageTheme } from "@/components/page-theme";
 import {
-  CTABand,
-  FAQAccordion,
-  FeatureCard,
-  Reveal,
-  Section,
-  SectionHeading,
-  StepCard,
-} from "@/components/sections";
+  FloatingGlassCard,
+  GradientBlobs,
+  MagneticButton,
+  ParallaxImage,
+  RevealText,
+  StickyStory,
+  TiltCard,
+} from "@/components/motion/index";
+import { FAQAccordion, FeatureCard, Section, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getServicesPageContent, getSiteContent } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
 import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
-import { hexToRgba } from "@/lib/utils";
 
 export function generateMetadata(): Metadata {
   const page = getServicesPageContent();
@@ -29,6 +30,21 @@ export function generateMetadata(): Metadata {
   });
 }
 
+const TRAFFIC_IMAGES = [
+  "/media/hero-home.jpg",
+  "/media/hero-about.jpg",
+  "/media/hero-contact.jpg",
+  "/media/hero-publishers.jpg",
+];
+
+const MGMT_IMAGES = [
+  "/media/team-collab.jpg",
+  "/media/hero-services.jpg",
+  "/media/hero-home.jpg",
+  "/media/hero-quality.jpg",
+  "/media/hero-advertisers.jpg",
+];
+
 export default function ServicesPage() {
   const site = getSiteContent();
   const page = getServicesPageContent();
@@ -36,7 +52,7 @@ export default function ServicesPage() {
   const verticalMap = new Map(verticals.map((v) => [v.slug, v]));
 
   return (
-    <>
+    <PageTheme theme={page.theme ?? "services"}>
       <JsonLd
         data={buildServiceJsonLd({
           name: page.cplSection.title,
@@ -54,19 +70,92 @@ export default function ServicesPage() {
         })}
       />
 
-      <PageHero
-        eyebrow={page.hero.eyebrow}
-        title={page.hero.title}
-        subtitle={page.hero.subtitle}
-        primaryButton={page.hero.primaryButton}
-        secondaryButton={page.hero.secondaryButton}
-        breadcrumbs={[
-          { name: site.ui.breadcrumbHome, path: "/" },
-          { name: page.hero.eyebrow, path: "/services" },
-        ]}
-      />
+      {/* 1. FULL-BLEED PHOTO HERO: Teal -> Emerald overlay + RevealText + Breadcrumb + Floating Glass Chips */}
+      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+        <ParallaxImage
+          src="/media/hero-services.jpg"
+          alt="Teal and emerald glass prisms representing ConverzMedia services"
+          priority
+          className="absolute inset-0"
+          imageClassName="opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(13,148,136,0.78) 52%, rgba(16,185,129,0.62) 100%)",
+          }}
+        />
+        <GradientBlobs />
+        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
 
-      {/* Sticky In-Page Sub-Nav */}
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
+            <Breadcrumbs
+              items={[
+                { name: site.ui.breadcrumbHome, path: "/" },
+                { name: page.hero.eyebrow, path: "/services" },
+              ]}
+            />
+          </div>
+
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+                {page.hero.eyebrow}
+              </span>
+
+              <RevealText
+                as="h1"
+                text={page.hero.title}
+                highlightPhrase="Around Results"
+                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+                highlightClassName="bg-gradient-to-r from-[#5EEAD4] via-[#FFFFFF] to-[#6EE7B7] bg-clip-text text-transparent"
+              />
+
+              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
+                {page.hero.subtitle}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <MagneticButton href={page.hero.primaryButton.href} variant="amber">
+                  {page.hero.primaryButton.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </MagneticButton>
+                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
+                  {page.hero.secondaryButton.label}
+                </MagneticButton>
+              </div>
+            </div>
+
+            <div className="space-y-3 lg:col-span-5">
+              <FloatingGlassCard
+                label="CPL Primary Model"
+                sublabel="Pay for qualified US leads"
+                icon="check"
+                delay={0}
+              />
+              <FloatingGlassCard
+                label="Real-Time API & Ping-Post"
+                sublabel="Schema-matched delivery"
+                icon="zap"
+                delay={0.8}
+                className="sm:ml-6"
+              />
+              <FloatingGlassCard
+                label="Secondary CPI Service"
+                sublabel="Clean iOS & Android installs"
+                icon="shield"
+                delay={1.6}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky Sub-Nav */}
       <nav
         aria-label="Service sections"
         className="sticky top-[76px] z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md"
@@ -76,7 +165,7 @@ export default function ServicesPage() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="shrink-0 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#0B1B3F] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB] sm:text-sm"
+              className="theme-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5 sm:text-sm"
             >
               {item.label}
             </a>
@@ -84,121 +173,128 @@ export default function ServicesPage() {
         </div>
       </nav>
 
-      {/* CPL Lead Generation (Largest Section) */}
+      {/* 2. WHITE: Split CPL Showcase + Delivery Bento */}
       <Section id={page.cplSection.id} variant="white" className="scroll-mt-32">
-        <Reveal className="max-w-3xl">
-          <Badge variant="primary" className="mb-4">
-            {page.cplSection.badge}
-          </Badge>
-          <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1B3F] sm:text-4xl">
-            {page.cplSection.title}
-          </h2>
-          <p className="mt-4 text-lg leading-8 text-[#475569]">{page.cplSection.description}</p>
-        </Reveal>
-
-        {/* Pricing Explanation Band */}
-        <Reveal delay={0.05} className="mt-10">
-          <div className="rounded-3xl border border-[#BFDBFE] bg-[#EFF6FF] p-7 sm:p-9">
-            <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
-              {page.cplSection.pricingTitle}
-            </h3>
-            <p className="mt-2 max-w-3xl text-base leading-7 text-[#334155]">
-              {page.cplSection.pricingDescription}
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Badge className="theme-gradient-bg mb-4 border-0 text-white">
+              {page.cplSection.badge}
+            </Badge>
+            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1B3F] sm:text-4xl">
+              {page.cplSection.title}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-[#475569] sm:text-lg">
+              {page.cplSection.description}
             </p>
+            <div className="theme-soft-bg mt-6 rounded-2xl border p-6">
+              <h3 className="font-heading text-base font-bold text-[#0B1B3F]">
+                {page.cplSection.pricingTitle}
+              </h3>
+              <p className="mt-1.5 text-sm leading-6 text-[#334155]">
+                {page.cplSection.pricingDescription}
+              </p>
+            </div>
+            <div className="mt-7">
+              <MagneticButton href={page.cplSection.cta.href} variant="amber">
+                {page.cplSection.cta.label}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </MagneticButton>
+            </div>
           </div>
-        </Reveal>
 
-        {/* Lead Types */}
-        <div className="mt-12">
-          <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
-            {page.cplSection.leadTypesTitle}
-          </h3>
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
-            {page.cplSection.leadTypes.map((type, idx) => (
-              <Reveal key={type.title} delay={idx * 0.05}>
-                <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h4 className="font-heading text-base font-bold text-[#0B1B3F]">
-                        {type.title}
-                      </h4>
-                      <p className="mt-1.5 text-sm leading-6 text-[#475569]">
-                        {type.description}
-                      </p>
-                    </div>
+          <div className="lg:col-span-6">
+            <div className="relative overflow-hidden rounded-3xl border border-[#CCFBF1] shadow-2xl">
+              <Image
+                src="/media/team-collab.jpg"
+                alt="US CPL lead generation strategy"
+                width={680}
+                height={460}
+                className="h-80 w-full object-cover sm:h-96"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(13,148,136,0.1) 0%, rgba(11,27,63,0.78) 100%)",
+                }}
+              />
+              <div className="absolute bottom-5 left-5 right-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {page.cplSection.leadTypes.map((lt) => (
+                  <div
+                    key={lt.title}
+                    className="rounded-xl border border-white/25 bg-white/15 px-3 py-2.5 text-center text-xs font-bold text-white backdrop-blur-md"
+                  >
+                    {lt.title}
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Delivery Methods */}
-        <div className="mt-12">
+        <div className="mt-14">
           <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
             {page.cplSection.deliveryTitle}
           </h3>
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {page.cplSection.deliveryMethods.map((method, idx) => (
-              <Reveal key={method.title} delay={idx * 0.05}>
-                <FeatureCard
-                  icon={method.icon}
-                  title={method.title}
-                  description={method.description}
-                />
-              </Reveal>
+            {page.cplSection.deliveryMethods.map((method) => (
+              <FeatureCard
+                key={method.title}
+                icon={method.icon}
+                title={method.title}
+                description={method.description}
+              />
             ))}
           </div>
         </div>
-
-        <Reveal className="mt-10">
-          <Button asChild variant="amber" size="lg">
-            <Link href={page.cplSection.cta.href}>
-              {page.cplSection.cta.label}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
-        </Reveal>
       </Section>
 
-      {/* Traffic Solutions with Vertical Color Pills */}
-      <Section id={page.trafficSolutions.id} variant="slate" className="scroll-mt-32">
-        <Reveal>
+      {/* 3. DARK NAVY/TEAL BAND: Traffic Solutions Image-Tile Bento */}
+      <section id={page.trafficSolutions.id} className="relative scroll-mt-32 overflow-hidden bg-[#0B1B3F] py-20 text-white">
+        <GradientBlobs className="opacity-65" />
+        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={page.trafficSolutions.eyebrow}
             title={page.trafficSolutions.title}
             subtext={page.trafficSolutions.subtitle}
+            tone="navy"
           />
-        </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {page.trafficSolutions.items.map((channel, idx) => {
-            const Icon = getIcon(channel.icon);
-            return (
-              <Reveal key={channel.title} delay={idx * 0.05}>
-                <div className="flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-[0_8px_24px_-12px_rgba(11,27,63,0.08)]">
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
+          <div className="mt-12 grid gap-5 md:grid-cols-12">
+            {page.trafficSolutions.items.map((channel, idx) => {
+              const Icon = getIcon(channel.icon);
+              const span = idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
+              return (
+                <div
+                  key={channel.title}
+                  className={`group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-3xl border border-white/15 p-7 shadow-xl ${span}`}
+                >
+                  <Image
+                    src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/hero-services.jpg"}
+                    alt={channel.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 55vw"
+                    className="object-cover opacity-40 transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, rgba(11,27,63,0.9) 0%, rgba(13,148,136,0.75) 100%)",
+                    }}
+                  />
+                  <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-[#5EEAD4] backdrop-blur-md">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="relative z-10 mt-6">
+                    <h3 className="font-heading text-2xl font-extrabold text-white">
                       {channel.title}
                     </h3>
-                  </div>
-
-                  <p className="mt-4 flex-1 text-sm leading-6 text-[#475569]">
-                    {channel.howItWorks}
-                  </p>
-
-                  <div className="mt-5 border-t border-[#F1F5F9] pt-4">
-                    <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                      Best-Fit Verticals
-                    </p>
-                    <div className="flex flex-wrap gap-2">
+                    <p className="mt-2 text-sm leading-6 text-slate-100">{channel.howItWorks}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
                       {channel.bestFitSlugs.map((slug) => {
                         const v = verticalMap.get(slug);
                         if (!v) return null;
@@ -206,14 +302,10 @@ export default function ServicesPage() {
                           <Link
                             key={slug}
                             href={`/verticals/${v.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-opacity hover:opacity-80"
-                            style={{
-                              backgroundColor: hexToRgba(v.color, 0.12),
-                              color: v.color,
-                            }}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#0B1B3F] transition-transform hover:-translate-y-0.5"
                           >
                             <span
-                              className="h-1.5 w-1.5 rounded-full"
+                              className="h-2 w-2 rounded-full"
                               style={{ backgroundColor: v.color }}
                               aria-hidden="true"
                             />
@@ -224,148 +316,178 @@ export default function ServicesPage() {
                     </div>
                   </div>
                 </div>
-              </Reveal>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Media Buying */}
-      <Section id={page.mediaBuying.id} variant="white" className="scroll-mt-32">
-        <Reveal>
-          <SectionHeading
-            eyebrow={page.mediaBuying.eyebrow}
-            title={page.mediaBuying.title}
-            subtext={page.mediaBuying.subtitle}
-          />
-        </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {page.mediaBuying.items.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 0.04}>
+      {/* 4. SOFT TINTED: Media Buying Asymmetric Bento */}
+      <Section id={page.mediaBuying.id} variant="tinted" className="scroll-mt-32">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              eyebrow={page.mediaBuying.eyebrow}
+              title={page.mediaBuying.title}
+              subtext={page.mediaBuying.subtitle}
+            />
+            <div className="relative mt-8 overflow-hidden rounded-3xl shadow-xl">
+              <Image
+                src="/media/hero-home.jpg"
+                alt="In-house media buying & optimization"
+                width={600}
+                height={380}
+                className="h-64 w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(13,148,136,0.12) 0%, rgba(11,27,63,0.7) 100%)",
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            {page.mediaBuying.items.map((item) => (
               <FeatureCard
+                key={item.title}
                 icon={item.icon}
                 title={item.title}
                 description={item.description}
               />
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* Campaign Management — 5-Step Responsive Horizontal Stepper */}
-      <Section id={page.campaignManagement.id} variant="tinted" className="scroll-mt-32">
-        <Reveal>
-          <SectionHeading
-            eyebrow={page.campaignManagement.eyebrow}
-            title={page.campaignManagement.title}
-            subtext={page.campaignManagement.subtitle}
-            align="center"
-          />
-        </Reveal>
-
-        <div className="relative mt-14">
-          <div
-            className="process-connector-line pointer-events-none absolute left-[8%] right-[8%] top-11 hidden h-1 rounded-full opacity-75 lg:block"
-            aria-hidden="true"
-          />
-          <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {page.campaignManagement.steps.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.05}>
-                <StepCard
-                  number={step.number}
-                  title={step.title}
-                  description={step.description}
-                />
-              </Reveal>
             ))}
           </div>
         </div>
       </Section>
 
-      {/* CPI Secondary Section (Smaller, Cyan Accent) */}
-      <Section id={page.cpiSection.id} variant="white" className="scroll-mt-32">
-        <div className="rounded-3xl border border-[#A5F3FC] bg-[#ECFEFF]/45 p-7 sm:p-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal className="max-w-2xl">
-              <Badge variant="cyan" className="mb-4">
-                {page.cpiSection.badge}
-              </Badge>
-              <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#0B1B3F] sm:text-3xl">
-                {page.cpiSection.title}
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-[#334155] sm:text-base">
-                {page.cpiSection.description}
-              </p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <Button asChild variant="outline" className="border-[#06B6D4] text-[#0E7490] hover:bg-[#ECFEFF]">
-                <Link href={page.cpiSection.cta.href}>
+      {/* 5. WHITE: Campaign Management StickyStory + DrawLine */}
+      <Section id={page.campaignManagement.id} variant="white" className="scroll-mt-32">
+        <SectionHeading
+          eyebrow={page.campaignManagement.eyebrow}
+          title={page.campaignManagement.title}
+          subtext={page.campaignManagement.subtitle}
+          className="mb-14"
+        />
+        <StickyStory
+          steps={page.campaignManagement.steps.map((s, idx) => ({
+            number: s.number,
+            title: s.title,
+            description: s.description,
+            image: MGMT_IMAGES[idx % MGMT_IMAGES.length] ?? "/media/team-collab.jpg",
+            imageAlt: `${s.title} — Campaign Management`,
+          }))}
+        />
+      </Section>
+
+      {/* 6. SOFT TINTED: CPI Secondary Spotlight (TiltCard w/ cyan header photo) */}
+      <Section id={page.cpiSection.id} variant="tinted" className="scroll-mt-32">
+        <TiltCard className="overflow-hidden rounded-3xl border border-[#A5F3FC] bg-white shadow-xl">
+          <div className="grid lg:grid-cols-12">
+            <div className="relative min-h-[240px] lg:col-span-4">
+              <Image
+                src="/media/hero-services.jpg"
+                alt="Mobile app install CPI secondary service"
+                fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(6,182,212,0.75) 0%, rgba(11,27,63,0.72) 100%)",
+                }}
+              />
+              <div className="relative z-10 flex h-full flex-col justify-between p-7 text-white">
+                <Badge variant="cyan" className="w-fit border-white/30 bg-white/95 text-[#0E7490]">
+                  {page.cpiSection.badge}
+                </Badge>
+                <div className="mt-8">
+                  <h2 className="font-heading text-2xl font-extrabold text-white">
+                    {page.cpiSection.title}
+                  </h2>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-8 lg:col-span-8">
+              <p className="text-base leading-7 text-[#475569]">{page.cpiSection.description}</p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                {page.cpiSection.features.map((f) => (
+                  <FeatureCard
+                    key={f.title}
+                    icon={f.icon}
+                    title={f.title}
+                    description={f.description}
+                    accentColor="#06B6D4"
+                  />
+                ))}
+              </div>
+              <div className="mt-6">
+                <MagneticButton href={page.cpiSection.cta.href} variant="theme">
                   {page.cpiSection.cta.label}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-            </Reveal>
+                </MagneticButton>
+              </div>
+            </div>
           </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {page.cpiSection.features.map((feature, idx) => (
-              <Reveal key={feature.title} delay={idx * 0.05}>
-                <FeatureCard
-                  icon={feature.icon}
-                  title={feature.title}
-                  description={feature.description}
-                  accentColor="#06B6D4"
-                />
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        </TiltCard>
       </Section>
 
-      {/* Compact Old-Site Capabilities Band */}
-      <Section variant="slate" size="sm">
-        <Reveal>
-          <SectionHeading
-            eyebrow={page.coreCapabilities.eyebrow}
-            title={page.coreCapabilities.title}
-            align="center"
-          />
-        </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {page.coreCapabilities.items.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 0.04}>
-              <FeatureCard
-                icon={item.icon}
-                title={item.title}
-                description={item.description}
-              />
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* FAQ */}
+      {/* 7. FAQ */}
       <Section variant="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <Reveal>
-              <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
-            </Reveal>
+            <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
           </div>
           <div className="lg:col-span-8">
-            <Reveal delay={0.08}>
-              <FAQAccordion items={page.faq.items} withJsonLd />
-            </Reveal>
+            <FAQAccordion items={page.faq.items} withJsonLd />
           </div>
         </div>
       </Section>
 
-      <CTABand
-        title={page.finalCta.title}
-        subtitle={page.finalCta.subtitle}
-        primaryButton={page.finalCta.primaryButton}
-        secondaryButton={page.finalCta.secondaryButton}
-      />
-    </>
+      {/* 8. FULL-WIDTH PARALLAX CTA BAND */}
+      <section className="relative overflow-hidden py-24 text-center text-white">
+        <ParallaxImage
+          src="/media/hero-services.jpg"
+          alt="Launch a US CPL campaign"
+          className="absolute inset-0"
+          imageClassName="opacity-45"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(13,148,136,0.82) 55%, rgba(16,185,129,0.75) 100%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-2xl px-4">
+          <RevealText
+            as="h2"
+            text={page.finalCta.title}
+            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
+          />
+          <p className="mt-4 text-base leading-7 text-slate-100 sm:text-lg">
+            {page.finalCta.subtitle}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton href={page.finalCta.primaryButton.href} variant="amber">
+              {page.finalCta.primaryButton.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+            {page.finalCta.secondaryButton && (
+              <MagneticButton href={page.finalCta.secondaryButton.href} variant="outline-light">
+                {page.finalCta.secondaryButton.label}
+              </MagneticButton>
+            )}
+          </div>
+        </div>
+      </section>
+    </PageTheme>
   );
 }

@@ -5,13 +5,43 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, ShieldCheck, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { PageHero } from "@/components/page-hero";
-import { CTABand, FAQAccordion, Reveal, Section, SectionHeading } from "@/components/sections";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PageTheme } from "@/components/page-theme";
+import { VerticalHeroIcon } from "@/components/verticals/vertical-hero-icon";
+import { VerticalLeadFlow } from "@/components/verticals/vertical-lead-flow";
+import {
+  GradientBlobs,
+  HorizontalScroll,
+  MagneticButton,
+  ParallaxImage,
+  RevealText,
+  TiltCard,
+} from "@/components/motion/index";
+import { FAQAccordion, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getSiteContent, getVerticalBySlug } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 import { hexToRgba } from "@/lib/utils";
+
+const VERTICAL_HERO_FALLBACKS: Record<string, string> = {
+  "auto-insurance": "/media/hero-home.jpg",
+  "home-insurance": "/media/hero-about.jpg",
+  education: "/media/team-collab.jpg",
+  loans: "/media/hero-services.jpg",
+  "debt-relief": "/media/hero-quality.jpg",
+  sweepstakes: "/media/hero-contact.jpg",
+  gaming: "/media/hero-publishers.jpg",
+  "app-installs": "/media/hero-advertisers.jpg",
+};
+
+const SIDE_NAV_ITEMS = [
+  { id: "overview", label: "Overview" },
+  { id: "lead-types", label: "Leads We Deliver" },
+  { id: "lead-flow", label: "How Leads Flow" },
+  { id: "validation", label: "Validation & Buyers" },
+  { id: "compliance", label: "Compliance" },
+  { id: "faq", label: "FAQ" },
+];
 
 export function generateStaticParams() {
   return getAllVerticals().map((vertical) => ({ slug: vertical.slug }));
@@ -47,304 +77,392 @@ export default async function VerticalDetailPage({
     notFound();
   }
 
-  const Icon = getIcon(vertical.icon);
   const otherVerticals = getAllVerticals().filter((v) => v.slug !== vertical.slug);
 
-  // Check if client has uploaded /public/images/verticals/{slug}.webp yet
   const publicImgPath = path.join(process.cwd(), "public", vertical.image.src.replace(/^\//, ""));
   const hasRealImage = fs.existsSync(publicImgPath);
+  const heroBg = hasRealImage
+    ? vertical.image.src
+    : VERTICAL_HERO_FALLBACKS[vertical.slug] ?? "/media/hero-home.jpg";
 
   return (
-    <>
-      <PageHero
-        eyebrow={vertical.hero.eyebrow}
-        title={vertical.hero.title}
-        subtitle={vertical.hero.subtitle}
-        accentColor={vertical.color}
-        primaryButton={vertical.hero.primaryButton}
-        secondaryButton={vertical.hero.secondaryButton}
-        breadcrumbs={[
-          { name: site.ui.breadcrumbHome, path: "/" },
-          { name: site.ui.backToVerticals, path: "/verticals" },
-          { name: vertical.name, path: `/verticals/${vertical.slug}` },
-        ]}
-      />
+    <PageTheme verticalColor={vertical.color}>
+      {/* 1. FULL-BLEED VERTICAL COLOR-OVERLAY HERO + ANIMATING ICON */}
+      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-24 sm:pt-20">
+        <ParallaxImage
+          src={heroBg}
+          alt={vertical.image.alt}
+          priority
+          className="absolute inset-0"
+          imageClassName="opacity-50"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `linear-gradient(125deg, rgba(11,27,63,0.92) 0%, ${hexToRgba(vertical.color, 0.82)} 60%, rgba(11,27,63,0.88) 100%)`,
+          }}
+        />
+        <GradientBlobs />
+        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
 
-      {/* Overview + Image Slot */}
-      <Section variant="white">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1B3F]">
-              {vertical.overview.heading}
-            </h2>
-            <div className="mt-5 space-y-4">
-              {vertical.overview.paragraphs.map((p) => (
-                <p key={p.slice(0, 24)} className="text-base leading-8 text-[#475569]">
-                  {p}
-                </p>
-              ))}
-            </div>
-            {vertical.prelanderHref && (
-              <div className="mt-7">
-                <Button asChild variant="secondary">
-                  <Link href={vertical.prelanderHref}>
-                    Preview Interactive Prelander Flow
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </Button>
-              </div>
-            )}
-          </Reveal>
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
+            <Breadcrumbs
+              items={[
+                { name: site.ui.breadcrumbHome, path: "/" },
+                { name: site.ui.backToVerticals, path: "/verticals" },
+                { name: vertical.name, path: `/verticals/${vertical.slug}` },
+              ]}
+            />
+          </div>
 
-          <Reveal delay={0.08} className="lg:col-span-6">
-            {hasRealImage ? (
-              <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] shadow-[0_20px_48px_-20px_rgba(11,27,63,0.16)]">
-                <Image
-                  src={vertical.image.src}
-                  alt={vertical.image.alt}
-                  width={720}
-                  height={480}
-                  className="h-auto w-full object-cover"
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                <span
+                  className="h-2.5 w-2.5 rounded-full bg-white"
+                  aria-hidden="true"
                 />
+                {vertical.hero.eyebrow}
+              </span>
+
+              <RevealText
+                as="h1"
+                text={vertical.hero.title}
+                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+              />
+
+              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
+                {vertical.hero.subtitle}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <MagneticButton href={vertical.hero.primaryButton.href} variant="amber">
+                  {vertical.hero.primaryButton.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </MagneticButton>
+                <MagneticButton href={vertical.hero.secondaryButton.href} variant="outline-light">
+                  {vertical.hero.secondaryButton.label}
+                </MagneticButton>
               </div>
-            ) : (
-              <div
-                className="flex aspect-[3/2] flex-col items-center justify-center rounded-3xl border p-8 text-center"
+            </div>
+
+            <div className="lg:col-span-4">
+              <VerticalHeroIcon
+                icon={vertical.icon}
+                color={vertical.color}
+                model={vertical.model}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. STICKY SIDE NAVIGATION + STRUCTURED CONTENT */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12">
+            {/* Sticky Left Side Nav */}
+            <aside className="hidden lg:col-span-3 lg:block">
+              <nav
+                aria-label="Vertical sections"
+                className="sticky top-28 rounded-2xl border p-5"
                 style={{
-                  background: `radial-gradient(circle at 25% 20%, ${hexToRgba(vertical.color, 0.16)} 0%, #F8FAFC 65%)`,
-                  borderColor: hexToRgba(vertical.color, 0.25),
+                  backgroundColor: hexToRgba(vertical.color, 0.05),
+                  borderColor: hexToRgba(vertical.color, 0.2),
                 }}
               >
-                <div
-                  className="flex h-20 w-20 items-center justify-center rounded-3xl shadow-sm"
-                  style={{
-                    backgroundColor: hexToRgba(vertical.color, 0.16),
-                    color: vertical.color,
-                  }}
+                <p
+                  className="mb-3 font-heading text-xs font-extrabold uppercase tracking-wider"
+                  style={{ color: vertical.color }}
                 >
-                  <Icon className="h-10 w-10" aria-hidden="true" />
+                  {vertical.shortName} Guide
+                </p>
+                <ul className="space-y-1.5 text-sm">
+                  {SIDE_NAV_ITEMS.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="block rounded-lg px-3 py-2 font-medium text-[#334155] transition-colors hover:bg-white hover:text-[#0B1B3F]"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
+
+            {/* Right Main Content */}
+            <div className="space-y-16 lg:col-span-9">
+              {/* Overview: Image + Text Split */}
+              <div id="overview" className="scroll-mt-28 grid items-center gap-8 md:grid-cols-12">
+                <div className="md:col-span-6">
+                  <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1B3F]">
+                    {vertical.overview.heading}
+                  </h2>
+                  <div className="mt-4 space-y-4">
+                    {vertical.overview.paragraphs.map((p) => (
+                      <p key={p.slice(0, 24)} className="text-base leading-7 text-[#475569]">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
                 </div>
-                <p className="mt-5 font-heading text-xl font-extrabold text-[#0B1B3F]">
-                  {vertical.name}
-                </p>
-                <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-[#64748B]">
-                  Image Slot: {vertical.image.src}
-                </p>
-              </div>
-            )}
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* What Leads We Deliver (Lead Types + Data Fields Captured) */}
-      <Section variant="slate">
-        <Reveal>
-          <SectionHeading
-            eyebrow="What Leads We Deliver"
-            title={`Lead types & qualification fields for ${vertical.shortName}.`}
-          />
-        </Reveal>
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <Reveal>
-            <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-7">
-              <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">Lead Types</h3>
-              <ul className="mt-4 space-y-3">
-                {vertical.leadTypes.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0"
-                      style={{ color: vertical.color }}
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div
-              className="h-full rounded-2xl border p-7"
-              style={{
-                backgroundColor: hexToRgba(vertical.color, 0.05),
-                borderColor: hexToRgba(vertical.color, 0.25),
-              }}
-            >
-              <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
-                Data Fields Captured
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {vertical.qualificationFields.map((field) => (
-                  <li key={field} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
-                    <span
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: vertical.color }}
-                      aria-hidden="true"
-                    />
-                    <span>{field}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* Traffic Sources + Validation + Who It's For */}
-      <Section variant="white">
-        <div className="grid gap-6 lg:grid-cols-3">
-          <Reveal>
-            <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
-              <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
-                Traffic Sources Used
-              </h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {vertical.trafficSources.map((source) => (
-                  <span
-                    key={source}
-                    className="rounded-full border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1B3F]"
+                <div className="md:col-span-6">
+                  <div
+                    className="relative overflow-hidden rounded-3xl border shadow-xl"
+                    style={{ borderColor: hexToRgba(vertical.color, 0.3) }}
                   >
-                    {source}
-                  </span>
-                ))}
-              </div>
-              <h4 className="mt-6 font-heading text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                Delivery Options
-              </h4>
-              <ul className="mt-2.5 space-y-1.5">
-                {vertical.deliveryOptions.map((opt) => (
-                  <li key={opt} className="text-sm text-[#475569]">
-                    • {opt}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5" style={{ color: vertical.color }} aria-hidden="true" />
-                <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
-                  How We Validate Leads
-                </h3>
-              </div>
-              <ul className="mt-4 space-y-3">
-                {vertical.validationSteps.map((step) => (
-                  <li key={step} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0"
-                      style={{ color: vertical.color }}
-                      aria-hidden="true"
+                    <Image
+                      src={heroBg}
+                      alt={vertical.image.alt}
+                      width={640}
+                      height={440}
+                      className="h-72 w-full object-cover"
                     />
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5" style={{ color: vertical.color }} aria-hidden="true" />
-                <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">Who It&apos;s For</h3>
-              </div>
-              <ul className="mt-4 space-y-3">
-                {vertical.idealAdvertisers.map((buyer) => (
-                  <li key={buyer} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
-                    <span
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: vertical.color }}
+                    <div
                       aria-hidden="true"
+                      className="absolute inset-0"
+                      style={{
+                        background: `linear-gradient(180deg, ${hexToRgba(vertical.color, 0.14)} 0%, rgba(11,27,63,0.75) 100%)`,
+                      }}
                     />
-                    <span>{buyer}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
+                    <p className="absolute bottom-4 left-5 right-5 font-heading text-sm font-bold text-white">
+                      {vertical.name} • {vertical.model}
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-        {/* Compliance Notes */}
-        <Reveal delay={0.12} className="mt-8">
-          <div
-            className="rounded-2xl border p-7"
-            style={{
-              backgroundColor: hexToRgba(vertical.color, 0.06),
-              borderColor: hexToRgba(vertical.color, 0.25),
-            }}
-          >
-            <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
-              Compliance Notes for {vertical.name}
-            </h3>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-              {vertical.complianceNotes.map((note) => (
-                <li key={note} className="flex items-start gap-2 text-sm leading-6 text-[#334155]">
-                  <ShieldCheck
-                    className="mt-0.5 h-4 w-4 shrink-0"
-                    style={{ color: vertical.color }}
-                    aria-hidden="true"
+              {/* Leads We Deliver */}
+              <div id="lead-types" className="scroll-mt-28">
+                <SectionHeading
+                  eyebrow="What Leads We Deliver"
+                  title={`Lead types & qualification fields for ${vertical.shortName}.`}
+                />
+                <div className="mt-8 grid gap-6 md:grid-cols-2">
+                  <TiltCard className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
+                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">Lead Types</h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {vertical.leadTypes.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
+                          <CheckCircle2
+                            className="mt-0.5 h-5 w-5 shrink-0"
+                            style={{ color: vertical.color }}
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </TiltCard>
+
+                  <TiltCard
+                    className="rounded-2xl border p-7"
+                    glowColor={hexToRgba(vertical.color, 0.25)}
+                  >
+                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
+                      Data Fields Captured
+                    </h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {vertical.qualificationFields.map((field) => (
+                        <li key={field} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
+                          <span
+                            className="mt-2 h-2 w-2 shrink-0 rounded-full"
+                            style={{ backgroundColor: vertical.color }}
+                            aria-hidden="true"
+                          />
+                          <span>{field}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </TiltCard>
+                </div>
+              </div>
+
+              {/* Animated How Leads Flow Diagram */}
+              <div id="lead-flow" className="scroll-mt-28">
+                <SectionHeading
+                  eyebrow="Animated Flow"
+                  title={`How ${vertical.shortName} leads move to your CRM.`}
+                />
+                <div className="mt-6">
+                  <VerticalLeadFlow
+                    name={vertical.name}
+                    color={vertical.color}
+                    sources={vertical.trafficSources}
                   />
-                  <span>{note}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </Section>
+                </div>
+              </div>
 
-      {/* 4 Vertical-Specific FAQs (FAQPage JSON-LD) */}
-      <Section variant="slate">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <Reveal>
-              <SectionHeading eyebrow="FAQ" title={`${vertical.shortName} questions`} />
-            </Reveal>
-          </div>
-          <div className="lg:col-span-8">
-            <Reveal delay={0.08}>
-              <FAQAccordion items={vertical.faq} withJsonLd />
-            </Reveal>
+              {/* Validation & Who It's For */}
+              <div id="validation" className="scroll-mt-28 grid gap-6 md:grid-cols-2">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="h-5 w-5" style={{ color: vertical.color }} aria-hidden="true" />
+                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
+                      How We Validate Leads
+                    </h3>
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {vertical.validationSteps.map((step) => (
+                      <li key={step} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0"
+                          style={{ color: vertical.color }}
+                          aria-hidden="true"
+                        />
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
+                  <div className="flex items-center gap-2">
+                    <Users className="h-5 w-5" style={{ color: vertical.color }} aria-hidden="true" />
+                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">Who It&apos;s For</h3>
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {vertical.idealAdvertisers.map((buyer) => (
+                      <li key={buyer} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
+                        <span
+                          className="mt-2 h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: vertical.color }}
+                          aria-hidden="true"
+                        />
+                        <span>{buyer}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Compliance Banner */}
+              <div
+                id="compliance"
+                className="scroll-mt-28 rounded-3xl border p-7 sm:p-8"
+                style={{
+                  backgroundColor: hexToRgba(vertical.color, 0.07),
+                  borderColor: hexToRgba(vertical.color, 0.28),
+                }}
+              >
+                <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
+                  Compliance Notes for {vertical.name}
+                </h3>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                  {vertical.complianceNotes.map((note) => (
+                    <li key={note} className="flex items-start gap-2 text-sm leading-6 text-[#334155]">
+                      <ShieldCheck
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        style={{ color: vertical.color }}
+                        aria-hidden="true"
+                      />
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* FAQ */}
+              <div id="faq" className="scroll-mt-28">
+                <SectionHeading eyebrow="FAQ" title={`${vertical.shortName} questions`} className="mb-6" />
+                <FAQAccordion items={vertical.faq} withJsonLd />
+              </div>
+            </div>
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Related Verticals Row */}
-      <Section variant="white" size="sm">
-        <h2 className="font-heading text-xl font-bold text-[#0B1B3F]">Related Verticals</h2>
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          {otherVerticals.map((other) => (
-            <Link
-              key={other.slug}
-              href={`/verticals/${other.slug}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-sm font-semibold text-[#0B1B3F] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF]"
+      {/* 3. RELATED VERTICALS: HorizontalScroll */}
+      <section className="overflow-hidden border-t border-[#E2E8F0] bg-[#F8FAFC] py-20">
+        <div className="mx-auto mb-10 max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="More Verticals" title="Explore Related US Verticals" />
+        </div>
+        <HorizontalScroll className="px-4 sm:px-6 lg:px-8">
+          {otherVerticals.map((other) => {
+            const OtherIcon = getIcon(other.icon);
+            const img = VERTICAL_HERO_FALLBACKS[other.slug] ?? "/media/hero-home.jpg";
+            return (
+              <Link
+                key={other.slug}
+                href={`/verticals/${other.slug}`}
+                className="group relative flex h-[340px] w-[260px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-lg transition-transform duration-300 hover:-translate-y-1.5 sm:w-[290px]"
+              >
+                <Image
+                  src={img}
+                  alt={other.name}
+                  fill
+                  sizes="300px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-108"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{
+                    background: `linear-gradient(180deg, ${hexToRgba(other.color, 0.35)} 0%, ${hexToRgba(other.color, 0.85)} 65%, rgba(11,27,63,0.95) 100%)`,
+                  }}
+                />
+                <div className="relative z-10 flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
+                    <OtherIcon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0B1B3F]">
+                    {other.model}
+                  </span>
+                </div>
+                <div className="relative z-10">
+                  <h3 className="font-heading text-xl font-extrabold text-white">{other.name}</h3>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-white">
+                    Explore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </HorizontalScroll>
+      </section>
+
+      {/* 4. VERTICAL-THEMED PARALLAX CTA BAND */}
+      <section className="relative overflow-hidden py-24 text-center text-white">
+        <ParallaxImage
+          src={heroBg}
+          alt={`Get ${vertical.name} leads`}
+          className="absolute inset-0"
+          imageClassName="opacity-45"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `linear-gradient(125deg, rgba(11,27,63,0.94) 0%, ${hexToRgba(vertical.color, 0.85)} 100%)`,
+          }}
+        />
+        <div className="relative mx-auto max-w-2xl px-4">
+          <RevealText
+            as="h2"
+            text={`Get ${vertical.name} Leads`}
+            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
+          />
+          <p className="mt-4 text-base leading-7 text-slate-100 sm:text-lg">
+            Share your target US states, qualifying filters, and daily caps—our team responds with a structured plan.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton
+              href={`/advertisers?vertical=${vertical.slug}#inquiry`}
+              variant="amber"
             >
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: other.color }}
-                aria-hidden="true"
-              />
-              {other.name}
-            </Link>
-          ))}
+              Get {vertical.shortName} Leads
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+            <MagneticButton href="/publishers" variant="outline-light">
+              Become a Publisher
+            </MagneticButton>
+          </div>
         </div>
-      </Section>
-
-      {/* CTA Band preselecting this vertical */}
-      <CTABand
-        title={`Get ${vertical.name} Leads`}
-        subtitle="Share your target US states, qualifying filters, and daily caps—our team responds with a structured plan."
-        primaryButton={{
-          label: `Get ${vertical.shortName} Leads`,
-          href: `/advertisers?vertical=${vertical.slug}#inquiry`,
-        }}
-        secondaryButton={{
-          label: "Become a Publisher",
-          href: "/publishers",
-        }}
-      />
-    </>
+      </section>
+    </PageTheme>
   );
 }
