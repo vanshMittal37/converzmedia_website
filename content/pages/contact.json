@@ -1,0 +1,97 @@
+{
+  "seo": {
+    "title": "Contact ConverzMedia — Let's Talk",
+    "description": "Get in touch with ConverzMedia for US CPL advertiser campaigns, publisher partnerships, or general inquiries. Email partners@converzmedia.com.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Let's Talk",
+    "subtitle": "Have a US CPL brief, publisher application, or compliance question? Reach us directly or send a message below."
+  },
+  "cards": {
+    "emailTitle": "Email Us",
+    "emailButton": "partners@converzmedia.com",
+    "whatsappTitle": "WhatsApp",
+    "whatsappButton": "Chat on WhatsApp",
+    "whatsappFallback": "WhatsApp number TODO — use email or the form below.",
+    "socialsTitle": "Connect With Us",
+    "socialsSubtitle": "LinkedIn, Instagram & Facebook"
+  },
+  "office": {
+    "addressLabel": "Office Address",
+    "hoursLabel": "Business Hours",
+    "addressValue": "TODO: Insert registered US office address, City, State ZIP",
+    "hoursValue": "TODO: Confirm hours (e.g., Mon – Fri, 9:00 AM – 6:00 PM EST)"
+  },
+  "directInfo": {
+    "heading": "Direct Contact Details",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "hoursLabel": "Business Hours",
+    "addressLabel": "Address",
+    "responseNote": "We aim to reply to qualified business inquiries within one US business day."
+  },
+  "form": {
+    "heading": "Send an Enquiry",
+    "subheading": "Choose who you are below so we route your message directly to the right team.",
+    "toggleLabel": "I am a...",
+    "inquiryTypes": [
+      { "value": "advertiser", "label": "Advertiser" },
+      { "value": "publisher", "label": "Publisher" },
+      { "value": "general", "label": "Other" }
+    ],
+    "fields": {
+      "inquiryType": { "label": "I am a..." },
+      "name": { "label": "Full Name *", "placeholder": "Alex Morgan" },
+      "company": { "label": "Company *", "placeholder": "Your company name" },
+      "email": { "label": "Email *", "placeholder": "name@company.com" },
+      "phone": { "label": "Phone (optional)", "placeholder": "+1 (555) 123-4567" },
+      "vertical": {
+        "label": "Primary Vertical (optional)",
+        "placeholder": "Select a vertical",
+        "options": [
+          "Auto Insurance",
+          "Home Insurance & Home Services",
+          "Education",
+          "Loans & Lending",
+          "Debt Relief",
+          "Sweepstakes",
+          "Gaming",
+          "Mobile App Installs (CPI)",
+          "Multiple / Other"
+        ]
+      },
+      "message": {
+        "label": "Message *",
+        "placeholder": "Share your target US states, CPL/CPI goals, traffic sources, or questions..."
+      },
+      "consent": {
+        "label": "I agree to be contacted by ConverzMedia regarding this enquiry in accordance with the Privacy Policy."
+      }
+    },
+    "submitButton": "Send Message",
+    "submittingButton": "Sending...",
+    "successTitle": "Message received.",
+    "successMessage": "Thank you for contacting ConverzMedia. A confirmation copy has been sent to your email and our team will reply shortly.",
+    "errorFallback": "We could not send your message right now. Please email partners@converzmedia.com directly."
+  },
+  "faq": {
+    "eyebrow": "Quick FAQ",
+    "title": "Before you reach out",
+    "items": [
+      {
+        "question": "How quickly do you respond to new inquiries?",
+        "answer": "Our partnerships team reviews new advertiser and publisher enquiries promptly and aims to reply within one US business day."
+      },
+      {
+        "question": "What helps speed up an advertiser quote?",
+        "answer": "Include your vertical, target US states, lead filters, estimated monthly volume, and CRM/API delivery preference."
+      },
+      {
+        "question": "Where should publishers apply for offers?",
+        "answer": "You can toggle 'Publisher' in the form above or submit full traffic details on our dedicated Publishers registration page."
+      }
+    ]
+  }
+}

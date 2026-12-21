@@ -1,0 +1,148 @@
+{
+  "slug": "auto-insurance",
+  "verticalSlug": "auto-insurance",
+  "brandName": "ConverzMedia",
+  "color": "#2563EB",
+  "seo": {
+    "title": "Compare Auto Insurance Quotes in Minutes",
+    "description": "Answer a few quick questions to compare auto insurance coverage options from US providers. Free, no obligation.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Fast • Free • No Obligation",
+    "title": "Compare Auto Insurance Quotes in Minutes",
+    "subtitle": "See personalized coverage options tailored to your ZIP code, vehicle profile, and driving needs.",
+    "ctaLabel": "Compare Quotes",
+    "mode": "zip",
+    "zipPlaceholder": "Enter 5-digit ZIP code"
+  },
+  "benefits": [
+    {
+      "icon": "CheckCircle2",
+      "title": "100% Free to Compare",
+      "description": "No fee or credit card required to review your coverage options."
+    },
+    {
+      "icon": "ShieldCheck",
+      "title": "No Obligation",
+      "description": "Review available options at your own pace with zero commitment."
+    },
+    {
+      "icon": "Gauge",
+      "title": "Takes About 2 Minutes",
+      "description": "Simple one-question-at-a-time flow designed for mobile speed."
+    }
+  ],
+  "howItWorks": {
+    "title": "How It Works",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Enter Your ZIP & Basics",
+        "description": "Tell us a few quick details about your vehicle and current coverage."
+      },
+      {
+        "number": "02",
+        "title": "Match With Options",
+        "description": "Your profile is matched against participating US insurance partners."
+      },
+      {
+        "number": "03",
+        "title": "Compare & Choose",
+        "description": "Review personalized quotes and select the policy that fits your budget."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "zip",
+      "question": "What is your ZIP code?",
+      "helperText": "Used to find coverage options available in your area.",
+      "inputType": "zip",
+      "placeholder": "e.g., 75201"
+    },
+    {
+      "id": "currently_insured",
+      "question": "Are you currently insured?",
+      "inputType": "choice",
+      "options": ["Yes, currently insured", "No, currently uninsured"]
+    },
+    {
+      "id": "vehicle_year",
+      "question": "What year is your primary vehicle?",
+      "inputType": "choice",
+      "options": ["2022 – 2026", "2018 – 2021", "2013 – 2017", "2012 or older"]
+    },
+    {
+      "id": "vehicle_make",
+      "question": "What make is your primary vehicle?",
+      "inputType": "choice",
+      "options": ["Toyota", "Honda", "Ford", "Chevrolet", "Nissan", "Hyundai", "BMW", "Other Make"]
+    },
+    {
+      "id": "vehicle_count",
+      "question": "How many vehicles do you want to insure?",
+      "inputType": "choice",
+      "options": ["1 Vehicle", "2 Vehicles", "3 Vehicles", "4+ Vehicles"]
+    },
+    {
+      "id": "homeowner",
+      "question": "Do you own or rent your home?",
+      "inputType": "choice",
+      "options": ["Own my home", "Rent my home"]
+    },
+    {
+      "id": "age_range",
+      "question": "What is your age range?",
+      "inputType": "choice",
+      "options": ["18 – 24", "25 – 34", "35 – 49", "50 – 64", "65+"]
+    },
+    {
+      "id": "name",
+      "question": "What is your full name?",
+      "inputType": "text",
+      "placeholder": "Alex Morgan"
+    },
+    {
+      "id": "email",
+      "question": "Where should we send your quote summary?",
+      "inputType": "email",
+      "placeholder": "alex@email.com"
+    },
+    {
+      "id": "phone",
+      "question": "What is the best phone number to reach you?",
+      "inputType": "phone",
+      "placeholder": "(555) 123-4567"
+    },
+    {
+      "id": "consent",
+      "question": "Review & Submit",
+      "helperText": "Confirm your consent below to complete your quote request.",
+      "inputType": "consent"
+    }
+  ],
+  "consent": {
+    "text": "TODO: client legal must supply final consent text. Placeholder: By checking this box and clicking Submit, I provide express written consent to be contacted by ConverzMedia and participating auto insurance partners regarding my quote request at the phone number and email provided, including via automated dialing technology or text messages. Consent is not a condition of purchase.",
+    "checkboxLabel": "I agree to the consent notice above, Privacy Policy, and Terms & Conditions."
+  },
+  "thankYou": {
+    "title": "Thank You! Your Request Is Complete.",
+    "description": "We have received your auto insurance quote details and are matching your profile with participating options.",
+    "note": "No obligation to purchase. Check your email and phone for updates."
+  },
+  "faq": [
+    {
+      "question": "Does checking quotes cost anything?",
+      "answer": "No. Submitting your details through this comparison flow is completely free with no obligation to buy."
+    },
+    {
+      "question": "How long does the form take?",
+      "answer": "Most drivers complete the guided questions in about 2 minutes on mobile or desktop."
+    },
+    {
+      "question": "Will my information be shared without consent?",
+      "answer": "No. Your request is only shared after you affirmatively check the consent box and click Submit."
+    }
+  ]
+}

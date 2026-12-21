@@ -1,0 +1,100 @@
+{
+  "slug": "loans",
+  "order": 4,
+  "category": "Finance",
+  "name": "Loans & Lending",
+  "shortName": "Loans",
+  "model": "CPL",
+  "color": "#14B8A6",
+  "icon": "Landmark",
+  "cardSummary": "US borrowers exploring personal loans, refinancing, and structured lending options via CPL funnels.",
+  "image": {
+    "src": "/images/verticals/loans.webp",
+    "alt": "Loans and lending CPL lead generation illustration"
+  },
+  "seo": {
+    "title": "Loans & Lending CPL Leads — US Borrowers",
+    "description": "Generate structured US personal loan and consumer lending CPL inquiries with state allowlists, honest disclosures, and ping-post delivery.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Loans & Lending • CPL",
+    "title": "Loans & Lending Leads",
+    "subtitle": "Drive filter-matched borrower inquiries for personal loans, debt consolidation, and consumer lending platforms using straightforward disclosures and real-time API or ping-post delivery.",
+    "primaryButton": {
+      "label": "Get Lending Leads",
+      "href": "/advertisers?vertical=loans#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Preview Loans Prelander",
+      "href": "/prelanders/personal-loans"
+    }
+  },
+  "overview": {
+    "heading": "Balanced qualification flows engineered for lending compliance.",
+    "paragraphs": [
+      "Consumer lending leaves zero margin for deceptive messaging. Ads that hint at guaranteed approvals harm trust and attract poor-fit applicants.",
+      "Our lending funnels present realistic borrowing options transparently while capturing the core bracketed fields lenders need for efficient underwriting and routing."
+    ]
+  },
+  "leadTypes": [
+    "Personal installment loan inquiries",
+    "Debt consolidation loan requests",
+    "Home-improvement financing leads",
+    "Consumer refinancing comparison leads"
+  ],
+  "qualificationFields": [
+    "Requested loan amount bracket",
+    "Primary loan purpose category",
+    "Self-reported credit range tier",
+    "US state residency & income band confirmation"
+  ],
+  "trafficSources": [
+    "Facebook & Instagram Ads",
+    "Social Paid Campaigns",
+    "Permission-Based Email Marketing",
+    "Vetted Financial Publisher Partnerships"
+  ],
+  "validationSteps": [
+    "Strict state-by-state allowlist and exclusion enforcement",
+    "Loan amount and credit-bracket routing rules",
+    "Automated duplicate, syntax, and bot screening",
+    "Transparent source tagging for funded-loan feedback"
+  ],
+  "idealAdvertisers": [
+    "Direct consumer lenders and fintech platforms",
+    "Lending marketplaces and ping-post networks",
+    "Credit unions expanding digital acquisition",
+    "Specialty home-improvement finance providers"
+  ],
+  "deliveryOptions": [
+    "Real-time API / Webhook",
+    "Ping-Post Routing",
+    "CRM Direct Integration"
+  ],
+  "complianceNotes": [
+    "TCPA-conscious consent language and lender-network disclosures",
+    "Zero 'guaranteed approval' or deceptive APR promises",
+    "State-restricted lending rules enforced prior to buyer delivery"
+  ],
+  "confirmNote": "TODO: Confirm supported loan types, state exclusions, credit-tier brackets, and regulatory wording with client.",
+  "prelanderHref": "/prelanders/personal-loans",
+  "faq": [
+    {
+      "question": "Can we exclude specific US states from our lending campaign?",
+      "answer": "Yes. State allowlists and blocklists are strictly enforced before any inquiry posts to your endpoint."
+    },
+    {
+      "question": "Do you integrate with lending ping-post trees?",
+      "answer": "Yes. We configure ping-post schemas, timeout thresholds, and dynamic bid rules during onboarding."
+    },
+    {
+      "question": "Are credit scores pulled inside the prelander?",
+      "answer": "No. Consumers select a self-reported credit tier bracket solely for initial program routing—no hard pull runs."
+    },
+    {
+      "question": "Can we preview the personal loans funnel first?",
+      "answer": "Yes. Walk through our interactive Personal Loans prelander demo linked above to inspect step flow and disclosure placement."
+    }
+  ]
+}

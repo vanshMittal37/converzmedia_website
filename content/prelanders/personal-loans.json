@@ -1,0 +1,155 @@
+{
+  "slug": "personal-loans",
+  "verticalSlug": "loans",
+  "brandName": "ConverzMedia",
+  "color": "#14B8A6",
+  "seo": {
+    "title": "Explore Personal Loan Options in Minutes",
+    "description": "Select your desired loan amount and answer a few quick questions to explore personal loan options. Free, no obligation.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Simple • Free • No Obligation",
+    "title": "See Your Personal Loan Options in Minutes",
+    "subtitle": "Slide to pick your target loan amount and complete a quick guided request with no obligation.",
+    "ctaLabel": "See My Options",
+    "mode": "slider",
+    "slider": {
+      "label": "Desired Loan Amount",
+      "min": 1000,
+      "max": 50000,
+      "step": 1000,
+      "defaultValue": 10000
+    }
+  },
+  "benefits": [
+    {
+      "icon": "CheckCircle2",
+      "title": "Free to Request",
+      "description": "Explore available personal loan options without paying any fee."
+    },
+    {
+      "icon": "ShieldCheck",
+      "title": "No Obligation",
+      "description": "Review terms carefully and decide only if an option works for you."
+    },
+    {
+      "icon": "Gauge",
+      "title": "Takes About 2 Minutes",
+      "description": "Fast, mobile-friendly questions built to save you time."
+    }
+  ],
+  "howItWorks": {
+    "title": "How It Works",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Choose Your Amount",
+        "description": "Select how much you'd like to borrow and what it's for."
+      },
+      {
+        "number": "02",
+        "title": "Share Basic Details",
+        "description": "Pick self-reported credit range, employment, income, and ZIP."
+      },
+      {
+        "number": "03",
+        "title": "Review Potential Options",
+        "description": "Connect with participating lending partners if matched."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "loan_amount",
+      "question": "How much would you like to borrow?",
+      "inputType": "slider",
+      "slider": {
+        "min": 1000,
+        "max": 50000,
+        "step": 1000,
+        "defaultValue": 10000,
+        "prefix": "$"
+      }
+    },
+    {
+      "id": "purpose",
+      "question": "What is the main purpose of the loan?",
+      "inputType": "choice",
+      "options": ["Debt Consolidation", "Home Improvement", "Major Purchase", "Medical Expense", "Other"]
+    },
+    {
+      "id": "credit_score",
+      "question": "How would you estimate your credit score range?",
+      "helperText": "Self-reported only—no hard credit pull on this form.",
+      "inputType": "choice",
+      "options": ["Excellent (720+)", "Good (660 – 719)", "Fair (600 – 659)", "Rebuilding (Under 600)"]
+    },
+    {
+      "id": "employment_status",
+      "question": "What is your current employment status?",
+      "inputType": "choice",
+      "options": ["Full-Time Employed", "Part-Time Employed", "Self-Employed", "Retired / Benefits", "Other"]
+    },
+    {
+      "id": "monthly_income",
+      "question": "What is your estimated monthly income (before tax)?",
+      "inputType": "choice",
+      "options": ["Under $2,000", "$2,000 – $3,999", "$4,000 – $5,999", "$6,000 – $9,999", "$10,000+"]
+    },
+    {
+      "id": "zip",
+      "question": "What is your ZIP code?",
+      "helperText": "Checks loan availability in your state.",
+      "inputType": "zip",
+      "placeholder": "e.g., 60601"
+    },
+    {
+      "id": "name",
+      "question": "What is your full name?",
+      "inputType": "text",
+      "placeholder": "Jordan Taylor"
+    },
+    {
+      "id": "email",
+      "question": "What is your email address?",
+      "inputType": "email",
+      "placeholder": "jordan@email.com"
+    },
+    {
+      "id": "phone",
+      "question": "What is the best phone number to reach you?",
+      "inputType": "phone",
+      "placeholder": "(555) 987-6543"
+    },
+    {
+      "id": "consent",
+      "question": "Review & Submit",
+      "helperText": "Confirm your consent below to submit your request.",
+      "inputType": "consent"
+    }
+  ],
+  "consent": {
+    "text": "TODO: client legal must supply final consent text. Placeholder: By checking this box and clicking Submit, I provide express written consent to be contacted by ConverzMedia and participating lending partners regarding my loan inquiry at the phone number and email provided, including via automated dialing technology or text messages. Consent is not a condition of obtaining a loan.",
+    "checkboxLabel": "I agree to the consent notice above, Privacy Policy, and Terms & Conditions."
+  },
+  "thankYou": {
+    "title": "Thank You! Your Request Was Submitted.",
+    "description": "We received your personal loan inquiry and are checking participation availability for your state and profile.",
+    "note": "Submitting a request does not guarantee loan approval. Always review final lender terms carefully."
+  },
+  "faq": [
+    {
+      "question": "Does this form guarantee loan approval?",
+      "answer": "No. ConverzMedia is not a lender and submitting details does not guarantee approval or specific rates."
+    },
+    {
+      "question": "Is a hard credit check run here?",
+      "answer": "No. You select a self-reported credit tier bracket solely to help match participating options."
+    },
+    {
+      "question": "How long does it take to complete?",
+      "answer": "Most visitors complete all steps in about 2 minutes."
+    }
+  ]
+}

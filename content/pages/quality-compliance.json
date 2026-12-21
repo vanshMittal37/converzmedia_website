@@ -1,0 +1,156 @@
+{
+  "seo": {
+    "title": "Quality & Compliance — ConverzMedia",
+    "description": "See how ConverzMedia structures lead validation, publisher traffic standards, and reporting transparency for US CPL campaigns.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Quality & Compliance",
+    "title": "Transparency Built Into Every Step Before a Lead Is Delivered",
+    "subtitle": "We treat lead quality and consumer clarity as operational habits—documented upfront, checked prior to posting, and traceable down to the traffic source.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Contact Our Team",
+      "href": "/contact?type=compliance"
+    }
+  },
+  "pipeline": {
+    "eyebrow": "Lead Validation Pipeline",
+    "title": "Five sequential checks from submission to buyer CRM.",
+    "subtitle": "Every incoming record moves through repeatable pre-delivery verification before it counts as a billable lead.",
+    "steps": [
+      {
+        "number": "01",
+        "icon": "FileCheck2",
+        "title": "Consent Capture",
+        "description": "Clear disclosures and affirmative submission steps are presented visibly before contact information is submitted.",
+        "confirmNote": "TODO: Confirm consent capture workflow and whether third-party certificate providers are used."
+      },
+      {
+        "number": "02",
+        "icon": "SlidersHorizontal",
+        "title": "Real-Time Data Checks",
+        "description": "Automated syntax, required-field, phone/email format, and US state/ZIP eligibility checks run immediately.",
+        "confirmNote": "TODO: Confirm exact real-time phone/email verification tools used."
+      },
+      {
+        "number": "03",
+        "icon": "Filter",
+        "title": "Duplicate Suppression",
+        "description": "Records are screened against recent campaign history and buyer-supplied suppression lists to prevent repeat outreach.",
+        "confirmNote": "TODO: Confirm deduplication lookback window and suppression API setup."
+      },
+      {
+        "number": "04",
+        "icon": "ShieldAlert",
+        "title": "Fraud & Bot Screening",
+        "description": "Automated timing, US IP alignment, and traffic-pattern checks help block bots and anomalous submissions.",
+        "confirmNote": "TODO: Confirm specific fraud-screening tools active in production."
+      },
+      {
+        "number": "05",
+        "icon": "Webhook",
+        "title": "Delivery & Returns Handling",
+        "description": "Validated leads post via encrypted endpoints with sub-ID tags, backed by documented return reasons and clear reconciliation windows.",
+        "confirmNote": "TODO: Confirm return window and credit/replacement policy."
+      }
+    ]
+  },
+  "commitments": {
+    "eyebrow": "Compliance Commitments",
+    "title": "Verified regulatory alignment tailored to each campaign.",
+    "subtitle": "Only practices marked confirmed by our legal and operations team are displayed publicly below.",
+    "fallbackMessage": "Specific compliance workflows (such as TCPA consent text, CAN-SPAM headers, DNC scrubbing, state-specific rules, and data privacy controls) are reviewed and documented inside each campaign brief and Insertion Order prior to launch. Reach us at partners@converzmedia.com for compliance review checklists.",
+    "items": [
+      {
+        "key": "tcpa",
+        "title": "TCPA Consent Workflows",
+        "description": "Explicit, documented prior express consent workflows aligned with advertiser legal counsel requirements.",
+        "confirmed": false,
+        "confirmNote": "TODO: Set confirmed: true once client & legal counsel verify exact TCPA claims."
+      },
+      {
+        "key": "can-spam",
+        "title": "CAN-SPAM Email Standards",
+        "description": "Accurate sender headers, valid physical address, and prompt opt-out processing across email promotions.",
+        "confirmed": false,
+        "confirmNote": "TODO: Set confirmed: true once client verifies email partner CAN-SPAM controls."
+      },
+      {
+        "key": "dnc",
+        "title": "DNC Scrubbing",
+        "description": "Federal and state Do-Not-Call suppression checks applied where outbound calling applies.",
+        "confirmed": false,
+        "confirmNote": "TODO: Set confirmed: true once client confirms DNC scrubbing responsibility & tooling."
+      },
+      {
+        "key": "state-rules",
+        "title": "State-Level Rule Enforcement",
+        "description": "Automated state allowlists and exclusions aligned to vertical licensing and lending regulations.",
+        "confirmed": false,
+        "confirmNote": "TODO: Set confirmed: true once client confirms state-rule coverage."
+      },
+      {
+        "key": "data-privacy",
+        "title": "US Data Privacy Alignment",
+        "description": "Data minimization, encrypted transport, and consumer privacy request workflows aligned with applicable US state laws.",
+        "confirmed": false,
+        "confirmNote": "TODO: Set confirmed: true once legal counsel finalizes CCPA/CPRA & state privacy posture."
+      }
+    ]
+  },
+  "publisherStandards": {
+    "eyebrow": "Publisher Traffic Standards",
+    "title": "Every partner operates under clear pre-approved rules.",
+    "subtitle": "Protecting advertisers starts with setting firm expectations for publishing partners before the first click.",
+    "items": [
+      {
+        "icon": "FileCheck",
+        "title": "Pre-Launch Creative Approval",
+        "description": "Ad copy, headlines, and prelanders are reviewed to eliminate misleading promises or unauthorized brand references."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "No Unapproved Incentives",
+        "description": "Lead-generation offers forbid incentivized placements unless explicitly approved in writing."
+      },
+      {
+        "icon": "Ban",
+        "title": "Zero Tolerance for Bots",
+        "description": "Automated submissions, click farms, and hidden redirects trigger immediate pause and source investigation."
+      },
+      {
+        "icon": "Eye",
+        "title": "Mandatory Sub-ID Tagging",
+        "description": "Every placement passes identifiable tracking parameters so issues can be isolated swiftly."
+      }
+    ]
+  },
+  "reportingTransparency": {
+    "eyebrow": "Reporting Transparency",
+    "title": "No black boxes between traffic spend and lead delivery.",
+    "subtitle": "Advertisers and publishers share clear visibility throughout every campaign lifecycle.",
+    "items": [
+      "Source-level sub-ID tagging attached to every delivered lead",
+      "Real-time postback status logs connecting delivery and disposition feedback",
+      "Clear daily summaries segmented by vertical, state, and channel",
+      "Straightforward written rejection reasons inside agreed return windows",
+      "Rapid throttling or pausing of underperforming placements"
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to review a tailored US CPL campaign?",
+    "subtitle": "Share your target vertical and compliance checklist—our team will reply with practical next steps.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Contact Compliance",
+      "href": "/contact?type=compliance"
+    }
+  }
+}

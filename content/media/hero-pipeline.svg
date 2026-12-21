@@ -1,0 +1,81 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CPL Lead Flow Architecture">
+  <defs>
+    <linearGradient id="h-card" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFF6FF"/>
+      <stop offset="1" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="h-flow" x1="120" y1="240" x2="520" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="0.5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#h-card)" stroke="#E2E8F0" stroke-width="2"/>
+  <circle cx="520" cy="90" r="110" fill="#38BDF8" fill-opacity="0.14"/>
+  <circle cx="110" cy="400" r="120" fill="#2563EB" fill-opacity="0.08"/>
+
+  <!-- Top Flow Label -->
+  <rect x="36" y="34" width="210" height="36" rx="18" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <circle cx="58" cy="52" r="5" fill="#2563EB"/>
+  <text x="72" y="57" fill="#0B1B3F" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CPL Acquisition Pipeline</text>
+
+  <!-- Stage 1: Traffic Sources -->
+  <rect x="36" y="102" width="166" height="252" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="56" y="132" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">TRAFFIC SOURCES</text>
+  <rect x="52" y="150" width="134" height="40" rx="10" fill="#EFF6FF"/>
+  <text x="68" y="175" fill="#1E3A8A" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Meta Paid Social</text>
+  <rect x="52" y="200" width="134" height="40" rx="10" fill="#F0F9FF"/>
+  <text x="68" y="225" fill="#0369A1" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Social Campaigns</text>
+  <rect x="52" y="250" width="134" height="40" rx="10" fill="#ECFEFF"/>
+  <text x="68" y="275" fill="#0E7490" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Email Marketing</text>
+  <rect x="52" y="300" width="134" height="40" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="68" y="325" fill="#334155" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Partner Network</text>
+
+  <!-- Connector 1 -->
+  <path d="M202 228H236" stroke="url(#h-flow)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M229 221L237 228L229 235" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 2: Validation Gate -->
+  <rect x="238" y="128" width="164" height="200" rx="18" fill="#0B1B3F"/>
+  <text x="258" y="160" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">QUALITY LAYER</text>
+  <rect x="256" y="178" width="128" height="34" rx="8" fill="#13295B"/>
+  <text x="270" y="200" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Consent Check</text>
+  <rect x="256" y="220" width="128" height="34" rx="8" fill="#13295B"/>
+  <text x="270" y="242" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Format &amp; Dedupe</text>
+  <rect x="256" y="262" width="128" height="34" rx="8" fill="#13295B"/>
+  <text x="270" y="284" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Geo &amp; Filter Match</text>
+
+  <!-- Connector 2 -->
+  <path d="M402 228H436" stroke="url(#h-flow)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M429 221L437 228L429 235" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 3: Delivery -->
+  <rect x="438" y="114" width="166" height="228" rx="18" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="458" y="144" fill="#2563EB" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">BUYER DELIVERY</text>
+  <rect x="454" y="164" width="134" height="50" rx="12" fill="#EFF6FF"/>
+  <text x="468" y="186" fill="#0B1B3F" font-family="system-ui, sans-serif" font-size="13" font-weight="700">API / Real-Time</text>
+  <text x="468" y="203" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Server-to-server post</text>
+  <rect x="454" y="226" width="134" height="50" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="468" y="248" fill="#0B1B3F" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CRM Ping-Post</text>
+  <text x="468" y="265" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Spec-matched routing</text>
+  <rect x="454" y="288" width="134" height="36" rx="10" fill="#ECFDF5"/>
+  <text x="468" y="311" fill="#047857" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CPL Billable Lead</text>
+
+  <!-- Bottom Bar: Vertical Dots -->
+  <rect x="36" y="384" width="568" height="60" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="58" y="419" fill="#0B1B3F" font-family="system-ui, sans-serif" font-size="12" font-weight="700">US Verticals</text>
+  <circle cx="176" cy="414" r="6" fill="#2563EB"/>
+  <text x="188" y="418" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Auto</text>
+  <circle cx="232" cy="414" r="6" fill="#10B981"/>
+  <text x="244" y="418" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Home</text>
+  <circle cx="292" cy="414" r="6" fill="#8B5CF6"/>
+  <text x="304" y="418" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Edu</text>
+  <circle cx="344" cy="414" r="6" fill="#14B8A6"/>
+  <text x="356" y="418" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Loans</text>
+  <circle cx="408" cy="414" r="6" fill="#F97316"/>
+  <text x="420" y="418" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Debt</text>
+  <circle cx="464" cy="414" r="6" fill="#EC4899"/>
+  <text x="476" y="418" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Sweeps</text>
+  <circle cx="534" cy="414" r="6" fill="#06B6D4"/>
+  <text x="546" y="418" fill="#475569" font-family="system-ui, sans-serif" font-size="11">CPI</text>
+</svg>

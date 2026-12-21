@@ -1,0 +1,175 @@
+{
+  "seo": {
+    "title": "For Publishers & Affiliates — US CPL Offers",
+    "description": "Partner with ConverzMedia to monetize compliant US traffic on direct CPL offers and secondary CPI campaigns with responsive affiliate support.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "For Publishers & Affiliates",
+    "title": "Monetize Compliant US Traffic With Direct CPL & CPI Offers",
+    "subtitle": "Work with transparent offer guidelines, reliable tracking, responsive affiliate management, and evergreen US consumer verticals.",
+    "primaryButton": {
+      "label": "Register as a Publisher",
+      "href": "#register"
+    },
+    "secondaryButton": {
+      "label": "Explore Verticals",
+      "href": "/verticals"
+    }
+  },
+  "benefits": {
+    "eyebrow": "Why Publish With Us",
+    "title": "Six reasons serious media buyers partner with ConverzMedia.",
+    "items": [
+      {
+        "icon": "Gauge",
+        "title": "Competitive Payouts",
+        "description": "Performance-aligned CPL rates—and select CPI payouts—built around clean, sustainable traffic."
+      },
+      {
+        "icon": "CheckCircle2",
+        "title": "Timely Payments",
+        "description": "Clear reconciliation schedules and dependable payout processing after validation closes.",
+        "confirmNote": "TODO: Confirm publisher payment terms (e.g., Net-15 / Net-30) and payout methods."
+      },
+      {
+        "icon": "Target",
+        "title": "Exclusive Offers",
+        "description": "Direct campaign opportunities across high-demand US insurance, home, finance, and education verticals."
+      },
+      {
+        "icon": "MessageSquare",
+        "title": "Dedicated Affiliate Manager",
+        "description": "Fast, direct support for cap increases, creative approvals, and performance feedback."
+      },
+      {
+        "icon": "LineChart",
+        "title": "Tracking Platform",
+        "description": "Sub-ID reporting, conversion status visibility, and reliable server-to-server postbacks.",
+        "confirmNote": "TODO: Confirm tracking platform name (e.g., Everflow, Trackier, Cake, or custom)."
+      },
+      {
+        "icon": "Layers",
+        "title": "Creative Support",
+        "description": "Pre-approved messaging guidance and compliance feedback to help launches clear review faster."
+      }
+    ]
+  },
+  "approvedTraffic": {
+    "eyebrow": "Traffic Compliance",
+    "title": "Traffic we accept — and what we do not accept.",
+    "confirmNote": "TODO: Client review — confirm exact prohibited traffic terms and any offer-specific exceptions.",
+    "allowedTitle": "Accepted Traffic Sources",
+    "allowed": [
+      "Facebook & Instagram paid social ads (pre-approved creatives)",
+      "Other compliant social media paid campaigns",
+      "Permission-based email marketing with active suppression & opt-out handling",
+      "Owned & operated content sites with clear consumer disclosures",
+      "Native or search placements when explicitly approved per offer"
+    ],
+    "prohibitedTitle": "Not Accepted",
+    "prohibited": [
+      "Incentivized traffic for lead offers unless explicitly permitted in writing",
+      "Misleading creatives, exaggerated savings claims, or fake endorsements",
+      "Bot traffic, click farms, or automated form submissions",
+      "Unsolicited spam email or ignored suppression/unsubscribe lists",
+      "Unauthorized brand bidding or hidden redirects"
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "How It Works",
+    "title": "Four steps from application to payout.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Apply",
+        "description": "Submit your traffic sources, vertical focus, and website details using the registration form below."
+      },
+      {
+        "number": "02",
+        "title": "Approval",
+        "description": "Our partner team reviews your application and aligns compliance expectations before activation."
+      },
+      {
+        "number": "03",
+        "title": "Get Offers & Links",
+        "description": "Receive approved CPL/CPI offer specs, tracking links, and creative guidance."
+      },
+      {
+        "number": "04",
+        "title": "Get Paid",
+        "description": "Send compliant US traffic, monitor validated conversions, and receive timely payouts."
+      }
+    ]
+  },
+  "registerForm": {
+    "eyebrow": "Publisher Registration",
+    "title": "Apply to Join Our Partner Network",
+    "subtitle": "Share your primary channels and vertical focus. Applications are reviewed by our affiliate team.",
+    "trafficOptions": ["Facebook", "Instagram", "Email", "Native", "Search", "Other"],
+    "fields": {
+      "name": { "label": "Full Name *", "placeholder": "Jordan Lee" },
+      "company": { "label": "Company / Network *", "placeholder": "Your media company" },
+      "email": { "label": "Work Email *", "placeholder": "jordan@media.com" },
+      "contactHandle": { "label": "Phone / Skype / Telegram *", "placeholder": "+1... or @telegram" },
+      "website": { "label": "Website / Traffic Source URL *", "placeholder": "https://www.yoursite.com" },
+      "trafficTypes": {
+        "label": "Traffic Types *",
+        "helper": "Select all channels you actively operate."
+      },
+      "verticals": {
+        "label": "Verticals of Interest *",
+        "helper": "Select one or more US verticals."
+      },
+      "monthlyVolume": {
+        "label": "Estimated Monthly Volume Range *",
+        "placeholder": "Select estimated range",
+        "options": [
+          "Starting out (under 1,000 actions / mo)",
+          "1,000 – 5,000 actions / mo",
+          "5,000 – 25,000 actions / mo",
+          "25,000+ actions / mo"
+        ]
+      },
+      "message": {
+        "label": "Additional Traffic & Geo Details *",
+        "placeholder": "Tell us about your US traffic quality, sample placements, and offers you want to run..."
+      },
+      "agreeTerms": {
+        "label": "I agree to ConverzMedia's Terms & Conditions and Privacy Policy and confirm my traffic complies with offer rules."
+      }
+    },
+    "submitButton": "Submit Publisher Application",
+    "submittingButton": "Submitting...",
+    "successTitle": "Application received.",
+    "successMessage": "Thank you for applying to ConverzMedia. Our affiliate team will review your details and reach out shortly."
+  },
+  "faq": {
+    "eyebrow": "Publisher FAQ",
+    "title": "Common affiliate partnership questions",
+    "items": [
+      {
+        "question": "How long does publisher approval take?",
+        "answer": "We review applications manually to protect advertiser trust and respond as quickly as possible after verifying your traffic details."
+      },
+      {
+        "question": "Do I need creative approval before launching an offer?",
+        "answer": "Yes. Reviewing ad copy and prelanders ahead of launch keeps campaigns compliant and prevents sudden pauses."
+      },
+      {
+        "question": "Which payment terms do you offer?",
+        "answer": "TODO: Confirm publisher payment terms (e.g., Net-15 / Net-30) and supported payout methods (ACH, wire, PayPal, etc.)."
+      },
+      {
+        "question": "Do you support server-to-server postbacks?",
+        "answer": "Yes. Postback tracking and sub-ID reporting are configured during partner onboarding."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to monetize your US traffic cleanly?",
+    "subtitle": "Complete your publisher application and connect with our affiliate team.",
+    "primaryButton": { "label": "Register as a Publisher", "href": "#register" },
+    "secondaryButton": { "label": "Quality & Compliance", "href": "/quality-compliance" }
+  }
+}

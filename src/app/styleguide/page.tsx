@@ -1,0 +1,267 @@
+import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  CTABand,
+  FAQAccordion,
+  FeatureCard,
+  Reveal,
+  Section,
+  SectionHeading,
+  StepCard,
+  VerticalCard,
+} from "@/components/sections";
+import { getSiteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Design System Styleguide",
+  description: "Internal design system preview for ConverzMedia.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+const BRAND_COLORS = [
+  { name: "Navy 900", token: "--color-navy-900", hex: "#0B1B3F", text: "text-white" },
+  { name: "Navy 700", token: "--color-navy-700", hex: "#1E3A8A", text: "text-white" },
+  { name: "Primary Blue", token: "--color-brand-blue", hex: "#2563EB", text: "text-white" },
+  { name: "Sky", token: "--color-brand-sky", hex: "#38BDF8", text: "text-[#0B1B3F]" },
+  { name: "Cyan", token: "--color-brand-cyan", hex: "#06B6D4", text: "text-white" },
+  { name: "Amber CTA", token: "--color-brand-amber", hex: "#F59E0B", text: "text-[#0B1B3F]" },
+  { name: "Body Text", token: "--color-body-text", hex: "#475569", text: "text-white" },
+  { name: "Surface White", token: "--color-surface-white", hex: "#FFFFFF", text: "text-[#0B1B3F]" },
+  { name: "Surface Alt", token: "--color-surface-alt", hex: "#F8FAFC", text: "text-[#0B1B3F]" },
+  { name: "Surface Tint", token: "--color-surface-tint", hex: "#EFF6FF", text: "text-[#0B1B3F]" },
+];
+
+const SAMPLE_FAQS = [
+  {
+    question: "How does this FAQ accordion work?",
+    answer:
+      "It wraps Radix Accordion with keyboard navigation, smooth height transitions, and optional FAQPage JSON-LD schema markup.",
+  },
+  {
+    question: "Does it respect prefers-reduced-motion?",
+    answer:
+      "Yes. All Reveal wrappers and animated CSS gradients gracefully disable motion when the visitor prefers reduced motion.",
+  },
+];
+
+export default function StyleguidePage() {
+  const site = getSiteContent();
+  const verticals = site.verticalsSummary ?? [];
+
+  return (
+    <>
+      <Section variant="slate" size="sm">
+        <Badge variant="default" className="mb-4">
+          Internal Review • noindex
+        </Badge>
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0B1B3F] sm:text-5xl">
+          ConverzMedia <span className="text-brand-gradient">Design System</span>
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-[#475569]">
+          Preview of all Tailwind v4 tokens, typography, vertical color accents, buttons,
+          section surfaces, cards, accordions, and motion primitives.
+        </p>
+      </Section>
+
+      {/* Brand & Surface Colors */}
+      <Section variant="white">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Color Tokens"
+            title="Brand palette & surfaces"
+            subtext="Defined inside src/app/globals.css under @theme inline."
+          />
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {BRAND_COLORS.map((color) => (
+              <div
+                key={color.name}
+                className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm"
+              >
+                <div
+                  className={`flex h-20 items-end p-3 font-mono text-xs font-semibold ${color.text}`}
+                  style={{ backgroundColor: color.hex }}
+                >
+                  {color.hex}
+                </div>
+                <div className="p-3">
+                  <p className="font-heading text-sm font-bold text-[#0B1B3F]">{color.name}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-[#64748B]">{color.token}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl bg-brand-gradient p-6 text-white shadow-md">
+            <p className="font-heading text-lg font-extrabold">
+              Reusable Brand Gradient (.bg-brand-gradient)
+            </p>
+            <p className="mt-1 text-sm text-white/90">
+              blue-600 (#2563EB) → cyan-500 (#06B6D4) → sky-400 (#38BDF8)
+            </p>
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* 8 Vertical Color Coding */}
+      <Section variant="slate">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Vertical Accents"
+            title="Color-coded US verticals"
+            subtext="Loaded dynamically from /content/site.json and rendered with VerticalCard."
+          />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {verticals.map((v) => (
+              <VerticalCard
+                key={v.slug}
+                slug={v.slug}
+                name={v.name}
+                description={v.shortDescription}
+                color={v.color}
+                icon={v.icon}
+                badge={v.color}
+              />
+            ))}
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* Typography & Buttons */}
+      <Section variant="white">
+        <Reveal>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <SectionHeading
+                eyebrow="Typography"
+                title="Plus Jakarta Sans + Inter"
+                subtext="Loaded via next/font/google with CSS variables."
+              />
+              <div className="mt-8 space-y-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                <p className="font-heading text-4xl font-extrabold text-[#0B1B3F]">
+                  H1 Display Heading
+                </p>
+                <p className="font-heading text-2xl font-bold text-[#0B1B3F]">
+                  H2 Section Heading
+                </p>
+                <p className="font-heading text-lg font-semibold text-[#1E3A8A]">
+                  H3 Card Title
+                </p>
+                <p className="text-base leading-7 text-[#475569]">
+                  Body copy uses Inter in #475569 for comfortable reading contrast against white
+                  and slate surfaces.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <SectionHeading
+                eyebrow="Buttons"
+                title="Action variants"
+                subtext="Amber variant uses an animated gradient border reserved for the primary advertiser CTA."
+              />
+              <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                <Button variant="primary" size="lg">
+                  Primary Button
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button variant="amber" size="lg">
+                  Get Quality Leads
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button variant="secondary" size="lg">
+                  Secondary
+                </Button>
+                <Button variant="outline" size="lg">
+                  Join as Publisher
+                </Button>
+                <Button variant="ghost">Ghost</Button>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Badge variant="default">Eyebrow Pill</Badge>
+                <Badge variant="primary">Primary CPL</Badge>
+                <Badge variant="cyan">Secondary CPI</Badge>
+                <Badge variant="subtle">Subtle Tag</Badge>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* FeatureCard & StepCard */}
+      <Section variant="tinted">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Cards"
+            title="FeatureCard & StepCard"
+            subtext="Shown here inside Section variant='tinted' (#EFF6FF)."
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <FeatureCard
+              icon="ShieldCheck"
+              title="Consent-First Funnels"
+              description="Clear user disclosures and affirmative submission steps built directly into every capture flow."
+            />
+            <FeatureCard
+              icon="Filter"
+              title="Automated Hygiene"
+              description="Deduplication, required-field enforcement, and US geo-matching prior to real-time delivery."
+              accentColor="#10B981"
+            />
+            <FeatureCard
+              icon="Eye"
+              title="Sub-ID Transparency"
+              description="Source-level tagging lets buyers evaluate performance and throttle segments cleanly."
+              accentColor="#06B6D4"
+            />
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <StepCard number="01" title="Brief" description="Align target states, fields, and caps." />
+            <StepCard number="02" title="Approve" description="Verify disclosures and allowed sources." />
+            <StepCard number="03" title="Validate" description="Screen records in real time before posting." />
+            <StepCard number="04" title="Optimize" description="Adjust pacing from downstream feedback." />
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* Navy Section Variant & Heading */}
+      <Section variant="navy">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Navy Surface"
+            title="Section variant='navy'"
+            subtext="Used sparingly for high-contrast conversion bands and the global footer."
+            tone="navy"
+            align="center"
+          />
+        </Reveal>
+      </Section>
+
+      {/* FAQ Accordion */}
+      <Section variant="slate">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading eyebrow="FAQ" title="FAQAccordion component" />
+          </div>
+          <div className="lg:col-span-8">
+            <FAQAccordion items={SAMPLE_FAQS} withJsonLd={false} />
+          </div>
+        </div>
+      </Section>
+
+      {/* CTABand */}
+      <CTABand
+        title="Ready to launch a cleaner US CPL campaign?"
+        subtitle="Preview of CTABand with animated navy glow, moving grid, Amber primary CTA, and secondary publisher link."
+        primaryButton={{ label: "Get Quality Leads", href: "/contact?type=advertiser" }}
+        secondaryButton={{ label: "Join as Publisher", href: "/contact?type=publisher" }}
+      />
+    </>
+  );
+}

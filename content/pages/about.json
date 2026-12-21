@@ -1,0 +1,152 @@
+{
+  "seo": {
+    "title": "About ConverzMedia — US CPL Partner",
+    "description": "ConverzMedia is a US-focused performance marketing and CPL lead generation partner connecting data, media, and creative to turn attention into action.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "About ConverzMedia",
+    "title": "Your Performance Marketing & Lead Generation Partner for the US Market",
+    "subtitle": "ConverzMedia helps US advertisers grow through transparent Cost Per Lead (CPL) programs—backed by disciplined media buying, clean validation, and accountable partnerships.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Explore Services",
+      "href": "/services"
+    }
+  },
+  "story": {
+    "eyebrow": "Our Story & Mission",
+    "title": "Connecting data, media, and creative to turn attention into action.",
+    "draftNote": "TODO: Client review — finalize founding story, mission phrasing, and leadership background before launch.",
+    "paragraphs": [
+      "Too much performance marketing hides behind opaque traffic lists and noisy volume. Advertisers end up spending sales hours sorting out low-intent inquiries instead of closing customers.",
+      "We built ConverzMedia around a clearer promise: Drive Traffic. Generate Results. By connecting data, media, and creative inside one disciplined workflow, we turn consumer attention into measurable, verified action.",
+      "Every campaign begins with documented buyer specs, clear consumer disclosures, and real-time validation—with Cost Per Lead (CPL) as our primary offering and Cost Per Install (CPI) as a focused secondary channel."
+    ]
+  },
+  "pillars": {
+    "eyebrow": "Four Pillars",
+    "title": "What powers every ConverzMedia campaign.",
+    "subtitle": "Sustainable acquisition requires alignment across four connected disciplines.",
+    "items": [
+      {
+        "icon": "LineChart",
+        "title": "Data",
+        "description": "Sub-ID attribution, geo/filter checks, and downstream feedback loops that show exactly which segments perform.",
+        "color": "#2563EB"
+      },
+      {
+        "icon": "Megaphone",
+        "title": "Media",
+        "description": "Paid social, Facebook & Instagram, permission-based email, and vetted publisher partnerships matched to vertical rules.",
+        "color": "#06B6D4"
+      },
+      {
+        "icon": "Layers",
+        "title": "Creative",
+        "description": "Clear, compliant ad hooks and mobile-first prelanders engineered to educate shoppers before they submit.",
+        "color": "#8B5CF6"
+      },
+      {
+        "icon": "Target",
+        "title": "Results",
+        "description": "Pay-for-performance CPL execution focused on contactability, conversion efficiency, and long-term buyer ROI.",
+        "color": "#10B981"
+      }
+    ]
+  },
+  "howWeWork": {
+    "eyebrow": "How We Work",
+    "title": "Understand. Activate. Optimize. Scale.",
+    "subtitle": "A repeatable operating timeline built for transparency from day one.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Understand",
+        "description": "Align on target US states, underwriting or service filters, daily caps, consent language, and CRM endpoints."
+      },
+      {
+        "number": "02",
+        "title": "Activate",
+        "description": "Launch pre-approved creatives and mobile-first funnels across approved paid social, email, and partner channels."
+      },
+      {
+        "number": "03",
+        "title": "Optimize",
+        "description": "Review disposition feedback to refine targeting, pause weak sub-IDs, and protect unit economics."
+      },
+      {
+        "number": "04",
+        "title": "Scale",
+        "description": "Expand validated traffic sources smoothly in line with your sales capacity and target return."
+      }
+    ]
+  },
+  "values": {
+    "eyebrow": "Our Values",
+    "title": "Standards we refuse to compromise.",
+    "items": [
+      {
+        "icon": "Eye",
+        "title": "Transparency",
+        "description": "Clear source tagging, documented rules, and honest feasibility expectations on every campaign."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Quality Over Volume",
+        "description": "Fewer, cleaner, spec-matched leads always outperform inflated raw counts."
+      },
+      {
+        "icon": "Scale",
+        "title": "Compliance First",
+        "description": "Pre-launch creative review, clear disclosures, and suppression hygiene built into every workflow."
+      },
+      {
+        "icon": "Handshake",
+        "title": "Partnership",
+        "description": "Responsive communication and fair reconciliation designed for long-term mutual growth."
+      }
+    ]
+  },
+  "team": {
+    "enabled": false,
+    "eyebrow": "Leadership & Team",
+    "title": "The people behind your campaigns.",
+    "subtitle": "TODO: Replace placeholders once client provides final team bios and headshots.",
+    "members": [
+      {
+        "name": "TODO: Team Member Name",
+        "role": "TODO: Title",
+        "bio": "TODO: Short bio focusing on performance marketing and US lead generation experience.",
+        "photo": "/media/og-default.svg"
+      },
+      {
+        "name": "TODO: Team Member Name",
+        "role": "TODO: Title",
+        "bio": "TODO: Short bio focusing on media buying, creative strategy, or partner management.",
+        "photo": "/media/og-default.svg"
+      },
+      {
+        "name": "TODO: Team Member Name",
+        "role": "TODO: Title",
+        "bio": "TODO: Short bio focusing on compliance, validation, and campaign operations.",
+        "photo": "/media/og-default.svg"
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to work with a transparent US CPL partner?",
+    "subtitle": "Share your target vertical and lead specifications—we'll follow up with a clear campaign plan.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Join as Publisher",
+      "href": "/publishers"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "auto-insurance",
+  "order": 1,
+  "category": "Insurance",
+  "name": "Auto Insurance",
+  "shortName": "Auto",
+  "model": "CPL",
+  "color": "#2563EB",
+  "icon": "Car",
+  "cardSummary": "In-market US drivers seeking auto coverage quotes through clear, state-filtered CPL lead funnels.",
+  "image": {
+    "src": "/images/verticals/auto-insurance.webp",
+    "alt": "Auto insurance CPL lead generation illustration"
+  },
+  "seo": {
+    "title": "Auto Insurance CPL Leads — US Drivers",
+    "description": "Connect licensed US agents with drivers comparing auto insurance quotes. State-filtered CPL leads with clear consent and real-time delivery.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Auto Insurance • CPL",
+    "title": "Auto Insurance Leads",
+    "subtitle": "Connect your licensed agents and quoting engines with US drivers actively reviewing policy rates—screened by state, vehicle profile, and renewal intent before delivery.",
+    "primaryButton": {
+      "label": "Get Auto Insurance Leads",
+      "href": "/advertisers?vertical=auto-insurance#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Preview Auto Prelander",
+      "href": "/prelanders/auto-insurance"
+    }
+  },
+  "overview": {
+    "heading": "Capture active quote shoppers across mobile paid social and vetted partners.",
+    "paragraphs": [
+      "Drivers compare auto policies most frequently right before renewal or after life changes like moving, adding a vehicle, or experiencing a rate increase. Our short, mobile-first funnels meet that intent clearly without confusing upsells.",
+      "Every campaign locks permitted states, underwriting preferences, and comparison disclosures upfront so your sales floor spends time quoting real prospects rather than filtering mismatches."
+    ]
+  },
+  "leadTypes": [
+    "Exclusive auto quote inquiries",
+    "Shared multi-carrier comparison leads",
+    "Renewal-window switcher leads",
+    "Multi-vehicle household quote requests"
+  ],
+  "qualificationFields": [
+    "5-digit US ZIP code & licensed state verification",
+    "Current insured status & carrier tenure",
+    "Vehicle count & primary vehicle year/make/model",
+    "Desired coverage timing & affirmative contact consent"
+  ],
+  "trafficSources": [
+    "Facebook & Instagram Ads",
+    "Social Paid Campaigns",
+    "Permission-Based Email Marketing",
+    "Vetted Publisher & Affiliate Partnerships"
+  ],
+  "validationSteps": [
+    "State and ZIP-code allowlist check matching active carrier licenses",
+    "Phone and email syntax formatting plus reachability screening",
+    "Duplicate suppression against recent campaign submissions",
+    "Consent disclosure timestamp and source sub-ID attachment"
+  ],
+  "idealAdvertisers": [
+    "Regional and national auto insurance carriers",
+    "Multi-state independent insurance agencies",
+    "Insurance comparison marketplaces and aggregators",
+    "Captive agent networks scaling localized quote volume"
+  ],
+  "deliveryOptions": [
+    "Real-time API / Webhook",
+    "Ping-Post Routing",
+    "CRM Direct Integration",
+    "Scheduled Batch Export"
+  ],
+  "complianceNotes": [
+    "TCPA-conscious consent language displayed clearly before submission",
+    "State-by-state licensing restrictions strictly enforced before posting",
+    "No misleading 'guaranteed lowest rate' or government-mandated scare copy"
+  ],
+  "confirmNote": "TODO: Confirm exact auto lead fields, exclusive/shared options, and TCPA consent vendor wording with client.",
+  "prelanderHref": "/prelanders/auto-insurance",
+  "faq": [
+    {
+      "question": "Can we filter auto insurance leads by insured status?",
+      "answer": "Yes. Current coverage status and renewal timing are standard qualifying questions captured before a lead posts to your endpoint."
+    },
+    {
+      "question": "Do you support ping-post routing for auto carriers?",
+      "answer": "Yes. We can integrate with ping-post platforms as well as direct real-time API posts depending on your lead distribution setup."
+    },
+    {
+      "question": "How do you prevent out-of-state auto quote waste?",
+      "answer": "Every submission is checked against your approved state and ZIP-code list before delivery so unlicensed territories never bill."
+    },
+    {
+      "question": "Can we preview the auto funnel before media launches?",
+      "answer": "Yes. You can walk through our interactive Auto Insurance prelander showcase and approve final disclosure wording before launch."
+    }
+  ]
+}

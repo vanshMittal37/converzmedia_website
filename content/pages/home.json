@@ -1,0 +1,321 @@
+{
+  "seo": {
+    "title": "US CPL Lead Generation & Verified Customers",
+    "description": "High-intent US Cost Per Lead (CPL) campaigns across Facebook, Instagram, email, and vetted publisher networks—validated before delivery to your CRM.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "US-Focused CPL Lead Generation",
+    "title": "US Lead Generation That Delivers Real, Verified Customers",
+    "subtitle": "We acquire high-intent Cost Per Lead (CPL) prospects from Facebook, Instagram, email marketing, and vetted publisher networks—screened and validated before delivery to your CRM.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Become a Publisher",
+      "href": "/publishers"
+    },
+    "video": {
+      "enabled": false,
+      "src": "/media/hero.mp4",
+      "poster": "/media/hero-pipeline.svg"
+    },
+    "diagram": {
+      "trafficLabel": "Traffic Sources",
+      "sources": ["Facebook & IG", "Paid Social", "Email", "Publishers"],
+      "shieldLabel": "Validation Shield",
+      "shieldSublabel": "Consent • Dedupe • Geo",
+      "crmLabel": "Advertiser CRM",
+      "crmSublabel": "Real-Time CPL Post"
+    }
+  },
+  "trustStrip": {
+    "items": [
+      {
+        "icon": "Target",
+        "label": "US-Focused Traffic"
+      },
+      {
+        "icon": "ShieldCheck",
+        "label": "Validated Leads"
+      },
+      {
+        "icon": "Eye",
+        "label": "Transparent Reporting"
+      },
+      {
+        "icon": "FileCheck2",
+        "label": "TCPA-Conscious Consent",
+        "confirmNote": "TODO: Confirm exact TCPA-conscious consent language and any third-party consent tools used."
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Performance Models",
+    "title": "CPL Lead Generation First. CPI When You Need Installs.",
+    "subtitle": "Every campaign is structured around measurable outcomes—paying for verified actions matched to your buyer criteria.",
+    "primary": {
+      "badge": "Primary Service • CPL",
+      "title": "Cost Per Lead (CPL) Lead Generation",
+      "description": "Our core focus for US insurance carriers, lenders, debt relief firms, education providers, and home services brands. We match consumer intent directly to your underwriting or service rules and deliver leads in real time.",
+      "highlights": [
+        {
+          "title": "Exclusive & Shared Options",
+          "description": "Flexible delivery configured to your budget, sales capacity, and vertical requirements.",
+          "confirmNote": "TODO: Confirm whether both exclusive and shared lead delivery types are actively offered across all verticals."
+        },
+        {
+          "title": "Real-Time CRM Delivery",
+          "description": "Direct API, webhook, or ping-post routing so your team reaches prospects while intent is fresh."
+        },
+        {
+          "title": "Pay Only for Qualified Leads",
+          "description": "Leads are screened against required fields, US geo rules, and suppression lists before billing."
+        },
+        {
+          "title": "Sub-ID Source Clarity",
+          "description": "Every record carries clean source attribution so you can optimize on downstream conversions."
+        }
+      ],
+      "cta": {
+        "label": "Explore CPL Solutions",
+        "href": "/services"
+      }
+    },
+    "secondary": {
+      "badge": "Secondary Service • CPI",
+      "title": "CPI & Mobile App Installs",
+      "description": "For mobile app publishers and gaming studios, we extend our paid social and partner reach into transparent US Cost Per Install campaigns.",
+      "bullets": [
+        "Direct routing to Apple App Store & Google Play",
+        "MMP attribution postback integration",
+        "Non-incentive traffic defaults for cleaner retention"
+      ],
+      "cta": {
+        "label": "View Mobile App Installs",
+        "href": "/verticals/app-installs"
+      }
+    }
+  },
+  "trafficSources": {
+    "eyebrow": "Traffic Channels",
+    "title": "Four disciplined US acquisition channels.",
+    "subtitle": "Traffic sources are mapped to each advertiser's vertical rules and pre-approved before spend begins.",
+    "items": [
+      {
+        "icon": "Share2",
+        "title": "Facebook & Instagram Ads",
+        "description": "Creative-tested Meta campaigns built to capture in-market US intent directly into mobile-first lead funnels."
+      },
+      {
+        "icon": "Megaphone",
+        "title": "Social Paid Campaigns",
+        "description": "Expanded paid social placements aligned by audience profile, vertical policy, and message-to-page clarity."
+      },
+      {
+        "icon": "Mail",
+        "title": "Email Marketing",
+        "description": "Permission-based email outreach governed by active suppression lists, clear sender identity, and opt-out respect."
+      },
+      {
+        "icon": "Network",
+        "title": "Publisher & Affiliate Network",
+        "description": "Vetted media partners running pre-approved creatives with sub-ID visibility and ongoing quality reviews."
+      }
+    ]
+  },
+  "verticalsSection": {
+    "eyebrow": "Core Verticals",
+    "title": "Eight US consumer verticals. Consistent acquisition standards.",
+    "subtitle": "Dedicated color-coded reporting, vertical-specific qualification flows, and compliance-aware messaging.",
+    "cta": {
+      "label": "Explore All Verticals",
+      "href": "/verticals"
+    }
+  },
+  "process": {
+    "eyebrow": "How We Run Your Campaign",
+    "title": "Four clear steps from brief to scalable US volume.",
+    "subtitle": "Drive Traffic. Generate Results. Our repeatable workflow keeps advertisers and publishers aligned at every stage.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Understand",
+        "description": "We align on your vertical, US states, qualifying filters, daily caps, consent language, and CRM endpoint."
+      },
+      {
+        "number": "02",
+        "title": "Activate",
+        "description": "Approved creatives and prelanders launch across paid social, email, or vetted publisher inventory."
+      },
+      {
+        "number": "03",
+        "title": "Optimize",
+        "description": "Disposition and contact feedback loops isolate winning segments while pausing underperforming sub-IDs."
+      },
+      {
+        "number": "04",
+        "title": "Scale",
+        "description": "Expand validated channels carefully within your call center capacity and target unit economics."
+      }
+    ]
+  },
+  "quality": {
+    "eyebrow": "Lead Quality & Validation",
+    "title": "Built to filter out noise before a lead hits your queue.",
+    "subtitle": "Repeatable pre-delivery checkpoints protect your sales team's time and keep acquisition transparent.",
+    "checks": [
+      {
+        "label": "Consent Capture",
+        "detail": "Affirmative submission steps and clear disclosures positioned visibly on every funnel.",
+        "confirmNote": "TODO: Confirm consent capture workflow and any certificate provider used."
+      },
+      {
+        "label": "Duplicate Suppression",
+        "detail": "Checks incoming submissions against campaign history and advertiser suppression lists.",
+        "confirmNote": "TODO: Confirm deduplication window (e.g., 30/60/90 days) and API suppression options."
+      },
+      {
+        "label": "Phone & Email Verification",
+        "detail": "Validates contact formatting and reachability signals before routing to buyer systems.",
+        "confirmNote": "TODO: Confirm whether third-party real-time phone/email verification APIs are active."
+      },
+      {
+        "label": "Geo & IP Filtering",
+        "detail": "Matches ZIP code, state eligibility, and US IP alignment against campaign allowlists.",
+        "confirmNote": "TODO: Confirm exact geo/IP screening provider or internal ruleset."
+      },
+      {
+        "label": "Fraud Screening",
+        "detail": "Screens for automated bot submissions, anomalous timing, and irregular traffic patterns.",
+        "confirmNote": "TODO: Confirm specific fraud-screening tools active in production."
+      }
+    ],
+    "mockup": {
+      "title": "Pre-Delivery Validation Gate",
+      "badge": "Screening Pipeline",
+      "rows": [
+        { "name": "Consent Language & Timestamp", "status": "Verified" },
+        { "name": "Duplicate & Suppression Check", "status": "Cleared" },
+        { "name": "Phone & Email Syntax Check", "status": "Passed" },
+        { "name": "US State / ZIP / IP Match", "status": "Matched" },
+        { "name": "Bot & Anomaly Screening", "status": "Protected" }
+      ],
+      "footerNote": "Illustrative workflow preview — no live customer data or fabricated metrics displayed."
+    },
+    "cta": {
+      "label": "View Quality & Compliance",
+      "href": "/quality-compliance"
+    }
+  },
+  "reporting": {
+    "eyebrow": "Tracking & Reporting",
+    "title": "Clear visibility from click to CRM acceptance.",
+    "subtitle": "Monitor how every channel performs without digging through disconnected spreadsheets or vague summaries.",
+    "bullets": [
+      {
+        "icon": "Webhook",
+        "title": "Real-Time Postback",
+        "description": "Server-to-server status callbacks keep delivery counts and disposition feedback synchronized."
+      },
+      {
+        "icon": "LineChart",
+        "title": "Daily Reports",
+        "description": "Structured daily summaries segmented by vertical, state, and sub-ID source tag."
+      },
+      {
+        "icon": "UserCheck",
+        "title": "Dedicated Account Manager",
+        "description": "Direct point of contact for cap adjustments, creative approvals, and fast quality feedback."
+      }
+    ],
+    "mockup": {
+      "title": "Campaign Reporting View",
+      "subtitle": "Illustrative layout — live figures come directly from your account",
+      "metrics": [
+        { "label": "Leads delivered", "tag": "Real-time feed" },
+        { "label": "Accepted", "tag": "CRM confirmed" },
+        { "label": "Return rate", "tag": "Disposition loop" }
+      ],
+      "chartTitle": "Source Breakdown Trend",
+      "chartCaption": "Segmented by Meta, Social, Email & Partner sub-IDs",
+      "channelLabels": ["Meta", "Social", "Email", "Partners"]
+    }
+  },
+  "partners": {
+    "eyebrow": "Two Ways to Partner",
+    "title": "Choose the partnership built for your goals.",
+    "subtitle": "One disciplined performance platform serving US lead buyers first—and vetted publishing partners second.",
+    "advertiser": {
+      "badge": "Primary • For Advertisers",
+      "title": "Buy Verified US CPL Leads",
+      "description": "Designed for insurance carriers, lenders, debt relief firms, education providers, home services brands, and app publishers seeking reliable customer acquisition.",
+      "bullets": [
+        "Filter-matched US state, ZIP, and product specs",
+        "Pre-approved creatives and transparent disclosures",
+        "Controlled daily caps and feedback-driven pacing"
+      ],
+      "cta": {
+        "label": "Get Quality Leads",
+        "href": "/advertisers#inquiry"
+      }
+    },
+    "publisher": {
+      "badge": "Secondary • For Publishers",
+      "title": "Monetize Compliant US Traffic",
+      "description": "Access evergreen US CPL offers and select CPI campaigns supported by clear guidelines, sub-ID tracking, and direct partner management.",
+      "bullets": [
+        "Clear offer rules and creative guidance upfront",
+        "Multiple active US consumer verticals",
+        "Transparent validation and payout process"
+      ],
+      "cta": {
+        "label": "Become a Publisher",
+        "href": "/publishers"
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Advertiser FAQ",
+    "title": "Common questions before launching a CPL campaign.",
+    "items": [
+      {
+        "question": "How does ConverzMedia price lead generation campaigns?",
+        "answer": "Our primary pricing model is Cost Per Lead (CPL), where you pay for qualified US leads matching your agreed specifications. For mobile app and gaming brands, we also offer Cost Per Install (CPI) as a secondary model."
+      },
+      {
+        "question": "Can we start with a capped test campaign first?",
+        "answer": "Yes. Most advertisers launch with a defined daily cap, state list, and feedback schedule so both teams can review contact rates and lead quality before scaling volume."
+      },
+      {
+        "question": "Are leads delivered exclusively or shared?",
+        "answer": "TODO: Confirm your default exclusive vs. shared lead options per vertical. Delivery structure is always documented inside the campaign brief and Insertion Order before traffic starts."
+      },
+      {
+        "question": "How are leads delivered to our CRM or call center?",
+        "answer": "We support real-time API or webhook posting, ping-post routing, direct CRM connectors, and scheduled batch exports depending on your technical setup."
+      },
+      {
+        "question": "Which traffic sources generate our leads?",
+        "answer": "Campaigns run across Facebook & Instagram ads, paid social campaigns, permission-based email marketing, and vetted publisher partnerships. You approve allowed channels prior to launch."
+      },
+      {
+        "question": "How do lead returns and invalid submissions work?",
+        "answer": "Eligible rejection reasons and reconciliation windows are agreed upon upfront. Sub-ID tagging lets us isolate and pause any source producing out-of-spec submissions quickly."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to scale with quality leads?",
+    "subtitle": "Tell us your target US vertical, states, and lead filters. Our team will reply with a focused CPL campaign plan.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Become a Publisher",
+      "href": "/publishers"
+    }
+  }
+}

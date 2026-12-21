@@ -1,0 +1,269 @@
+{
+  "seo": {
+    "title": "Performance Marketing & CPL Services",
+    "description": "Explore ConverzMedia's primary CPL lead generation, traffic solutions, media buying, campaign management, and secondary CPI app install services.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Services",
+    "title": "Performance Marketing Built Around Results",
+    "subtitle": "Our core focus is US Cost Per Lead (CPL) generation—supported by disciplined traffic solutions, in-house media buying, structured campaign management, and secondary CPI app install campaigns.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "View Verticals",
+      "href": "/verticals"
+    }
+  },
+  "subNav": [
+    { "id": "cpl", "label": "CPL Lead Generation" },
+    { "id": "traffic", "label": "Traffic Solutions" },
+    { "id": "media-buying", "label": "Media Buying" },
+    { "id": "management", "label": "Campaign Management" },
+    { "id": "cpi", "label": "CPI" }
+  ],
+  "cplSection": {
+    "id": "cpl",
+    "badge": "Primary Service • CPL",
+    "title": "CPL Lead Generation",
+    "description": "Cost Per Lead (CPL) is the foundation of ConverzMedia. We design, route, and validate US consumer inquiries aligned directly to your underwriting, geographic, and service criteria.",
+    "pricingTitle": "How CPL Pricing Works",
+    "pricingDescription": "You pay a pre-agreed fixed or tiered rate for each qualified US lead that meets your campaign filter specifications and passes pre-delivery validation—never for vague impressions or unverified clicks.",
+    "leadTypesTitle": "Lead Types",
+    "leadTypes": [
+      {
+        "title": "Exclusive Leads",
+        "description": "Delivered solely to one advertiser for dedicated sales follow-up and maximum brand ownership.",
+        "confirmNote": "TODO: Confirm exclusive lead availability per vertical."
+      },
+      {
+        "title": "Shared Leads",
+        "description": "Structured multi-buyer routing configured for competitive comparison shopping and volume efficiency.",
+        "confirmNote": "TODO: Confirm shared lead availability and max buyer caps."
+      },
+      {
+        "title": "Filter-Matched Inquiries",
+        "description": "Custom state/ZIP, product, debt bracket, or homeowner criteria applied prior to delivery.",
+        "confirmNote": "TODO: Confirm minimum filter thresholds per vertical."
+      }
+    ],
+    "deliveryTitle": "Delivery Methods",
+    "deliveryMethods": [
+      {
+        "icon": "Webhook",
+        "title": "Real-Time Post",
+        "description": "Instant server-to-server lead posting or ping-post routing the moment validation completes.",
+        "confirmNote": "TODO: Confirm active ping-post specs supported."
+      },
+      {
+        "icon": "Mail",
+        "title": "Email Delivery",
+        "description": "Formatted lead notifications delivered directly to designated sales or intake inboxes.",
+        "confirmNote": "TODO: Confirm email delivery SLA and format."
+      },
+      {
+        "icon": "SlidersHorizontal",
+        "title": "API Integration",
+        "description": "Schema-matched JSON/REST webhook delivery tailored to your internal intake systems.",
+        "confirmNote": "TODO: Confirm API documentation availability."
+      },
+      {
+        "icon": "Layers",
+        "title": "CRM Integration",
+        "description": "Direct routing into supported CRM queues so agents respond while consumer intent is high.",
+        "confirmNote": "TODO: Confirm supported CRM platforms."
+      }
+    ],
+    "cta": {
+      "label": "Request a CPL Campaign Plan",
+      "href": "/advertisers#inquiry"
+    }
+  },
+  "trafficSolutions": {
+    "id": "traffic",
+    "eyebrow": "Traffic Solutions",
+    "title": "Four US channels aligned to vertical intent.",
+    "subtitle": "Every channel operates with explicit partner guidelines and sub-ID attribution so you know where every lead originates.",
+    "items": [
+      {
+        "icon": "Share2",
+        "title": "Facebook & Instagram Ads",
+        "howItWorks": "Creative-tested Meta campaigns capture active US consumer demand and route shoppers into mobile-first qualification prelanders.",
+        "bestFitSlugs": ["auto-insurance", "home-insurance", "education", "debt-relief"]
+      },
+      {
+        "icon": "Megaphone",
+        "title": "Social Paid Campaigns",
+        "howItWorks": "Broader paid social media buying expanded by placement fit, audience testing, and clear message-to-page alignment.",
+        "bestFitSlugs": ["loans", "gaming", "sweepstakes", "app-installs"]
+      },
+      {
+        "icon": "Mail",
+        "title": "Email Marketing",
+        "howItWorks": "Permission-based email promotions managed with active suppression lists, clear sender identity, and opt-out respect.",
+        "bestFitSlugs": ["loans", "debt-relief", "sweepstakes", "home-insurance"]
+      },
+      {
+        "icon": "Network",
+        "title": "Publisher & Affiliate Partnerships",
+        "howItWorks": "Vetted media partners promoting approved offers with pre-launch creative review and sub-ID level quality monitoring.",
+        "bestFitSlugs": ["auto-insurance", "education", "gaming", "app-installs"]
+      }
+    ]
+  },
+  "mediaBuying": {
+    "id": "media-buying",
+    "eyebrow": "Media Buying",
+    "title": "Disciplined buying designed for conversion quality.",
+    "subtitle": "We treat media spend, creative clarity, and landing page flow as one connected system.",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "In-House Media Buying",
+        "description": "Direct campaign execution with tight control over pacing, geo exclusions, and daily buyer caps."
+      },
+      {
+        "icon": "Layers",
+        "title": "Creative Testing",
+        "description": "Structured hook, angle, and visual iteration focused on attracting genuinely qualified US prospects."
+      },
+      {
+        "icon": "Filter",
+        "title": "Audience Targeting",
+        "description": "State, ZIP, platform, and intent-signal segmentation matched to each vertical's buyer criteria."
+      },
+      {
+        "icon": "Gauge",
+        "title": "Budget Optimization",
+        "description": "Reallocate spend continuously toward sub-IDs and creatives producing stronger downstream acceptance."
+      },
+      {
+        "icon": "FileCheck2",
+        "title": "Landing Pages & Pre-Landers",
+        "description": "Fast, mobile-first funnels built to educate users, capture filters, and present clear consent disclosures."
+      }
+    ]
+  },
+  "campaignManagement": {
+    "id": "management",
+    "eyebrow": "Campaign Management",
+    "title": "From brief to scalable volume in five clear steps.",
+    "subtitle": "Every advertiser works from a documented launch checklist and responsive account management.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Brief",
+        "description": "Define vertical, US states, qualifying filters, caps, and compliance terms."
+      },
+      {
+        "number": "02",
+        "title": "Setup",
+        "description": "Build prelanders, map disclosures, and test CRM/API delivery endpoints."
+      },
+      {
+        "number": "03",
+        "title": "Launch",
+        "description": "Activate approved traffic channels under controlled initial daily caps."
+      },
+      {
+        "number": "04",
+        "title": "Optimize",
+        "description": "Tune targeting, creative, and sub-IDs from contact and disposition feedback."
+      },
+      {
+        "number": "05",
+        "title": "Scale",
+        "description": "Expand validated channels cleanly in step with your sales capacity."
+      }
+    ]
+  },
+  "cpiSection": {
+    "id": "cpi",
+    "badge": "Secondary Service • CPI",
+    "title": "CPI & Mobile App Installs",
+    "description": "As a focused secondary service for mobile app publishers and gaming studios, we deliver clean US iOS and Android install campaigns backed by attribution visibility.",
+    "features": [
+      {
+        "icon": "Smartphone",
+        "title": "Install Campaigns",
+        "description": "Paid social and approved partner flows routed directly to official App Store and Google Play listings."
+      },
+      {
+        "icon": "Activity",
+        "title": "Post-Install Event Goals",
+        "description": "Align optimization around MMP postback events to evaluate retention and downstream value."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Fraud Checks",
+        "description": "Non-incentive defaults, source-level monitoring, and strict rules against anomalous install behavior."
+      }
+    ],
+    "cta": {
+      "label": "Explore App Installs (CPI)",
+      "href": "/verticals/app-installs"
+    }
+  },
+  "coreCapabilities": {
+    "eyebrow": "Integrated Approach",
+    "title": "Four core capabilities working together.",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Performance Marketing",
+        "description": "Outcome-focused CPL and secondary CPI programs tied to defined buyer actions."
+      },
+      {
+        "icon": "Share2",
+        "title": "Media & Traffic",
+        "description": "Multi-channel US reach across paid social, email, and approved partner supply."
+      },
+      {
+        "icon": "Layers",
+        "title": "Creative & Content",
+        "description": "Compliant ad copy and prelander flows built for clarity and mobile speed."
+      },
+      {
+        "icon": "LineChart",
+        "title": "Optimization & Growth",
+        "description": "Ongoing feedback loops refining quality, pacing, and unit economics."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions about our services",
+    "items": [
+      {
+        "question": "What is the difference between CPL and CPI at ConverzMedia?",
+        "answer": "CPL (Cost Per Lead) is our primary business—delivering validated US consumer inquiries for insurance, lending, debt relief, education, home services, and sweepstakes. CPI (Cost Per Install) is a secondary offering for mobile app and gaming publishers."
+      },
+      {
+        "question": "Do you manage both media buying and landing pages?",
+        "answer": "Yes. We handle in-house paid social buying, creative testing, and mobile-first prelander setup aligned with your vertical's disclosures and qualification fields."
+      },
+      {
+        "question": "Can we restrict which traffic sources run on our offer?",
+        "answer": "Absolutely. Allowed and restricted channels are locked in your campaign brief before launch, and every lead carries sub-ID attribution."
+      },
+      {
+        "question": "How quickly do leads arrive after a user submits?",
+        "answer": "For real-time API, webhook, or ping-post integrations, leads post immediately after passing pre-delivery validation checks."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to build a measurable acquisition program?",
+    "subtitle": "Share your vertical, US target states, and preferred delivery method to start a focused CPL plan.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Become a Publisher",
+      "href": "/publishers"
+    }
+  }
+}

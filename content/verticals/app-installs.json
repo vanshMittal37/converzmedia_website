@@ -1,0 +1,98 @@
+{
+  "slug": "app-installs",
+  "order": 8,
+  "category": "Apps",
+  "name": "Mobile App Installs",
+  "shortName": "App Installs",
+  "model": "CPI",
+  "color": "#06B6D4",
+  "icon": "Smartphone",
+  "cardSummary": "Our secondary CPI offering helping US mobile apps grow clean iOS and Android installs with MMP attribution.",
+  "image": {
+    "src": "/images/verticals/app-installs.webp",
+    "alt": "Mobile app installs CPI acquisition illustration"
+  },
+  "seo": {
+    "title": "Mobile App Installs (CPI) — Secondary Service",
+    "description": "ConverzMedia's secondary CPI service drives clean US iOS and Android app installs via paid social and vetted partner inventory with MMP tracking.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Mobile App Installs • Secondary Model (CPI)",
+    "title": "Mobile App Install Campaigns",
+    "subtitle": "While CPL is our primary focus, our secondary CPI service helps US app publishers scale verified iOS and Android installs routed directly to official app stores.",
+    "primaryButton": {
+      "label": "Get App Install Campaigns",
+      "href": "/advertisers?vertical=app-installs#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Explore CPL Services",
+      "href": "/services"
+    }
+  },
+  "overview": {
+    "heading": "Clean store-bound flows backed by post-install attribution.",
+    "paragraphs": [
+      "App acquisition breaks down when media chases low-intent clicks or opaque redirect chains. We route US users transparently to your Apple App Store or Google Play listing with accurate feature messaging.",
+      "Integrating directly with your mobile measurement partner (MMP) gives full visibility into install velocity and downstream in-app actions by source."
+    ]
+  },
+  "leadTypes": [
+    "iOS App Store install campaigns (CPI)",
+    "Google Play Android install campaigns (CPI)",
+    "App-launch awareness & install bursts",
+    "Post-install event feedback optimization"
+  ],
+  "qualificationFields": [
+    "Operating system & minimum OS version targeting",
+    "US geographic targeting",
+    "MMP attribution link & postback setup",
+    "Target post-install KPI alignment"
+  ],
+  "trafficSources": [
+    "Facebook & Instagram Ads",
+    "Social Paid Campaigns",
+    "Vetted App Publisher Partnerships"
+  ],
+  "validationSteps": [
+    "MMP attribution verification prior to billing",
+    "Click-to-install timing and anomaly screening",
+    "Direct routing checks to official app store pages",
+    "Source-level sub-ID pause controls for low-retention feeds"
+  ],
+  "idealAdvertisers": [
+    "US fintech, utility, and lifestyle mobile apps",
+    "Consumer subscription and shopping apps",
+    "Mobile brands seeking supplemental paid social scale",
+    "App marketing teams needing transparent partner supply"
+  ],
+  "deliveryOptions": [
+    "MMP Attribution Postback",
+    "Server-to-Server (S2S) Tracking",
+    "Sub-ID Performance Feed"
+  ],
+  "complianceNotes": [
+    "No hidden redirects, click spamming, or automated install farms",
+    "Non-incentive traffic defaults unless scoped explicitly in writing",
+    "Store listing messaging matched strictly to ad creative"
+  ],
+  "confirmNote": "TODO: Confirm supported MMPs, minimum CPI test budgets, and fraud-blocking partners with client.",
+  "faq": [
+    {
+      "question": "Is CPI ConverzMedia's primary business?",
+      "answer": "No—Cost Per Lead (CPL) is our primary offering. Cost Per Install (CPI) is our focused secondary service for mobile apps and gaming."
+    },
+    {
+      "question": "Do you support both iOS and Android campaigns?",
+      "answer": "Yes. Campaigns can target iOS, Android, or both separately with dedicated OS caps and attribution links."
+    },
+    {
+      "question": "How do you protect against install fraud?",
+      "answer": "We pair non-incentive defaults with MMP verification, click-to-install monitoring, and immediate sub-ID throttling."
+    },
+    {
+      "question": "Can we evaluate retention or registration after install?",
+      "answer": "Yes. Sending post-install event postbacks enables ongoing optimization beyond the raw install event."
+    }
+  ]
+}

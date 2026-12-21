@@ -1,0 +1,204 @@
+{
+  "brandName": "ConverzMedia",
+  "tagline": "Drive Traffic. Generate Results.",
+  "logo": "/media/logo.svg",
+  "logoLight": "/media/logo-light.svg",
+  "logoAlt": "ConverzMedia — Performance Marketing & Lead Generation",
+  "contact": {
+    "email": "partners@converzmedia.com",
+    "enquiryRecipients": {
+      "advertiser": "partners@converzmedia.com",
+      "publisher": "partners@converzmedia.com",
+      "compliance": "partners@converzmedia.com",
+      "general": "partners@converzmedia.com"
+    },
+    "phone": "TODO: +1 (XXX) XXX-XXXX",
+    "whatsapp": "TODO: +1XXXXXXXXXX",
+    "address": "TODO: Registered US business mailing address, City, State ZIP",
+    "hours": "Monday – Friday, 9:00 AM – 6:00 PM EST"
+  },
+  "social": [
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "href": "TODO: https://www.linkedin.com/company/converzmedia"
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "href": "TODO: https://www.instagram.com/converzmedia"
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "href": "TODO: https://www.facebook.com/converzmedia"
+    },
+    {
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "href": "TODO: https://wa.me/1XXXXXXXXXX"
+    }
+  ],
+  "verticalsSummary": [
+    {
+      "slug": "auto-insurance",
+      "name": "Auto Insurance",
+      "color": "#2563EB",
+      "icon": "Car",
+      "shortDescription": "State-filtered US drivers comparing auto coverage quotes."
+    },
+    {
+      "slug": "home-insurance",
+      "name": "Home Insurance & Home Services",
+      "color": "#10B981",
+      "icon": "Home",
+      "shortDescription": "Homeowner demand for property coverage, roofing, solar, and HVAC."
+    },
+    {
+      "slug": "education",
+      "name": "Education",
+      "color": "#8B5CF6",
+      "icon": "GraduationCap",
+      "shortDescription": "Prospective US students exploring degrees and trade programs."
+    },
+    {
+      "slug": "loans",
+      "name": "Loans & Lending",
+      "color": "#14B8A6",
+      "icon": "Landmark",
+      "shortDescription": "US borrowers evaluating personal loans and lending options."
+    },
+    {
+      "slug": "debt-relief",
+      "name": "Debt Relief",
+      "color": "#F97316",
+      "icon": "WalletCards",
+      "shortDescription": "Consumers reviewing structured unsecured debt relief programs."
+    },
+    {
+      "slug": "sweepstakes",
+      "name": "Sweepstakes",
+      "color": "#EC4899",
+      "icon": "Gift",
+      "shortDescription": "Transparent US promotional opt-in and sweepstakes campaigns."
+    },
+    {
+      "slug": "gaming",
+      "name": "Gaming",
+      "color": "#6366F1",
+      "icon": "Gamepad2",
+      "shortDescription": "Player acquisition via CPL registrations and CPI installs."
+    },
+    {
+      "slug": "app-installs",
+      "name": "Mobile App Installs",
+      "color": "#06B6D4",
+      "icon": "Smartphone",
+      "shortDescription": "Secondary CPI service for clean iOS and Android installs."
+    }
+  ],
+  "nav": {
+    "items": [
+      { "label": "Home", "href": "/" },
+      { "label": "About", "href": "/about" },
+      { "label": "Services", "href": "/services" },
+      { "label": "Advertisers", "href": "/advertisers" },
+      { "label": "Publishers", "href": "/publishers" },
+      { "label": "Verticals", "href": "/verticals" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "primaryCta": {
+      "label": "Get Quality Leads",
+      "href": "/contact?type=advertiser"
+    },
+    "secondaryCta": {
+      "label": "Join as Publisher",
+      "href": "/contact?type=publisher"
+    },
+    "mobileMenuLabel": "Open navigation menu",
+    "mobileMenuCloseLabel": "Close navigation menu"
+  },
+  "footer": {
+    "summary": "US-focused performance marketing and lead generation built around transparent CPL acquisition, structured validation, and reliable partner growth.",
+    "columns": [
+      {
+        "heading": "Company",
+        "links": [
+          { "label": "Home", "href": "/" },
+          { "label": "About Us", "href": "/about" },
+          { "label": "Services", "href": "/services" },
+          { "label": "Contact", "href": "/contact" }
+        ]
+      },
+      {
+        "heading": "Verticals",
+        "links": [
+          { "label": "Auto Insurance", "href": "/verticals/auto-insurance" },
+          { "label": "Home Insurance & Services", "href": "/verticals/home-insurance" },
+          { "label": "Education", "href": "/verticals/education" },
+          { "label": "Loans & Lending", "href": "/verticals/loans" },
+          { "label": "Debt Relief", "href": "/verticals/debt-relief" },
+          { "label": "Sweepstakes", "href": "/verticals/sweepstakes" },
+          { "label": "Gaming", "href": "/verticals/gaming" },
+          { "label": "Mobile App Installs", "href": "/verticals/app-installs" }
+        ]
+      },
+      {
+        "heading": "Partners",
+        "links": [
+          { "label": "Advertisers", "href": "/advertisers" },
+          { "label": "Publishers", "href": "/publishers" },
+          { "label": "Quality & Compliance", "href": "/quality-compliance" },
+          { "label": "Auto Prelander Flow", "href": "/prelanders/auto-insurance" },
+          { "label": "Loans Prelander Flow", "href": "/prelanders/personal-loans" }
+        ]
+      }
+    ],
+    "legalLinks": [
+      { "label": "Privacy Policy", "href": "/privacy-policy" },
+      { "label": "Terms & Conditions", "href": "/terms-and-conditions" },
+      { "label": "Cookie Policy", "href": "/cookie-policy" },
+      { "label": "Do Not Sell or Share My Personal Information", "href": "/privacy-policy#do-not-sell" }
+    ],
+    "copyrightTemplate": "© {year} ConverzMedia. All rights reserved.",
+    "complianceNote": "All campaigns operate on US-focused performance models with CPL as our primary offering and CPI as a secondary service."
+  },
+  "cookieBanner": {
+    "title": "Cookie preferences",
+    "description": "We use essential technologies to keep this site secure and working properly. With your permission, we also load optional analytics (Google Tag Manager) to improve site performance.",
+    "acceptLabel": "Accept All",
+    "rejectLabel": "Reject Non-Essential",
+    "policyLabel": "Cookie Policy",
+    "policyHref": "/cookie-policy",
+    "gtmId": "TODO: GTM-XXXXXXX"
+  },
+  "whatsappFloating": {
+    "ariaLabel": "Chat with ConverzMedia on WhatsApp",
+    "prefillText": "Hi ConverzMedia, I'd like to discuss a US CPL campaign."
+  },
+  "seo": {
+    "defaultTitle": "ConverzMedia | US CPL Lead Generation & Performance Marketing",
+    "titleTemplate": "%s | ConverzMedia",
+    "defaultDescription": "US-focused performance marketing and CPL lead generation across insurance, lending, debt relief, education, home services, and mobile app installs.",
+    "siteUrl": "https://www.converzmedia.com",
+    "ogImage": "/media/og-default.svg",
+    "locale": "en_US",
+    "twitterCard": "summary_large_image"
+  },
+  "ui": {
+    "skipToContent": "Skip to main content",
+    "breadcrumbHome": "Home",
+    "faqDefaultHeading": "Frequently Asked Questions",
+    "exploreVerticalLabel": "Explore vertical",
+    "primaryModelBadge": "Primary Model: CPL",
+    "secondaryModelBadge": "Secondary Model: CPI",
+    "backToVerticals": "All Verticals",
+    "notFound": {
+      "eyebrow": "Page Not Found",
+      "title": "We could not find that page.",
+      "description": "The page you requested may have moved or no longer exists. Return home or reach our team directly.",
+      "primaryButton": { "label": "Back to Home", "href": "/" },
+      "secondaryButton": { "label": "Contact Us", "href": "/contact" }
+    }
+  }
+}

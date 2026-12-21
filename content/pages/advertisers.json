@@ -1,0 +1,242 @@
+{
+  "seo": {
+    "title": "For US Advertisers — Verified CPL Leads",
+    "description": "Acquire high-intent, validated US Cost Per Lead (CPL) prospects across insurance, lending, debt relief, education, and home services.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "For US CPL Advertisers",
+    "title": "Scale Customer Acquisition With Verified, High-Intent US Leads",
+    "subtitle": "Purpose-built for insurance carriers, lenders, debt relief firms, education providers, home services brands, and app publishers who expect clear sourcing and pre-delivery validation.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Review Quality Controls",
+      "href": "/quality-compliance"
+    }
+  },
+  "benefits": {
+    "eyebrow": "Why Advertisers Choose ConverzMedia",
+    "title": "Built for sales teams, compliance reviewers, and growth leads.",
+    "items": [
+      {
+        "icon": "ShieldCheck",
+        "title": "Verified Leads",
+        "description": "Every submission passes automated format, deduplication, and US geo screening before posting to your queue."
+      },
+      {
+        "icon": "Eye",
+        "title": "Transparent Sourcing",
+        "description": "Know exactly which channels run on your offer with clean sub-ID attribution attached to every record."
+      },
+      {
+        "icon": "Webhook",
+        "title": "Real-Time Delivery",
+        "description": "Direct API, webhook, ping-post, or CRM routing so your team reaches shoppers while intent is fresh."
+      },
+      {
+        "icon": "SlidersHorizontal",
+        "title": "Flexible Caps & Filters",
+        "description": "Configure daily caps, state allowlists, and qualifying fields to match call center or service capacity."
+      },
+      {
+        "icon": "UserCheck",
+        "title": "Dedicated Account Manager",
+        "description": "A direct point of contact for pacing updates, creative approvals, and fast quality feedback loops."
+      },
+      {
+        "icon": "Scale",
+        "title": "Compliance-First",
+        "description": "Pre-launch creative checks, clear disclosures, and suppression workflows embedded into every funnel."
+      }
+    ]
+  },
+  "whatYouCanBuy": {
+    "eyebrow": "What You Can Buy",
+    "title": "Lead types and filters matched to each US vertical.",
+    "subtitle": "Filters and delivery structure are finalized in your campaign brief before launch.",
+    "confirmNote": "TODO: Confirm exact filter availability, age brackets, credit tiers, and homeowner rules per vertical before production launch.",
+    "items": [
+      {
+        "verticalSlug": "auto-insurance",
+        "leadType": "CPL Quote Inquiry",
+        "filters": ["State / ZIP", "Currently insured", "Vehicle count", "Renewal timing"]
+      },
+      {
+        "verticalSlug": "home-insurance",
+        "leadType": "CPL Homeowner Inquiry",
+        "filters": ["Homeowner status", "Service ZIP", "Project / policy type", "Timeframe"]
+      },
+      {
+        "verticalSlug": "education",
+        "leadType": "CPL Student Inquiry",
+        "filters": ["State / ZIP", "Program interest", "Education level", "Start date"]
+      },
+      {
+        "verticalSlug": "loans",
+        "leadType": "CPL Borrower Inquiry",
+        "filters": ["Loan amount", "Credit tier", "US state", "Loan purpose"]
+      },
+      {
+        "verticalSlug": "debt-relief",
+        "leadType": "CPL Enrollment Inquiry",
+        "filters": ["Unsecured debt range", "Debt type", "State allowlist", "Contact consent"]
+      },
+      {
+        "verticalSlug": "sweepstakes",
+        "leadType": "CPL Opt-In Entry",
+        "filters": ["Age eligibility", "US ZIP", "Email syntax", "Duplicate check"]
+      },
+      {
+        "verticalSlug": "gaming",
+        "leadType": "CPL Reg / CPI Install",
+        "filters": ["Platform / OS", "US geo", "Event postback", "Sub-ID source"]
+      },
+      {
+        "verticalSlug": "app-installs",
+        "leadType": "Secondary CPI Install",
+        "filters": ["iOS / Android", "US geo", "MMP link", "Non-incentive default"]
+      }
+    ]
+  },
+  "onboarding": {
+    "eyebrow": "Onboarding in 4 Steps",
+    "title": "Fast, structured launch from brief to live delivery.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Share Your Criteria",
+        "description": "Tell us your vertical, target US states, qualifying filters, caps, and preferred pricing model."
+      },
+      {
+        "number": "02",
+        "title": "Integration & Test Leads",
+        "description": "Align disclosure wording and run test posts to confirm API, CRM, or ping-post mapping."
+      },
+      {
+        "number": "03",
+        "title": "Launch",
+        "description": "Activate approved traffic sources under controlled initial daily caps and live monitoring."
+      },
+      {
+        "number": "04",
+        "title": "Optimize & Scale",
+        "description": "Refine targeting from disposition feedback and expand validated volume smoothly."
+      }
+    ]
+  },
+  "guarantee": {
+    "eyebrow": "Lead Quality & Returns",
+    "title": "Clear validation standards and straightforward returns.",
+    "description": "We stand behind agreed specifications with documented rejection reasons and a clear reconciliation process—no vague excuses or hidden rules.",
+    "points": [
+      "Pre-agreed eligible return reasons (e.g., duplicate, out-of-geo, invalid contact format)",
+      "Transparent reconciliation window defined inside your Insertion Order",
+      "Immediate source/sub-ID review and throttling whenever quality signals slip"
+    ],
+    "confirmNote": "TODO: Client wording required — confirm exact return window (e.g., 7/14/30 days), replacement vs. credit policy, and eligible rejection criteria."
+  },
+  "reporting": {
+    "eyebrow": "Tracking & Reporting",
+    "title": "Real-time visibility from click to CRM acceptance.",
+    "subtitle": "Review delivery status, acceptance signals, and return reasons cleanly by source.",
+    "bullets": [
+      {
+        "icon": "Webhook",
+        "title": "Real-Time Postback",
+        "description": "Status callbacks keep delivery and disposition feedback aligned automatically."
+      },
+      {
+        "icon": "LineChart",
+        "title": "Daily Reporting",
+        "description": "Clear daily summaries broken down by vertical, state, and sub-ID."
+      },
+      {
+        "icon": "UserCheck",
+        "title": "Dedicated Account Manager",
+        "description": "Responsive support for cap adjustments, test feedback, and expansion planning."
+      }
+    ],
+    "mockup": {
+      "title": "Advertiser Campaign View",
+      "subtitle": "Illustrative layout — live figures appear inside your account feed",
+      "metrics": [
+        { "label": "Leads delivered", "tag": "Real-time feed" },
+        { "label": "Accepted", "tag": "CRM confirmed" },
+        { "label": "Return rate", "tag": "Disposition loop" }
+      ],
+      "chartTitle": "Source Breakdown Trend",
+      "chartCaption": "Segmented by Meta, Social, Email & Partner sub-IDs",
+      "channelLabels": ["Meta", "Social", "Email", "Partners"]
+    }
+  },
+  "inquiryForm": {
+    "eyebrow": "Advertiser Inquiry",
+    "title": "Request a Custom US CPL Campaign Plan",
+    "subtitle": "Share your target verticals, volume goals, and lead criteria. Our team replies directly from partners@converzmedia.com.",
+    "fields": {
+      "fullName": { "label": "Full Name *", "placeholder": "Alex Morgan" },
+      "company": { "label": "Company *", "placeholder": "Acme Insurance Group" },
+      "email": { "label": "Work Email *", "placeholder": "alex@company.com" },
+      "phone": { "label": "Phone *", "placeholder": "+1 (555) 123-4567" },
+      "website": { "label": "Website *", "placeholder": "https://www.company.com" },
+      "verticals": {
+        "label": "Verticals Interested *",
+        "helper": "Select one or more US verticals."
+      },
+      "monthlyVolume": {
+        "label": "Monthly Lead Volume Needed *",
+        "placeholder": "Select estimated range",
+        "options": [
+          "Testing phase (under 500 / month)",
+          "500 – 2,000 leads / month",
+          "2,000 – 10,000 leads / month",
+          "10,000+ leads / month"
+        ]
+      },
+      "targetCpl": { "label": "Target CPL Budget (optional)", "placeholder": "e.g., $18 – $35 CPL" },
+      "targetStates": { "label": "Target States (optional)", "placeholder": "e.g., TX, FL, CA, OH or Nationwide" },
+      "message": {
+        "label": "Campaign Details & Filters *",
+        "placeholder": "Share qualifying criteria, delivery method (API / ping-post / CRM), and launch timing..."
+      },
+      "consent": {
+        "label": "I agree to be contacted by ConverzMedia regarding this advertiser inquiry in accordance with the Privacy Policy."
+      }
+    },
+    "submitButton": "Submit Advertiser Inquiry",
+    "submittingButton": "Sending Inquiry...",
+    "successTitle": "Advertiser inquiry received.",
+    "successMessage": "Thank you! We sent a confirmation copy to your email and our partnerships team will respond shortly."
+  },
+  "faq": {
+    "eyebrow": "Advertiser FAQ",
+    "title": "Questions US lead buyers ask us most",
+    "items": [
+      {
+        "question": "Can we start with a capped test before scaling?",
+        "answer": "Yes. Starting with an agreed daily cap and target state list lets both teams validate contactability and lead fit before increasing volume."
+      },
+      {
+        "question": "How do we connect our CRM or ping-post endpoint?",
+        "answer": "During onboarding we map your required fields, run test posts, and verify real-time HTTP responses before launching live media."
+      },
+      {
+        "question": "Can we restrict specific US states or traffic channels?",
+        "answer": "Yes. State allowlists, exclusions, and permitted traffic channels are strictly configured before traffic starts."
+      },
+      {
+        "question": "Do you share sub-ID source tags with delivered leads?",
+        "answer": "Yes. Source tags are included so your team can review downstream performance and request segment adjustments rapidly."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Ready to launch a cleaner US CPL campaign?",
+    "subtitle": "Submit your campaign criteria above and we'll follow up with tailored next steps.",
+    "primaryButton": { "label": "Get Quality Leads", "href": "#inquiry" },
+    "secondaryButton": { "label": "View Quality & Compliance", "href": "/quality-compliance" }
+  }
+}

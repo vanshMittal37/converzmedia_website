@@ -1,0 +1,99 @@
+{
+  "slug": "sweepstakes",
+  "order": 6,
+  "category": "Consumer",
+  "name": "Sweepstakes",
+  "shortName": "Sweepstakes",
+  "model": "CPL",
+  "color": "#EC4899",
+  "icon": "Gift",
+  "cardSummary": "High-engagement US sweepstakes and promotional entry campaigns structured for transparent opt-in growth.",
+  "image": {
+    "src": "/images/verticals/sweepstakes.webp",
+    "alt": "Sweepstakes CPL lead generation illustration"
+  },
+  "seo": {
+    "title": "Sweepstakes CPL Leads — US Opt-In",
+    "description": "Scale US sweepstakes and promotional entry CPL campaigns with visible official rules, clean opt-in consent, and duplicate protection.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Sweepstakes • CPL",
+    "title": "Sweepstakes Leads",
+    "subtitle": "Generate broad-reach US promotional opt-ins through mobile-friendly entry flows with accessible official rules, clear checkboxes, and automated duplicate filtering.",
+    "primaryButton": {
+      "label": "Get Sweepstakes Leads",
+      "href": "/advertisers?vertical=sweepstakes#inquiry"
+    },
+    "secondaryButton": {
+      "label": "View Quality Standards",
+      "href": "/quality-compliance"
+    }
+  },
+  "overview": {
+    "heading": "High-volume promotional opt-ins without deceptive prize framing.",
+    "paragraphs": [
+      "Promotional campaigns succeed when entrants clearly understand they are entering a drawing—never claiming a guaranteed reward. Transparent framing keeps email lists cleaner and spam complaints lower.",
+      "Every submission undergoes email syntax checks and repeat-entry deduplication before counting as a billable CPL lead."
+    ]
+  },
+  "leadTypes": [
+    "Single-opt-in promotional entry leads",
+    "Brand giveaway & product sampling opt-ins",
+    "Newsletter-backed sweepstakes registrations",
+    "Seasonal retail & lifestyle contest entries"
+  ],
+  "qualificationFields": [
+    "Valid email address & syntax verification",
+    "US ZIP code & age-eligibility confirmation",
+    "Affirmative promotional opt-in checkbox",
+    "Optional short survey or brand preference tag"
+  ],
+  "trafficSources": [
+    "Facebook & Instagram Ads",
+    "Social Paid Campaigns",
+    "Permission-Based Email Marketing",
+    "Vetted Promotional Publisher Networks"
+  ],
+  "validationSteps": [
+    "Email syntax, disposable-domain, and typo checks",
+    "Repeat-entry duplicate screening per campaign ID",
+    "US geo-verification and bot timing checks",
+    "Visible official rules link review prior to launch"
+  ],
+  "idealAdvertisers": [
+    "Consumer brands growing first-party email lists",
+    "Lifestyle, retail, and media giveaway operators",
+    "Direct-to-consumer loyalty & sampling programs",
+    "Promotional campaign agencies scaling US opt-ins"
+  ],
+  "deliveryOptions": [
+    "Real-time API / Webhook",
+    "Email Platform Sync",
+    "Scheduled Batch Export"
+  ],
+  "complianceNotes": [
+    "Clear no-purchase-necessary and official rules visibility where required",
+    "Zero 'you already won' or guaranteed-prize messaging",
+    "Active suppression and opt-out respect on promotional sends"
+  ],
+  "confirmNote": "TODO: Confirm official-rules review workflow and SOI/DOI opt-in requirements with client.",
+  "faq": [
+    {
+      "question": "How do you prevent duplicate sweepstakes entries?",
+      "answer": "Email and campaign-level deduplication screens out repeat entries before billing or forwarding to your list."
+    },
+    {
+      "question": "Can you verify US age eligibility on promotional flows?",
+      "answer": "Yes. Age-confirmation checks are built directly into the entry step according to your official rules."
+    },
+    {
+      "question": "Do sweepstakes ads avoid guaranteed-winner phrasing?",
+      "answer": "Yes. Pre-launch review strictly prohibits wording that implies an entrant has already won a prize."
+    },
+    {
+      "question": "Can opt-ins sync straight into our email marketing platform?",
+      "answer": "Yes. We support real-time API/webhook posts as well as scheduled clean batch deliveries."
+    }
+  ]
+}

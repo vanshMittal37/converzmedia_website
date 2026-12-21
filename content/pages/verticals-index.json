@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "US Performance Marketing Verticals",
+    "description": "Explore eight US consumer verticals powered by ConverzMedia—led by CPL in insurance, lending, debt relief, education, and home services, plus CPI apps.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Verticals",
+    "title": "Eight US verticals. One disciplined acquisition standard.",
+    "subtitle": "Each vertical uses tailored messaging, dedicated color-coded reporting, and compliance-aware lead capture—anchored by CPL as our primary model and CPI as our secondary offering."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Vertical coverage questions",
+    "items": [
+      {
+        "question": "Which verticals are primarily CPL vs. CPI?",
+        "answer": "Auto Insurance, Home Insurance & Home Services, Education, Loans & Lending, Debt Relief, and Sweepstakes run primarily on CPL. Mobile App Installs runs primarily on CPI, while Gaming supports both CPL registrations and CPI installs depending on campaign scope."
+      },
+      {
+        "question": "Can we target multiple states or specific ZIP codes?",
+        "answer": "Yes. Geographic filters are set per vertical campaign so leads align with your active US licensing or service territory."
+      },
+      {
+        "question": "Do you support custom vertical requests?",
+        "answer": "If you operate an adjacent US consumer vertical with clear CPL criteria, share your brief on our contact page and we will evaluate channel fit."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Looking for volume in a specific US vertical?",
+    "subtitle": "Share your target states, lead filters, and daily cap goals to start a focused test plan.",
+    "primaryButton": { "label": "Request Vertical Plan", "href": "/contact?type=advertiser" },
+    "secondaryButton": { "label": "View Services", "href": "/services" }
+  }
+}

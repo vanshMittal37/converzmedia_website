@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { ChromeWrapper } from "@/components/chrome-wrapper";
+import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { CookieConsent } from "@/components/cookie-consent";
+import { MotionProvider } from "@/components/motion";
+import { JsonLd } from "@/components/json-ld";
+import { getSiteContent } from "@/lib/content";
+import {
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  getCanonicalBaseUrl,
+} from "@/lib/seo";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+
+export function generateMetadata(): Metadata {
+  const site = getSiteContent();
+  const baseUrl = getCanonicalBaseUrl();
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: {
+      default: site.seo.defaultTitle,
+      template: site.seo.titleTemplate,
+    },
+    description: site.seo.defaultDescription,
+    openGraph: {
+      type: "website",
+      locale: site.seo.locale,
+      siteName: site.brandName,
+      title: site.seo.defaultTitle,
+      description: site.seo.defaultDescription,
+      images: [site.seo.ogImage],
+    },
+    twitter: {
+      card: site.seo.twitterCard,
+      title: site.seo.defaultTitle,
+      description: site.seo.defaultDescription,
+      images: [site.seo.ogImage],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? {
+          verification: {
+            google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+          },
+        }
+      : {}),
+  };
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const site = getSiteContent();
+
+  return (
+    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
+      <body className="flex min-h-screen flex-col bg-white text-[#475569] antialiased">
+        <JsonLd data={buildOrganizationJsonLd()} />
+        <JsonLd data={buildWebsiteJsonLd()} />
+
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#0B1B3F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          {site.ui.skipToContent}
+        </a>
+
+        <MotionProvider>
+          <ChromeWrapper>
+            <SiteHeader site={site} />
+          </ChromeWrapper>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <ChromeWrapper>
+            <SiteFooter site={site} />
+          </ChromeWrapper>
+          {site.whatsappFloating && (
+            <FloatingWhatsApp
+              whatsapp={site.contact.whatsapp}
+              ariaLabel={site.whatsappFloating.ariaLabel}
+              prefillText={site.whatsappFloating.prefillText}
+            />
+          )}
+          {site.cookieBanner && <CookieConsent config={site.cookieBanner} />}
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}
