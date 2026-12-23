@@ -6,9 +6,9 @@
     "ogImage": "/media/og-default.svg"
   },
   "hero": {
-    "eyebrow": "About ConverzMedia",
-    "title": "Your Performance Marketing & Lead Generation Partner for the US Market",
-    "subtitle": "ConverzMedia helps US advertisers grow through transparent Cost Per Lead (CPL) programs—backed by disciplined media buying, clean validation, and accountable partnerships.",
+    "eyebrow": "About Converz Media",
+    "title": "Performance Marketing & Lead Generation Serving US Advertisers",
+    "subtitle": "Based in Delhi NCR, India and operating across India & International Markets, Converz Media helps US advertisers grow through transparent Cost Per Lead (CPL) programs.",
     "primaryButton": {
       "label": "Get Quality Leads",
       "href": "/advertisers#inquiry"
@@ -37,24 +37,28 @@
         "icon": "LineChart",
         "title": "Data",
         "description": "Sub-ID attribution, geo/filter checks, and downstream feedback loops that show exactly which segments perform.",
+        "backLine": "Every decision starts with clean sub-ID tracking and real disposition feedback.",
         "color": "#2563EB"
       },
       {
         "icon": "Megaphone",
         "title": "Media",
         "description": "Paid social, Facebook & Instagram, permission-based email, and vetted publisher partnerships matched to vertical rules.",
+        "backLine": "Pre-approved channels scaled to your daily caps and target US states.",
         "color": "#06B6D4"
       },
       {
         "icon": "Layers",
         "title": "Creative",
         "description": "Clear, compliant ad hooks and mobile-first prelanders engineered to educate shoppers before they submit.",
+        "backLine": "Honest messaging built for high contact rates—not gimmicky clickbait.",
         "color": "#8B5CF6"
       },
       {
         "icon": "Target",
         "title": "Results",
         "description": "Pay-for-performance CPL execution focused on contactability, conversion efficiency, and long-term buyer ROI.",
+        "backLine": "Measured by qualified US leads delivered and retained—never vanity clicks.",
         "color": "#10B981"
       }
     ]

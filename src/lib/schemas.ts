@@ -46,6 +46,8 @@ export const stepSchema = z.object({
 export const siteSchema = z.object({
   brandName: z.string().min(1),
   tagline: z.string().min(1),
+  secondaryTagline: z.string().min(1).optional(),
+  useSvgLogo: z.boolean().optional(),
   logo: z.string().min(1),
   logoLight: z.string().min(1),
   logoAlt: z.string().min(1),
@@ -58,10 +60,18 @@ export const siteSchema = z.object({
       general: z.string().email(),
     }),
     phone: z.string().min(1),
-    whatsapp: z.string().min(1),
+    whatsapp: z.string(),
     address: z.string().min(1),
+    operations: z.string().min(1).optional(),
     hours: z.string().min(1),
   }),
+  instagramQr: z
+    .object({
+      src: z.string().min(1),
+      alt: z.string().min(1),
+      caption: z.string().min(1),
+    })
+    .optional(),
   social: z.array(
     linkSchema.extend({
       platform: z.enum(["linkedin", "instagram", "facebook", "whatsapp", "twitter"]).optional(),
@@ -327,6 +337,7 @@ export const aboutPageSchema = z.object({
           icon: z.string().min(1),
           title: z.string().min(1),
           description: z.string().min(1),
+          backLine: z.string().min(1).optional(),
           color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
         })
       )

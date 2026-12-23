@@ -22,11 +22,11 @@ export interface ThemePalette {
 
 export const PAGE_THEMES: Record<PageThemeName, ThemePalette> = {
   home: {
-    from: "#2563EB",
+    from: "#1D5BFF",
     via: "#7C3AED",
     to: "#06B6D4",
     soft: "#EFF6FF",
-    border: "rgba(37, 99, 235, 0.24)",
+    border: "rgba(29, 91, 255, 0.26)",
   },
   about: {
     from: "#4F46E5",

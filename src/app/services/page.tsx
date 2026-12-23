@@ -12,12 +12,25 @@ import {
   MagneticButton,
   ParallaxImage,
   RevealText,
-  StickyStory,
-  TiltCard,
 } from "@/components/motion/index";
-import { FAQAccordion, FeatureCard, Section, SectionHeading } from "@/components/sections";
+import {
+  BlueCursorRipple,
+  CampaignStickyCounter,
+  CpiFeatureMicroIcon,
+  DeliveryFlowGrid,
+  EmailFlyIcon,
+  LeadTypeMicroIcon,
+  MediaBuyingMicroIcon,
+  MetaSocialBurstIcon,
+  NetworkNodesIcon,
+  PaidSocialMegaphoneIcon,
+  TileEntrance,
+  TileHoverCard,
+  type EntranceVariant,
+  type HoverVariant,
+} from "@/components/motion/tiles";
+import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getServicesPageContent, getSiteContent } from "@/lib/content";
-import { getIcon } from "@/lib/icons";
 import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -31,18 +44,18 @@ export function generateMetadata(): Metadata {
 }
 
 const TRAFFIC_IMAGES = [
-  "/media/hero-home.jpg",
-  "/media/hero-about.jpg",
-  "/media/hero-contact.jpg",
-  "/media/hero-publishers.jpg",
+  "/media/brand-home-hero.jpg",
+  "/media/brand-media-buying.jpg",
+  "/media/brand-dashboard.jpg",
+  "/media/brand-publishers.jpg",
 ];
 
 const MGMT_IMAGES = [
-  "/media/team-collab.jpg",
-  "/media/hero-services.jpg",
-  "/media/hero-home.jpg",
-  "/media/hero-quality.jpg",
-  "/media/hero-advertisers.jpg",
+  "/media/brand-team.jpg",
+  "/media/brand-media-buying.jpg",
+  "/media/brand-home-hero.jpg",
+  "/media/brand-quality.jpg",
+  "/media/brand-meeting.jpg",
 ];
 
 export default function ServicesPage() {
@@ -73,7 +86,7 @@ export default function ServicesPage() {
       {/* 1. FULL-BLEED PHOTO HERO: Teal -> Emerald overlay + RevealText + Breadcrumb + Floating Glass Chips */}
       <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
-          src="/media/hero-services.jpg"
+          src="/media/brand-media-buying.jpg"
           alt="Teal and emerald glass prisms representing ConverzMedia services"
           priority
           className="absolute inset-0"
@@ -131,25 +144,31 @@ export default function ServicesPage() {
             </div>
 
             <div className="space-y-3 lg:col-span-5">
-              <FloatingGlassCard
-                label="CPL Primary Model"
-                sublabel="Pay for qualified US leads"
-                icon="check"
-                delay={0}
-              />
-              <FloatingGlassCard
-                label="Real-Time API & Ping-Post"
-                sublabel="Schema-matched delivery"
-                icon="zap"
-                delay={0.8}
-                className="sm:ml-6"
-              />
-              <FloatingGlassCard
-                label="Secondary CPI Service"
-                sublabel="Clean iOS & Android installs"
-                icon="shield"
-                delay={1.6}
-              />
+              <TileEntrance variant="E8" index={0} stagger={0.14}>
+                <FloatingGlassCard
+                  label="CPL Primary Model"
+                  sublabel="Pay for qualified US leads"
+                  icon="check"
+                  delay={0}
+                />
+              </TileEntrance>
+              <TileEntrance variant="E8" index={1} stagger={0.14}>
+                <FloatingGlassCard
+                  label="Real-Time API & Ping-Post"
+                  sublabel="Schema-matched delivery"
+                  icon="zap"
+                  delay={0.9}
+                  className="sm:ml-6"
+                />
+              </TileEntrance>
+              <TileEntrance variant="E8" index={2} stagger={0.14}>
+                <FloatingGlassCard
+                  label="Secondary CPI Service"
+                  sublabel="Clean iOS & Android installs"
+                  icon="shield"
+                  delay={1.8}
+                />
+              </TileEntrance>
             </div>
           </div>
         </div>
@@ -205,7 +224,7 @@ export default function ServicesPage() {
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-3xl border border-[#CCFBF1] shadow-2xl">
               <Image
-                src="/media/team-collab.jpg"
+                src="/media/brand-team.jpg"
                 alt="US CPL lead generation strategy"
                 width={680}
                 height={460}
@@ -233,24 +252,51 @@ export default function ServicesPage() {
           </div>
         </div>
 
+        {/* 2. Lead Types: E12 skew-in + H4 + custom micro-icons */}
+        <div className="mt-14">
+          <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
+            {page.cplSection.leadTypesTitle}
+          </h3>
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            {page.cplSection.leadTypes.map((lt, idx) => (
+              <TileEntrance
+                key={lt.title}
+                variant="E12"
+                index={idx}
+                direction={idx % 2 === 0 ? "left" : "right"}
+                stagger={0.12}
+              >
+                <TileHoverCard hover="H4" accentColor="#0D9488" className="h-full rounded-2xl">
+                  <div className="flex h-full flex-col rounded-2xl border border-[#CCFBF1] bg-[#F0FDFA]/55 p-6">
+                    <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
+                      <LeadTypeMicroIcon index={idx} />
+                    </div>
+                    <h4 className="font-heading text-lg font-bold text-[#0B1B3F]">{lt.title}</h4>
+                    <p className="mt-1.5 text-sm leading-6 text-[#475569]">{lt.description}</p>
+                  </div>
+                </TileHoverCard>
+              </TileEntrance>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Delivery Methods: E5 + flowing data packets -> CRM */}
         <div className="mt-14">
           <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
             {page.cplSection.deliveryTitle}
           </h3>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {page.cplSection.deliveryMethods.map((method) => (
-              <FeatureCard
-                key={method.title}
-                icon={method.icon}
-                title={method.title}
-                description={method.description}
-              />
-            ))}
+          <div className="mt-5">
+            <DeliveryFlowGrid
+              methods={page.cplSection.deliveryMethods.map((m) => ({
+                title: m.title,
+                description: m.description,
+              }))}
+            />
           </div>
         </div>
       </Section>
 
-      {/* 3. DARK NAVY/TEAL BAND: Traffic Solutions Image-Tile Bento */}
+      {/* 4. DARK NAVY/TEAL BAND: Traffic Solutions reusing the 4 unique Home channel components */}
       <section id={page.trafficSolutions.id} className="relative scroll-mt-32 overflow-hidden bg-[#0B1B3F] py-20 text-white">
         <GradientBlobs className="opacity-65" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
@@ -264,30 +310,40 @@ export default function ServicesPage() {
 
           <div className="mt-12 grid gap-5 md:grid-cols-12">
             {page.trafficSolutions.items.map((channel, idx) => {
-              const Icon = getIcon(channel.icon);
               const span = idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
-              return (
-                <div
-                  key={channel.title}
-                  className={`group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-3xl border border-white/15 p-7 shadow-xl ${span}`}
-                >
+              const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
+              const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
+              const accents = ["#1D5BFF", "#7C3AED", "#06B6D4", "#38BDF8"];
+              const iconNode =
+                idx === 0 ? (
+                  <MetaSocialBurstIcon />
+                ) : idx === 1 ? (
+                  <PaidSocialMegaphoneIcon />
+                ) : idx === 2 ? (
+                  <EmailFlyIcon />
+                ) : (
+                  <NetworkNodesIcon />
+                );
+
+              const cardInner = (
+                <div className="relative flex min-h-[265px] h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/15 p-7">
                   <Image
-                    src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/hero-services.jpg"}
+                    src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/brand-media-buying.jpg"}
                     alt={channel.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 55vw"
-                    className="object-cover opacity-40 transition-transform duration-700 group-hover:scale-105"
+                    className="tile-h5-img object-cover opacity-40 transition-transform duration-700"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0"
+                    className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                     style={{
                       background:
                         "linear-gradient(135deg, rgba(11,27,63,0.9) 0%, rgba(13,148,136,0.75) 100%)",
                     }}
                   />
-                  <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-[#5EEAD4] backdrop-blur-md">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="relative z-10 flex h-14 w-fit items-center justify-center rounded-2xl border border-white/25 bg-white/15 px-3 text-white backdrop-blur-md">
+                    {iconNode}
                   </div>
                   <div className="relative z-10 mt-6">
                     <h3 className="font-heading text-2xl font-extrabold text-white">
@@ -317,12 +373,30 @@ export default function ServicesPage() {
                   </div>
                 </div>
               );
+
+              return (
+                <TileEntrance
+                  key={channel.title}
+                  variant={entrances[idx] ?? "E1"}
+                  index={idx}
+                  stagger={0.12}
+                  className={span}
+                >
+                  <TileHoverCard
+                    hover={hovers[idx] ?? "H4"}
+                    accentColor={accents[idx] ?? "#0D9488"}
+                    className="h-full rounded-3xl shadow-xl"
+                  >
+                    {idx === 0 ? <BlueCursorRipple className="rounded-3xl">{cardInner}</BlueCursorRipple> : cardInner}
+                  </TileHoverCard>
+                </TileEntrance>
+              );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4. SOFT TINTED: Media Buying Asymmetric Bento */}
+      {/* 5. SOFT TINTED: Media Buying Bento Grid — E7 zoom-out + H1 tilt + micro-icons */}
       <Section id={page.mediaBuying.id} variant="tinted" className="scroll-mt-32">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -333,7 +407,7 @@ export default function ServicesPage() {
             />
             <div className="relative mt-8 overflow-hidden rounded-3xl shadow-xl">
               <Image
-                src="/media/hero-home.jpg"
+                src="/media/brand-dashboard.jpg"
                 alt="In-house media buying & optimization"
                 width={600}
                 height={380}
@@ -351,19 +425,30 @@ export default function ServicesPage() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-            {page.mediaBuying.items.map((item) => (
-              <FeatureCard
+            {page.mediaBuying.items.map((item, idx) => (
+              <TileEntrance
                 key={item.title}
-                icon={item.icon}
-                title={item.title}
-                description={item.description}
-              />
+                variant="E7"
+                index={idx}
+                stagger={0.1}
+                className={idx === 4 ? "sm:col-span-2" : ""}
+              >
+                <TileHoverCard hover="H1" accentColor="#0D9488" className="h-full rounded-2xl">
+                  <div className="flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                    <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
+                      <MediaBuyingMicroIcon index={idx} />
+                    </div>
+                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-[#475569]">{item.description}</p>
+                  </div>
+                </TileHoverCard>
+              </TileEntrance>
             ))}
           </div>
         </div>
       </Section>
 
-      {/* 5. WHITE: Campaign Management StickyStory + DrawLine */}
+      {/* 6. WHITE: Campaign Management StickyStory + Progress Line + Counting Numbers */}
       <Section id={page.campaignManagement.id} variant="white" className="scroll-mt-32">
         <SectionHeading
           eyebrow={page.campaignManagement.eyebrow}
@@ -371,24 +456,24 @@ export default function ServicesPage() {
           subtext={page.campaignManagement.subtitle}
           className="mb-14"
         />
-        <StickyStory
+        <CampaignStickyCounter
           steps={page.campaignManagement.steps.map((s, idx) => ({
             number: s.number,
             title: s.title,
             description: s.description,
-            image: MGMT_IMAGES[idx % MGMT_IMAGES.length] ?? "/media/team-collab.jpg",
+            image: MGMT_IMAGES[idx % MGMT_IMAGES.length] ?? "/media/brand-team.jpg",
             imageAlt: `${s.title} — Campaign Management`,
           }))}
         />
       </Section>
 
-      {/* 6. SOFT TINTED: CPI Secondary Spotlight (TiltCard w/ cyan header photo) */}
+      {/* 7. SOFT TINTED: CPI Secondary Spotlight — E3 flip + H8 shine + micro-icons */}
       <Section id={page.cpiSection.id} variant="tinted" className="scroll-mt-32">
-        <TiltCard className="overflow-hidden rounded-3xl border border-[#A5F3FC] bg-white shadow-xl">
+        <div className="overflow-hidden rounded-3xl border border-[#A5F3FC] bg-white shadow-xl">
           <div className="grid lg:grid-cols-12">
             <div className="relative min-h-[240px] lg:col-span-4">
               <Image
-                src="/media/hero-services.jpg"
+                src="/media/brand-media-buying.jpg"
                 alt="Mobile app install CPI secondary service"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
@@ -417,14 +502,18 @@ export default function ServicesPage() {
             <div className="p-8 lg:col-span-8">
               <p className="text-base leading-7 text-[#475569]">{page.cpiSection.description}</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                {page.cpiSection.features.map((f) => (
-                  <FeatureCard
-                    key={f.title}
-                    icon={f.icon}
-                    title={f.title}
-                    description={f.description}
-                    accentColor="#06B6D4"
-                  />
+                {page.cpiSection.features.map((f, idx) => (
+                  <TileEntrance key={f.title} variant="E3" index={idx} stagger={0.12}>
+                    <TileHoverCard hover="H8" accentColor="#06B6D4" className="h-full rounded-2xl">
+                      <div className="flex h-full flex-col rounded-2xl border border-[#CFFAFE] bg-[#ECFEFF]/45 p-5">
+                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#0E7490]">
+                          <CpiFeatureMicroIcon index={idx} />
+                        </div>
+                        <h3 className="font-heading text-base font-bold text-[#0B1B3F]">{f.title}</h3>
+                        <p className="mt-1.5 text-sm leading-6 text-[#475569]">{f.description}</p>
+                      </div>
+                    </TileHoverCard>
+                  </TileEntrance>
                 ))}
               </div>
               <div className="mt-6">
@@ -435,7 +524,7 @@ export default function ServicesPage() {
               </div>
             </div>
           </div>
-        </TiltCard>
+        </div>
       </Section>
 
       {/* 7. FAQ */}
@@ -453,7 +542,7 @@ export default function ServicesPage() {
       {/* 8. FULL-WIDTH PARALLAX CTA BAND */}
       <section className="relative overflow-hidden py-24 text-center text-white">
         <ParallaxImage
-          src="/media/hero-services.jpg"
+          src="/media/brand-media-buying.jpg"
           alt="Launch a US CPL campaign"
           className="absolute inset-0"
           imageClassName="opacity-45"

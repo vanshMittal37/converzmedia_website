@@ -32,8 +32,8 @@ export default function VerticalsIndexPage() {
       {/* Full-Bleed Hero */}
       <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-24 sm:pt-20">
         <ParallaxImage
-          src="/media/hero-home.jpg"
-          alt="Eight US performance marketing verticals"
+          src="/media/brand-home-hero.jpg"
+          alt="Converz Media office representing eight US performance marketing verticals"
           priority
           className="absolute inset-0"
           imageClassName="opacity-50"

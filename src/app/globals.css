@@ -5,8 +5,8 @@
   --color-navy-900: #0b1b3f;
   --color-navy-800: #13295b;
   --color-navy-700: #1e3a8a;
-  --color-brand-blue: #2563eb;
-  --color-brand-blue-hover: #1d4ed8;
+  --color-brand-blue: #1d5bff;
+  --color-brand-blue-hover: #1447e6;
   --color-brand-sky: #38bdf8;
   --color-brand-cyan: #06b6d4;
   --color-brand-amber: #f59e0b;
@@ -47,11 +47,69 @@
 
 :root {
   color-scheme: light;
-  --theme-from: #2563eb;
+  --brand-blue: #1d5bff;
+  --theme-from: #1d5bff;
   --theme-via: #7c3aed;
   --theme-to: #06b6d4;
   --theme-soft: #eff6ff;
-  --theme-border: rgba(37, 99, 235, 0.24);
+  --theme-border: rgba(29, 91, 255, 0.26);
+}
+
+/* Office-inspired Electric Blue LED Strip Glow & Sweep */
+@keyframes led-sweep {
+  0% {
+    background-position: -200% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.led-divider {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(29, 91, 255, 0.22) 20%,
+    rgba(29, 91, 255, 0.55) 50%,
+    rgba(29, 91, 255, 0.22) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(29, 91, 255, 0.35);
+  overflow: hidden;
+}
+
+.led-divider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 35%,
+    #38bdf8 48%,
+    #ffffff 50%,
+    #1d5bff 54%,
+    transparent 68%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: led-sweep 4.5s ease-in-out infinite;
+}
+
+.led-border-card {
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.led-border-card:hover {
+  border-color: rgba(29, 91, 255, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(29, 91, 255, 0.32),
+    0 0 24px -4px rgba(29, 91, 255, 0.35),
+    0 18px 36px -18px rgba(11, 27, 63, 0.18);
 }
 
 /* Dynamic Page Theme Utility Classes */
@@ -351,7 +409,8 @@
   .hero-mesh-orb-b,
   .svg-flow-dash,
   .process-connector-line,
-  .marquee-track {
+  .marquee-track,
+  .led-divider::after {
     animation: none;
     background-position: 0% 50%;
   }
@@ -453,4 +512,100 @@
 .legal-prose hr {
   border-color: #e2e8f0;
   margin: 2rem 0;
+}
+
+/* ---------------- Tile Animation Library CSS Helpers ---------------- */
+@property --tile-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes tile-rotate-border {
+  to {
+    --tile-angle: 360deg;
+  }
+}
+
+.tile-rotating-border-bg {
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.tile-rotating-border:hover .tile-rotating-border-bg {
+  opacity: 1;
+  animation: tile-rotate-border 3s linear infinite;
+}
+
+@keyframes tile-shine-sweep {
+  0% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(420%) skewX(-12deg);
+  }
+}
+
+.tile-h8-shine:hover .tile-shine-bar {
+  animation: tile-shine-sweep 0.85s ease-out forwards;
+}
+
+.tile-h5-zoom:hover .tile-h5-img {
+  transform: scale(1.07);
+}
+
+.tile-h5-zoom:hover .tile-h5-overlay {
+  filter: saturate(1.18) brightness(1.06);
+}
+
+@keyframes tile-icon-bounce {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  45% {
+    transform: scale(1.12) translateY(-3px);
+  }
+}
+
+.tile-h7-icon:hover .tile-icon-target {
+  animation: tile-icon-bounce 0.45s ease-out;
+}
+
+@keyframes marquee-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333%, 0, 0);
+  }
+}
+
+.marquee-track-slow {
+  animation: marquee-slow 34s linear infinite;
+}
+
+@keyframes validation-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(520%);
+  }
+}
+
+.validation-scan-bar {
+  animation: validation-scan 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-rotating-border:hover .tile-rotating-border-bg,
+  .tile-h8-shine:hover .tile-shine-bar,
+  .tile-h7-icon:hover .tile-icon-target,
+  .marquee-track-slow,
+  .validation-scan-bar {
+    animation: none !important;
+  }
+  .tile-h5-zoom:hover .tile-h5-img {
+    transform: none !important;
+  }
 }

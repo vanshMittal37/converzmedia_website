@@ -13,14 +13,14 @@ const CATEGORIES = ["All", "Insurance", "Finance", "Consumer", "Apps"] as const;
 type CategoryFilter = (typeof CATEGORIES)[number];
 
 const VERTICAL_MEDIA: Record<string, string> = {
-  "auto-insurance": "/media/hero-home.jpg",
-  "home-insurance": "/media/hero-about.jpg",
-  education: "/media/team-collab.jpg",
-  loans: "/media/hero-services.jpg",
-  "debt-relief": "/media/hero-quality.jpg",
-  sweepstakes: "/media/hero-contact.jpg",
-  gaming: "/media/hero-publishers.jpg",
-  "app-installs": "/media/hero-advertisers.jpg",
+  "auto-insurance": "/media/vertical-auto-insurance.jpg",
+  "home-insurance": "/media/vertical-home-insurance.jpg",
+  education: "/media/vertical-education.jpg",
+  loans: "/media/vertical-loans.jpg",
+  "debt-relief": "/media/vertical-debt-relief.jpg",
+  sweepstakes: "/media/brand-dashboard.jpg",
+  gaming: "/media/vertical-gaming.jpg",
+  "app-installs": "/media/vertical-app-installs.jpg",
 };
 
 export function VerticalsFilterGrid({
@@ -78,7 +78,7 @@ export function VerticalsFilterGrid({
         <AnimatePresence mode="popLayout">
           {filtered.map((vertical, idx) => {
             const Icon = getIcon(vertical.icon);
-            const img = VERTICAL_MEDIA[vertical.slug] ?? "/media/hero-home.jpg";
+            const img = VERTICAL_MEDIA[vertical.slug] ?? "/media/brand-home-hero.jpg";
             const bentoSpan =
               active !== "All"
                 ? "md:col-span-6 min-h-[340px]"
@@ -90,26 +90,26 @@ export function VerticalsFilterGrid({
               <motion.div
                 key={vertical.slug}
                 layout
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
+                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
+                transition={{ duration: 0.48, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className={bentoSpan}
               >
                 <Link
                   href={`/verticals/${vertical.slug}`}
-                  className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl p-7 shadow-xl transition-transform duration-300 hover:-translate-y-1.5 sm:p-8"
+                  className="tile-h5-zoom group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl p-7 shadow-xl transition-transform duration-300 hover:-translate-y-1.5 sm:p-8"
                 >
                   <Image
                     src={img}
                     alt={vertical.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 55vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-108"
+                    className="tile-h5-img object-cover transition-transform duration-700"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 transition-opacity duration-300"
+                    className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                     style={{
                       background: `linear-gradient(165deg, ${hexToRgba(vertical.color, 0.42)} 0%, ${hexToRgba(vertical.color, 0.86)} 58%, rgba(11,27,63,0.95) 100%)`,
                     }}

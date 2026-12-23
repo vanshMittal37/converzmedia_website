@@ -313,7 +313,7 @@ export default function StyleguidePage() {
 
         <div className="mt-8 overflow-hidden rounded-3xl">
           <ParallaxImage
-            src="/media/hero-home.jpg"
+            src="/media/brand-home-hero.jpg"
             alt="ParallaxImage demo"
             className="h-60 w-full rounded-3xl"
           />
@@ -334,6 +334,53 @@ export default function StyleguidePage() {
               "PageTransition",
             ]}
           />
+        </div>
+      </Section>
+
+      {/* Branded Media Review Gallery */}
+      <Section variant="slate">
+        <SectionHeading
+          eyebrow="Media Review"
+          title="Generated Brand & Vertical Images"
+          subtext="Review all newly generated converz MEDIA office photos (9/9 complete) and vertical photography (7/8 complete; only vertical-sweepstakes hit a transient 503 capacity error)."
+        />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { src: "/media/brand-home-hero.jpg", label: "brand-home-hero.jpg", usage: "Home hero, Final CTA, Verticals index" },
+            { src: "/media/brand-reception.jpg", label: "brand-reception.jpg", usage: "About hero, Contact hero" },
+            { src: "/media/brand-team.jpg", label: "brand-team.jpg", usage: "Home & About team / story" },
+            { src: "/media/brand-dashboard.jpg", label: "brand-dashboard.jpg", usage: "Home & Services reporting" },
+            { src: "/media/brand-media-buying.jpg", label: "brand-media-buying.jpg", usage: "Services hero & Media Buying" },
+            { src: "/media/brand-meeting.jpg", label: "brand-meeting.jpg", usage: "Advertisers hero & partnerships" },
+            { src: "/media/brand-publishers.jpg", label: "brand-publishers.jpg", usage: "Publishers hero" },
+            { src: "/media/brand-quality.jpg", label: "brand-quality.jpg", usage: "Quality & Compliance hero" },
+            { src: "/media/brand-call-center.jpg", label: "brand-call-center.jpg", usage: "Advertisers validation & guarantee" },
+            { src: "/media/vertical-auto-insurance.jpg", label: "vertical-auto-insurance.jpg", usage: "Auto Insurance vertical" },
+            { src: "/media/vertical-home-insurance.jpg", label: "vertical-home-insurance.jpg", usage: "Home Insurance vertical" },
+            { src: "/media/vertical-education.jpg", label: "vertical-education.jpg", usage: "Education vertical" },
+            { src: "/media/vertical-loans.jpg", label: "vertical-loans.jpg", usage: "Loans & Lending vertical" },
+            { src: "/media/vertical-debt-relief.jpg", label: "vertical-debt-relief.jpg", usage: "Debt Relief vertical" },
+            { src: "/media/vertical-gaming.jpg", label: "vertical-gaming.jpg", usage: "Gaming vertical" },
+            { src: "/media/vertical-app-installs.jpg", label: "vertical-app-installs.jpg", usage: "Mobile App Installs vertical" },
+          ].map((item) => (
+            <figure
+              key={item.src}
+              className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm"
+            >
+              <div className="relative aspect-video w-full bg-slate-100">
+                <img
+                  src={item.src}
+                  alt={item.label}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="p-4">
+                <p className="font-mono text-xs font-bold text-[#0B1B3F]">{item.label}</p>
+                <p className="mt-1 text-xs text-[#64748B]">{item.usage}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </Section>
 

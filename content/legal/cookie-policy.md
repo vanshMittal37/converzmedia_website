@@ -4,7 +4,7 @@
 
 **Last Updated:** TODO: Insert effective date
 
-This Cookie Policy explains how TODO: ConverzMedia Legal Entity Name ("ConverzMedia," "we," "us," or "our") uses cookies, local storage, pixels, and similar technologies across our website and related pre-landers.
+This Cookie Policy explains how **Converz Media** (TODO: confirm registered legal entity suffix) ("Converz Media," "we," "us," or "our"), based in **Delhi NCR, India** and serving US and international advertisers, uses cookies, local storage, pixels, and similar technologies across our website and related pre-landers.
 
 ---
 
@@ -43,6 +43,6 @@ We may revise this Cookie Policy whenever we add, remove, or change analytics or
 
 ## 7. Contact Us
 
-- **Legal Entity:** TODO: ConverzMedia Legal Entity Name
-- **Mailing Address:** TODO: Street Address, City, State ZIP, USA
-- **Email:** [TODO: partners@converzmedia.com](mailto:partners@converzmedia.com)
+- **Legal Entity:** Converz Media (TODO: confirm registered legal entity suffix)
+- **Location:** Delhi NCR, India (Operating across India & International Markets)
+- **Email:** [partners@converzmedia.com](mailto:partners@converzmedia.com)

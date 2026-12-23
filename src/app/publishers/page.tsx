@@ -5,17 +5,20 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageTheme } from "@/components/page-theme";
 import { PublisherRegistrationForm } from "@/components/publisher-registration-form";
 import {
-  FloatingGlassCard,
   GradientBlobs,
   MagneticButton,
   ParallaxImage,
   RevealText,
-  StickyStory,
-  TiltCard,
 } from "@/components/motion/index";
+import {
+  PublisherBenefitIcon,
+  PublisherCoinPath,
+  PublisherStripIcon,
+  TileEntrance,
+  TileHoverCard,
+} from "@/components/motion/tiles";
 import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getPublishersPageContent, getSiteContent } from "@/lib/content";
-import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -29,10 +32,10 @@ export function generateMetadata(): Metadata {
 }
 
 const PUB_IMAGES = [
-  "/media/hero-publishers.jpg",
-  "/media/hero-quality.jpg",
-  "/media/team-collab.jpg",
-  "/media/hero-services.jpg",
+  "/media/brand-publishers.jpg",
+  "/media/brand-quality.jpg",
+  "/media/brand-team.jpg",
+  "/media/brand-media-buying.jpg",
 ];
 
 export default function PublishersPage() {
@@ -46,7 +49,7 @@ export default function PublishersPage() {
       {/* 1. FULL-BLEED PHOTO HERO: Purple -> Magenta overlay */}
       <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
-          src="/media/hero-publishers.jpg"
+          src="/media/brand-publishers.jpg"
           alt="Performance media buyer studio desk with purple and magenta lighting"
           priority
           className="absolute inset-0"
@@ -103,52 +106,70 @@ export default function PublishersPage() {
               </div>
             </div>
 
+            {/* 1. Top Strip Cards: E9 border draw + custom micro-icons */}
             <div className="space-y-3 lg:col-span-5">
-              <FloatingGlassCard
-                label="Evergreen US Verticals"
-                sublabel="8 active CPL & CPI categories"
-                icon="zap"
-                delay={0}
-              />
-              <FloatingGlassCard
-                label="Clear Offer Guidelines"
-                sublabel="No hidden rules or surprises"
-                icon="shield"
-                delay={0.8}
-                className="sm:ml-6"
-              />
-              <FloatingGlassCard
-                label="Direct Partner Support"
-                sublabel="Fast approvals & feedback"
-                icon="check"
-                delay={1.6}
-              />
+              {[
+                { label: "Evergreen US Verticals", sublabel: "8 active CPL & CPI categories" },
+                { label: "Clear Offer Guidelines", sublabel: "No hidden rules or surprises" },
+                { label: "Direct Partner Support", sublabel: "Fast approvals & feedback" },
+              ].map((item, idx) => (
+                <TileEntrance
+                  key={item.label}
+                  variant="E9"
+                  index={idx}
+                  stagger={0.14}
+                  accentColor="#F472B6"
+                  className={idx === 1 ? "sm:ml-6" : ""}
+                >
+                  <div className="flex items-center gap-3.5 rounded-[22px] border border-white/25 bg-white/12 px-5 py-3.5 text-white shadow-lg backdrop-blur-md">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#DB2777] text-white">
+                      <PublisherStripIcon index={idx} />
+                    </span>
+                    <div>
+                      <p className="font-heading text-sm font-bold text-white">{item.label}</p>
+                      <p className="text-xs text-slate-200">{item.sublabel}</p>
+                    </div>
+                  </div>
+                </TileEntrance>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. WHITE: Asymmetric 6-Benefit Bento Grid */}
+      {/* 2. WHITE: Why Publish With Us (6 cards) — E10 staggered 3D turn + H10 magnetic + micro-icons */}
       <Section variant="white">
         <SectionHeading eyebrow={page.benefits.eyebrow} title={page.benefits.title} />
         <div className="mt-12 grid gap-5 md:grid-cols-12">
           {page.benefits.items.map((item, idx) => {
-            const Icon = getIcon(item.icon);
             const span =
-              idx === 0 ? "md:col-span-6 lg:col-span-5" : idx === 1 ? "md:col-span-6 lg:col-span-4" : idx === 2 ? "md:col-span-6 lg:col-span-3" : "md:col-span-6 lg:col-span-4";
+              idx === 0
+                ? "md:col-span-6 lg:col-span-5"
+                : idx === 1
+                  ? "md:col-span-6 lg:col-span-4"
+                  : idx === 2
+                    ? "md:col-span-6 lg:col-span-3"
+                    : "md:col-span-6 lg:col-span-4";
             return (
-              <TiltCard
+              <TileEntrance
                 key={item.title}
-                className={`rounded-3xl border border-[#F3E8FF] bg-[#FAF5FF]/60 p-7 shadow-sm ${span}`}
+                variant="E10"
+                index={idx}
+                stagger={0.12}
+                className={span}
               >
-                <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
-              </TiltCard>
+                <TileHoverCard hover="H10" accentColor="#9333EA" className="h-full rounded-3xl">
+                  <div className="flex h-full flex-col rounded-3xl border border-[#F3E8FF] bg-[#FAF5FF]/65 p-7 shadow-sm transition-shadow hover:shadow-[0_18px_38px_-16px_rgba(147,51,234,0.28)]">
+                    <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
+                      <PublisherBenefitIcon index={idx} />
+                    </div>
+                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
+                  </div>
+                </TileHoverCard>
+              </TileEntrance>
             );
           })}
         </div>
@@ -169,7 +190,7 @@ export default function PublishersPage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-12">
             <div className="relative min-h-[280px] overflow-hidden rounded-3xl border border-white/15 shadow-2xl lg:col-span-5">
               <Image
-                src="/media/hero-publishers.jpg"
+                src="/media/brand-publishers.jpg"
                 alt="Compliant traffic guidelines"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -224,28 +245,20 @@ export default function PublishersPage() {
         </div>
       </section>
 
-      {/* 4. SOFT TINTED: StickyStory + DrawLine */}
+      {/* 3. SOFT TINTED: How It Works — Horizontal Path w/ E11 + Traveling Coin + Confetti Burst */}
       <Section variant="tinted">
         <SectionHeading
           eyebrow={page.howItWorks.eyebrow}
           title={page.howItWorks.title}
           className="mb-14"
         />
-        <StickyStory
-          steps={page.howItWorks.steps.map((s, idx) => ({
-            number: s.number,
-            title: s.title,
-            description: s.description,
-            image: PUB_IMAGES[idx % PUB_IMAGES.length] ?? "/media/hero-publishers.jpg",
-            imageAlt: `${s.title} — Publisher onboarding`,
-          }))}
-        />
+        <PublisherCoinPath steps={page.howItWorks.steps} />
       </Section>
 
       {/* 5. GLASS FORM CARD OVER BLURRED PHOTO (#register) */}
       <section id="register" className="relative scroll-mt-24 overflow-hidden py-20">
         <Image
-          src="/media/hero-publishers.jpg"
+          src="/media/brand-publishers.jpg"
           alt=""
           fill
           sizes="100vw"
@@ -297,7 +310,7 @@ export default function PublishersPage() {
       {/* 7. FULL-WIDTH PARALLAX CTA BAND */}
       <section className="relative overflow-hidden py-24 text-center text-white">
         <ParallaxImage
-          src="/media/hero-publishers.jpg"
+          src="/media/brand-publishers.jpg"
           alt="Join ConverzMedia publisher network"
           className="absolute inset-0"
           imageClassName="opacity-45"

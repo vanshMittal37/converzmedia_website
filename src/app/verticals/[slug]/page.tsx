@@ -24,14 +24,14 @@ import { buildPageMetadata } from "@/lib/seo";
 import { hexToRgba } from "@/lib/utils";
 
 const VERTICAL_HERO_FALLBACKS: Record<string, string> = {
-  "auto-insurance": "/media/hero-home.jpg",
-  "home-insurance": "/media/hero-about.jpg",
-  education: "/media/team-collab.jpg",
-  loans: "/media/hero-services.jpg",
-  "debt-relief": "/media/hero-quality.jpg",
-  sweepstakes: "/media/hero-contact.jpg",
-  gaming: "/media/hero-publishers.jpg",
-  "app-installs": "/media/hero-advertisers.jpg",
+  "auto-insurance": "/media/vertical-auto-insurance.jpg",
+  "home-insurance": "/media/vertical-home-insurance.jpg",
+  education: "/media/vertical-education.jpg",
+  loans: "/media/vertical-loans.jpg",
+  "debt-relief": "/media/vertical-debt-relief.jpg",
+  sweepstakes: "/media/brand-dashboard.jpg",
+  gaming: "/media/vertical-gaming.jpg",
+  "app-installs": "/media/vertical-app-installs.jpg",
 };
 
 const SIDE_NAV_ITEMS = [
@@ -384,7 +384,7 @@ export default async function VerticalDetailPage({
         <HorizontalScroll className="px-4 sm:px-6 lg:px-8">
           {otherVerticals.map((other) => {
             const OtherIcon = getIcon(other.icon);
-            const img = VERTICAL_HERO_FALLBACKS[other.slug] ?? "/media/hero-home.jpg";
+            const img = VERTICAL_HERO_FALLBACKS[other.slug] ?? "/media/brand-home-hero.jpg";
             return (
               <Link
                 key={other.slug}

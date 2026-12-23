@@ -4,7 +4,7 @@
 
 **Last Updated:** TODO: Insert effective date
 
-Welcome to TODO: ConverzMedia Legal Entity Name ("ConverzMedia," "we," "us," or "our"). By accessing or using this website or any related pre-lander, you agree to these Terms and Conditions. If you do not agree, please discontinue use.
+Welcome to **Converz Media** (TODO: confirm registered legal entity suffix) ("Converz Media," "we," "us," or "our"), based in **Delhi NCR, India**, operating across India and international markets and primarily serving US advertisers. By accessing or using this website or any related pre-lander, you agree to these Terms and Conditions. If you do not agree, please discontinue use.
 
 ---
 
@@ -53,10 +53,10 @@ You agree to indemnify and hold harmless ConverzMedia and its affiliates from an
 
 ## 10. Governing Law & Venue
 
-These Terms are governed by the laws of TODO: State of Incorporation / Principal Place of Business, USA, without regard to conflict-of-law principles. Any disputes shall be resolved exclusively in the state or federal courts located in TODO: County, State, USA.
+These Terms are governed by the laws of India (TODO: confirm jurisdiction with legal counsel), without regard to conflict-of-law principles. Any disputes shall be resolved exclusively in the competent courts located in Delhi NCR, India (TODO: confirm venue with legal counsel).
 
 ## 11. Contact Information
 
-- **Legal Entity:** TODO: ConverzMedia Legal Entity Name
-- **Mailing Address:** TODO: Street Address, City, State ZIP, USA
-- **Email:** [TODO: partners@converzmedia.com](mailto:partners@converzmedia.com)
+- **Legal Entity:** Converz Media (TODO: confirm registered legal entity suffix)
+- **Location:** Delhi NCR, India (Operating across India & International Markets)
+- **Email:** [partners@converzmedia.com](mailto:partners@converzmedia.com)

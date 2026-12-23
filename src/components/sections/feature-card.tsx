@@ -23,7 +23,7 @@ export function FeatureCard({
   return (
     <div
       className={cn(
-        "card-tilt gradient-border-card flex h-full flex-col rounded-2xl p-6 shadow-[0_1px_2px_rgba(11,27,63,0.04),0_8px_24px_-12px_rgba(11,27,63,0.08)]",
+        "led-border-card card-tilt gradient-border-card flex h-full flex-col rounded-2xl p-6 shadow-[0_1px_2px_rgba(11,27,63,0.04),0_8px_24px_-12px_rgba(11,27,63,0.08)]",
         surface === "tinted" && "theme-soft-bg border",
         className
       )}

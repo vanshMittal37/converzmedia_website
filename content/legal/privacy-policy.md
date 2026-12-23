@@ -4,7 +4,7 @@
 
 **Last Updated:** TODO: Insert effective date
 
-TODO: ConverzMedia Legal Entity Name ("ConverzMedia," "we," "us," or "our") values your privacy. This Privacy Policy describes how we collect, use, share, and protect personal information when you visit our websites, submit inquiry forms, or interact with our US lead-generation pre-landers and promotional experiences.
+TODO: Converz Media Legal Entity Name ("Converz Media," "we," "us," or "our") values your privacy. Converz Media is based in **Delhi NCR, India**, and operates across India and international markets, primarily serving US advertisers and consumers. This Privacy Policy describes how we collect, use, share, and protect personal information when you visit our websites, submit inquiry forms, or interact with our US lead-generation pre-landers and promotional experiences.
 
 ---
 
@@ -83,6 +83,6 @@ Our websites and lead-generation programs are intended for adults aged 18 and ol
 
 For questions regarding this Privacy Policy or your personal information:
 
-- **Legal Entity:** TODO: ConverzMedia Legal Entity Name
-- **Mailing Address:** TODO: Street Address, City, State ZIP, USA
-- **Email:** [TODO: partners@converzmedia.com](mailto:partners@converzmedia.com)
+- **Legal Entity:** Converz Media (TODO: confirm registered legal entity suffix)
+- **Location:** Delhi NCR, India (Operating across India & International Markets)
+- **Email:** [partners@converzmedia.com](mailto:partners@converzmedia.com)

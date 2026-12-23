@@ -10,12 +10,17 @@ import {
   MagneticButton,
   ParallaxImage,
   RevealText,
-  StickyStory,
   TiltCard,
 } from "@/components/motion/index";
+import {
+  AboutHorizontalTimeline,
+  PillarMicroIcon,
+  TileEntrance,
+  TileHoverCard,
+  ValueMicroIcon,
+} from "@/components/motion/tiles";
 import { Section, SectionHeading } from "@/components/sections";
 import { getAboutPageContent, getSiteContent } from "@/lib/content";
-import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 import { hexToRgba } from "@/lib/utils";
 
@@ -30,10 +35,10 @@ export function generateMetadata(): Metadata {
 }
 
 const STORY_IMAGES = [
-  "/media/team-collab.jpg",
-  "/media/hero-about.jpg",
-  "/media/hero-services.jpg",
-  "/media/hero-advertisers.jpg",
+  "/media/brand-team.jpg",
+  "/media/brand-reception.jpg",
+  "/media/brand-media-buying.jpg",
+  "/media/brand-meeting.jpg",
 ];
 
 export default function AboutPage() {
@@ -45,7 +50,7 @@ export default function AboutPage() {
       {/* 1. FULL-BLEED PHOTO HERO: Indigo -> Pink overlay + RevealText + Breadcrumb + Floating Glass Chips */}
       <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
-          src="/media/hero-about.jpg"
+          src="/media/brand-reception.jpg"
           alt="ConverzMedia strategy team collaborating in a bright studio"
           priority
           className="absolute inset-0"
@@ -135,7 +140,7 @@ export default function AboutPage() {
             <div className="relative pb-12 pr-6 sm:pr-14">
               <div className="overflow-hidden rounded-3xl border border-[#E0E7FF] shadow-2xl">
                 <Image
-                  src="/media/team-collab.jpg"
+                  src="/media/brand-team.jpg"
                   alt="Digital strategists aligning data, media, and creative"
                   width={680}
                   height={480}
@@ -144,7 +149,7 @@ export default function AboutPage() {
               </div>
               <div className="absolute bottom-0 right-0 w-48 overflow-hidden rounded-2xl border-4 border-white shadow-2xl sm:w-64">
                 <Image
-                  src="/media/hero-contact.jpg"
+                  src="/media/brand-reception.jpg"
                   alt="Bright modern ConverzMedia lounge"
                   width={340}
                   height={220}
@@ -180,7 +185,6 @@ export default function AboutPage() {
 
           <div className="mt-12 grid gap-5 md:grid-cols-12">
             {page.pillars.items.map((pillar, idx) => {
-              const Icon = getIcon(pillar.icon);
               const span =
                 idx === 0
                   ? "md:col-span-7"
@@ -190,35 +194,58 @@ export default function AboutPage() {
                       ? "md:col-span-5"
                       : "md:col-span-7";
               return (
-                <TiltCard
+                <TileEntrance
                   key={pillar.title}
-                  glowColor={hexToRgba(pillar.color, 0.28)}
-                  className={`rounded-3xl border border-white/15 bg-white/8 p-8 backdrop-blur-md ${span}`}
+                  variant="E10"
+                  index={idx}
+                  stagger={0.12}
+                  className={span}
                 >
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl"
-                    style={{
-                      backgroundColor: hexToRgba(pillar.color, 0.22),
-                      color: "#FFFFFF",
-                      border: `1px solid ${hexToRgba(pillar.color, 0.5)}`,
-                    }}
+                  <TileHoverCard
+                    hover="H6"
+                    accentColor={pillar.color}
+                    className="h-full min-h-[240px]"
+                    backContent={
+                      <div className="max-w-sm space-y-3">
+                        <span className="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                          {pillar.title}
+                        </span>
+                        <p className="font-heading text-lg font-bold leading-snug text-white">
+                          {pillar.backLine ?? pillar.description}
+                        </p>
+                      </div>
+                    }
                   >
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-6 font-heading text-2xl font-extrabold text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 max-w-lg text-sm leading-6 text-slate-200 sm:text-base">
-                    {pillar.description}
-                  </p>
-                </TiltCard>
+                    <div className="flex h-full min-h-[240px] flex-col rounded-3xl border border-white/15 bg-white/8 p-8 backdrop-blur-md">
+                      <div
+                        className="flex h-12 w-12 items-center justify-center rounded-2xl"
+                        style={{
+                          backgroundColor: hexToRgba(pillar.color, 0.22),
+                          color: "#FFFFFF",
+                          border: `1px solid ${hexToRgba(pillar.color, 0.5)}`,
+                        }}
+                      >
+                        <PillarMicroIcon index={idx} />
+                      </div>
+                      <h3 className="mt-6 font-heading text-2xl font-extrabold text-white">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2.5 max-w-lg text-sm leading-6 text-slate-200 sm:text-base">
+                        {pillar.description}
+                      </p>
+                      <span className="mt-auto pt-4 text-[11px] font-bold uppercase tracking-wider text-slate-300/80">
+                        Hover to flip →
+                      </span>
+                    </div>
+                  </TileHoverCard>
+                </TileEntrance>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4. SOFT TINTED: StickyStory with DrawLine (Understand -> Activate -> Optimize -> Scale) */}
+      {/* 4. SOFT TINTED: Horizontal Timeline w/ E9 border draw & glowing scroll dot */}
       <Section variant="tinted">
         <SectionHeading
           eyebrow={page.howWeWork.eyebrow}
@@ -226,49 +253,45 @@ export default function AboutPage() {
           subtext={page.howWeWork.subtitle}
           className="mb-14"
         />
-        <StickyStory
-          steps={page.howWeWork.steps.map((s, idx) => ({
-            number: s.number,
-            title: s.title,
-            description: s.description,
-            image: STORY_IMAGES[idx % STORY_IMAGES.length] ?? "/media/team-collab.jpg",
-            imageAlt: `${s.title} — ConverzMedia workflow`,
-          }))}
-        />
+        <AboutHorizontalTimeline steps={page.howWeWork.steps} />
       </Section>
 
-      {/* 5. WHITE: Split Stacked Values + Editorial Image */}
+      {/* 5. WHITE: Our Values — E11 grow from centre + H2 spotlight + custom micro-icons */}
       <Section variant="white">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHeading eyebrow={page.values.eyebrow} title={page.values.title} />
             <div className="mt-8 space-y-4">
-              {page.values.items.map((item) => {
-                const Icon = getIcon(item.icon);
-                return (
-                  <div
-                    key={item.title}
-                    className="card-tilt flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
-                  >
-                    <div className="theme-icon-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+              {page.values.items.map((item, idx) => (
+                <TileEntrance
+                  key={item.title}
+                  variant="E11"
+                  index={idx}
+                  total={page.values.items.length}
+                  stagger={0.12}
+                >
+                  <TileHoverCard hover="H2" accentColor="#4F46E5" className="rounded-2xl">
+                    <div className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                      <div className="theme-icon-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+                        <ValueMicroIcon index={idx} />
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-[#475569]">{item.description}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-6 text-[#475569]">{item.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
+                  </TileHoverCard>
+                </TileEntrance>
+              ))}
             </div>
           </div>
 
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-3xl shadow-2xl">
               <Image
-                src="/media/hero-advertisers.jpg"
+                src="/media/brand-meeting.jpg"
                 alt="US partnership standards at ConverzMedia"
                 width={680}
                 height={520}
@@ -283,9 +306,14 @@ export default function AboutPage() {
                 }}
               />
               <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-white/15 p-5 text-white backdrop-blur-md">
-                <p className="font-heading text-lg font-extrabold">Drive Traffic. Generate Results.</p>
-                <p className="mt-1 text-xs text-slate-200">
-                  Built around transparent US CPL acquisition and lasting partner trust.
+                <p className="font-heading text-lg font-extrabold">{site.tagline}</p>
+                {site.secondaryTagline && (
+                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#F9A8D4]">
+                    {site.secondaryTagline}
+                  </p>
+                )}
+                <p className="mt-1.5 text-xs text-slate-200">
+                  Based in Delhi NCR, India — serving US and international advertisers.
                 </p>
               </div>
             </div>
@@ -322,7 +350,7 @@ export default function AboutPage() {
       {/* 6. FULL-WIDTH PARALLAX CTA BAND */}
       <section className="relative overflow-hidden py-24 text-center text-white">
         <ParallaxImage
-          src="/media/hero-about.jpg"
+          src="/media/brand-reception.jpg"
           alt="Partner with ConverzMedia"
           className="absolute inset-0"
           imageClassName="opacity-45"

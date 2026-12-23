@@ -75,12 +75,17 @@ export function buildOrganizationJsonLd() {
     logo: `${baseUrl}${site.logo}`,
     email: site.contact.email,
     slogan: site.tagline,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Delhi NCR",
+      addressCountry: "IN",
+    },
     contactPoint: [
       {
         "@type": "ContactPoint",
         email: site.contact.email,
         contactType: "sales",
-        areaServed: "US",
+        areaServed: ["US", "IN", "Worldwide"],
         availableLanguage: ["English"],
       },
     ],

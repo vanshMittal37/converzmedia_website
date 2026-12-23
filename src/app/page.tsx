@@ -12,15 +12,31 @@ import {
   Marquee,
   ParallaxImage,
   RevealText,
-  StickyStory,
-  TiltCard,
 } from "@/components/motion/index";
+import {
+  AnimatedChecklistDraw,
+  BlueCursorRipple,
+  CpiPhoneIcon,
+  CplFormIcon,
+  EmailFlyIcon,
+  MetaSocialBurstIcon,
+  NetworkNodesIcon,
+  PaidSocialMegaphoneIcon,
+  PartnerExpandRow,
+  ProcessTimeline,
+  ReportingMicroIcon,
+  TileEntrance,
+  TileHoverCard,
+  TrustPillsStrip,
+  ValidationScanner,
+  VerticalMicroIcon,
+  type EntranceVariant,
+  type HoverVariant,
+} from "@/components/motion/tiles";
 import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { ValidationMockup } from "@/components/home/validation-mockup";
 import { AnimatedReportingChart } from "@/components/home/animated-reporting-chart";
-import { AnimatedQualityChecklist } from "@/components/home/animated-quality-checklist";
 import { getAllVerticals, getHomePageContent } from "@/lib/content";
-import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 import { hexToRgba } from "@/lib/utils";
 
@@ -35,28 +51,28 @@ export function generateMetadata(): Metadata {
 }
 
 const TRAFFIC_IMAGES = [
-  "/media/hero-home.jpg",
-  "/media/hero-about.jpg",
-  "/media/hero-contact.jpg",
-  "/media/hero-publishers.jpg",
+  "/media/brand-home-hero.jpg",
+  "/media/brand-media-buying.jpg",
+  "/media/brand-dashboard.jpg",
+  "/media/brand-publishers.jpg",
 ];
 
 const VERTICAL_BACKDROPS: Record<string, string> = {
-  "auto-insurance": "/media/hero-home.jpg",
-  "home-insurance": "/media/hero-about.jpg",
-  education: "/media/team-collab.jpg",
-  loans: "/media/hero-services.jpg",
-  "debt-relief": "/media/hero-quality.jpg",
-  sweepstakes: "/media/hero-contact.jpg",
-  gaming: "/media/hero-publishers.jpg",
-  "app-installs": "/media/hero-advertisers.jpg",
+  "auto-insurance": "/media/vertical-auto-insurance.jpg",
+  "home-insurance": "/media/vertical-home-insurance.jpg",
+  education: "/media/vertical-education.jpg",
+  loans: "/media/vertical-loans.jpg",
+  "debt-relief": "/media/vertical-debt-relief.jpg",
+  sweepstakes: "/media/brand-dashboard.jpg",
+  gaming: "/media/vertical-gaming.jpg",
+  "app-installs": "/media/vertical-app-installs.jpg",
 };
 
 const STORY_IMAGES = [
-  "/media/team-collab.jpg",
-  "/media/hero-home.jpg",
-  "/media/hero-services.jpg",
-  "/media/hero-advertisers.jpg",
+  "/media/brand-team.jpg",
+  "/media/brand-media-buying.jpg",
+  "/media/brand-dashboard.jpg",
+  "/media/brand-meeting.jpg",
 ];
 
 export default function HomePage() {
@@ -73,7 +89,7 @@ export default function HomePage() {
       {/* 1. FULL-SCREEN HERO: ParallaxImage + diagonal theme overlay + GradientBlobs + RevealText + 2 MagneticButtons + FloatingGlassCards + scroll-down indicator */}
       <section className="relative flex min-h-[calc(100svh-76px)] items-center overflow-hidden bg-[#0B1B3F] py-16 sm:py-20">
         <ParallaxImage
-          src={page.hero.backgroundImage ?? "/media/hero-home.jpg"}
+          src={page.hero.backgroundImage ?? "/media/brand-home-hero.jpg"}
           alt="Modern marketing team reviewing US CPL analytics on screens"
           priority
           className="absolute inset-0"
@@ -128,7 +144,7 @@ export default function HomePage() {
               <div className="relative mx-auto max-w-md rounded-3xl border border-white/25 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
                 <div className="relative h-64 overflow-hidden rounded-2xl sm:h-72">
                   <Image
-                    src="/media/team-collab.jpg"
+                    src="/media/brand-team.jpg"
                     alt="US performance campaign strategists collaborating"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -179,10 +195,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. KEYWORD MARQUEE */}
+      {/* 2. TRUST PILLS (E8 + slow mobile marquee + self-drawing tick) */}
+      <TrustPillsStrip items={page.trustStrip.items.map((t) => ({ label: t.label }))} />
+
+      {/* 2b. KEYWORD MARQUEE */}
       <Marquee items={marqueeKeywords} />
 
-      {/* 3. CPL vs CPI: Big split section — CPL large image card, CPI smaller tilted card */}
+      {/* 3. CPL vs CPI: E4 for CPL (large), E2 for CPI; H5; custom micro-icons */}
       <Section id="cpl-vs-cpi" variant="white" className="relative scroll-mt-24">
         <GradientBlobs className="opacity-40" />
         <div className="relative">
@@ -194,111 +213,131 @@ export default function HomePage() {
           />
 
           <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
-            {/* Large CPL Image Card */}
-            <div className="lg:col-span-8">
-              <div className="group relative h-full overflow-hidden rounded-3xl border border-[#BFDBFE] bg-[#0B1B3F] shadow-[0_24px_60px_-22px_rgba(37,99,235,0.32)]">
-                <Image
-                  src="/media/hero-advertisers.jpg"
-                  alt="US CPL Lead Generation platform"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover opacity-45 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(37,99,235,0.78) 60%, rgba(124,58,237,0.62) 100%)",
-                  }}
-                />
-                <div className="relative z-10 p-8 sm:p-10">
-                  <Badge className="mb-4 border-0 bg-[#F59E0B] text-[#0B1B3F]">
-                    {page.services.primary.badge}
-                  </Badge>
-                  <h3 className="font-heading text-3xl font-extrabold text-white sm:text-4xl">
-                    {page.services.primary.title}
-                  </h3>
-                  <p className="mt-3 max-w-2xl text-base leading-7 text-slate-100">
-                    {page.services.primary.description}
-                  </p>
-                  <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                    {page.services.primary.highlights.map((item) => (
-                      <div
-                        key={item.title}
-                        className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md"
-                      >
-                        <p className="flex items-center gap-2 font-heading text-sm font-bold text-white">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-                          {item.title}
-                        </p>
-                        <p className="mt-1 text-xs leading-5 text-slate-200">{item.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-8">
-                    <MagneticButton href={page.services.primary.cta.href} variant="amber">
-                      {page.services.primary.cta.label}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </MagneticButton>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Smaller Tilted CPI Card */}
-            <div className="lg:col-span-4">
-              <TiltCard className="flex h-full flex-col rounded-3xl border border-[#A5F3FC] bg-white shadow-[0_18px_40px_-18px_rgba(6,182,212,0.3)] lg:rotate-1">
-                <div className="relative h-44 w-full overflow-hidden">
+            {/* Large CPL Image Card: E4 + H5 */}
+            <TileEntrance variant="E4" className="lg:col-span-8">
+              <TileHoverCard
+                hover="H5"
+                accentColor="#1D5BFF"
+                className="h-full rounded-3xl shadow-[0_24px_60px_-22px_rgba(37,99,235,0.32)]"
+              >
+                <div className="relative h-full overflow-hidden rounded-3xl border border-[#BFDBFE] bg-[#0B1B3F]">
                   <Image
-                    src="/media/hero-services.jpg"
-                    alt="Mobile app install CPI secondary service"
+                    src="/media/brand-meeting.jpg"
+                    alt="US CPL Lead Generation platform"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="tile-h5-img object-cover opacity-45 transition-transform duration-700"
                   />
                   <div
-                    className="absolute inset-0"
+                    className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                     style={{
                       background:
-                        "linear-gradient(135deg, rgba(6,182,212,0.72) 0%, rgba(11,27,63,0.6) 100%)",
+                        "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(29,91,255,0.78) 60%, rgba(124,58,237,0.62) 100%)",
                     }}
                   />
-                  <Badge variant="cyan" className="absolute left-5 top-5 border-white/30 bg-white/95 text-[#0E7490]">
-                    {page.services.secondary.badge}
-                  </Badge>
-                </div>
-                <div className="flex flex-1 flex-col p-7">
-                  <h3 className="font-heading text-2xl font-extrabold text-[#0B1B3F]">
-                    {page.services.secondary.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-6 text-[#475569]">
-                    {page.services.secondary.description}
-                  </p>
-                  <ul className="mt-5 flex-1 space-y-2.5">
-                    {page.services.secondary.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm text-[#334155]">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" aria-hidden="true" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6">
-                    <Link
-                      href={page.services.secondary.cta.href}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#06B6D4] px-5 py-3 text-sm font-bold text-[#0E7490] transition-colors hover:bg-[#ECFEFF]"
-                    >
-                      {page.services.secondary.cta.label}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                  <div className="relative z-10 p-8 sm:p-10">
+                    <div className="mb-4 flex items-center justify-between gap-4">
+                      <Badge className="border-0 bg-[#F59E0B] text-[#0B1B3F]">
+                        {page.services.primary.badge}
+                      </Badge>
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 text-[#38BDF8] backdrop-blur-md">
+                        <CplFormIcon className="h-7 w-7" />
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-3xl font-extrabold text-white sm:text-4xl">
+                      {page.services.primary.title}
+                    </h3>
+                    <p className="mt-3 max-w-2xl text-base leading-7 text-slate-100">
+                      {page.services.primary.description}
+                    </p>
+                    <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                      {page.services.primary.highlights.map((item) => (
+                        <div
+                          key={item.title}
+                          className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md"
+                        >
+                          <p className="flex items-center gap-2 font-heading text-sm font-bold text-white">
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+                            {item.title}
+                          </p>
+                          <p className="mt-1 text-xs leading-5 text-slate-200">{item.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-8">
+                      <MagneticButton href={page.services.primary.cta.href} variant="amber">
+                        {page.services.primary.cta.label}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </MagneticButton>
+                    </div>
                   </div>
                 </div>
-              </TiltCard>
-            </div>
+              </TileHoverCard>
+            </TileEntrance>
+
+            {/* Smaller CPI Card: E2 + H5 */}
+            <TileEntrance variant="E2" index={1} className="lg:col-span-4">
+              <TileHoverCard
+                hover="H5"
+                accentColor="#06B6D4"
+                className="flex h-full flex-col rounded-3xl shadow-[0_18px_40px_-18px_rgba(6,182,212,0.3)]"
+              >
+                <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#A5F3FC] bg-white">
+                  <div className="relative h-44 w-full overflow-hidden">
+                    <Image
+                      src="/media/brand-dashboard.jpg"
+                      alt="Mobile app install CPI secondary service"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="tile-h5-img object-cover transition-transform duration-700"
+                    />
+                    <div
+                      className="tile-h5-overlay absolute inset-0 transition-all duration-500"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, rgba(6,182,212,0.72) 0%, rgba(11,27,63,0.62) 100%)",
+                      }}
+                    />
+                    <Badge variant="cyan" className="absolute left-5 top-5 border-white/30 bg-white/95 text-[#0E7490]">
+                      {page.services.secondary.badge}
+                    </Badge>
+                    <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-white backdrop-blur-md">
+                      <CpiPhoneIcon className="h-7 w-7" />
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="font-heading text-2xl font-extrabold text-[#0B1B3F]">
+                      {page.services.secondary.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-6 text-[#475569]">
+                      {page.services.secondary.description}
+                    </p>
+                    <ul className="mt-5 flex-1 space-y-2.5">
+                      {page.services.secondary.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2 text-sm text-[#334155]">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" aria-hidden="true" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-6">
+                      <Link
+                        href={page.services.secondary.cta.href}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#06B6D4] px-5 py-3 text-sm font-bold text-[#0E7490] transition-colors hover:bg-[#ECFEFF]"
+                      >
+                        {page.services.secondary.cta.label}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </TileHoverCard>
+            </TileEntrance>
           </div>
         </div>
       </Section>
 
-      {/* 4. TRAFFIC CHANNELS: Bento grid of 4 image tiles with hover zoom & color overlay */}
+      {/* 4. TRAFFIC CHANNELS: 4 unique entrance + hover + micro-icon combos */}
       <Section variant="slate">
         <SectionHeading
           eyebrow={page.trafficSources.eyebrow}
@@ -308,7 +347,6 @@ export default function HomePage() {
 
         <div className="mt-12 grid gap-5 md:grid-cols-12">
           {page.trafficSources.items.map((item, idx) => {
-            const Icon = getIcon(item.icon);
             const spanClass =
               idx === 0
                 ? "md:col-span-7 min-h-[280px]"
@@ -318,32 +356,46 @@ export default function HomePage() {
                     ? "md:col-span-5 min-h-[250px]"
                     : "md:col-span-7 min-h-[250px]";
             const overlays = [
-              "linear-gradient(135deg, rgba(37,99,235,0.84) 0%, rgba(11,27,63,0.82) 100%)",
+              "linear-gradient(135deg, rgba(29,91,255,0.84) 0%, rgba(11,27,63,0.82) 100%)",
               "linear-gradient(135deg, rgba(124,58,237,0.84) 0%, rgba(11,27,63,0.82) 100%)",
               "linear-gradient(135deg, rgba(6,182,212,0.82) 0%, rgba(11,27,63,0.84) 100%)",
-              "linear-gradient(135deg, rgba(11,27,63,0.88) 0%, rgba(37,99,235,0.78) 100%)",
+              "linear-gradient(135deg, rgba(11,27,63,0.88) 0%, rgba(29,91,255,0.78) 100%)",
             ];
+            const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
+            const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
+            const accents = ["#1D5BFF", "#7C3AED", "#06B6D4", "#38BDF8"];
+            const entrance = entrances[idx] ?? "E1";
+            const hover = hovers[idx] ?? "H4";
+            const accent = accents[idx] ?? "#1D5BFF";
 
-            return (
-              <div
-                key={item.title}
-                className={`group relative overflow-hidden rounded-3xl shadow-lg ${spanClass}`}
-              >
+            const iconNode =
+              idx === 0 ? (
+                <MetaSocialBurstIcon />
+              ) : idx === 1 ? (
+                <PaidSocialMegaphoneIcon />
+              ) : idx === 2 ? (
+                <EmailFlyIcon />
+              ) : (
+                <NetworkNodesIcon />
+              );
+
+            const tileBody = (
+              <div className={`relative h-full w-full overflow-hidden rounded-3xl ${spanClass}`}>
                 <Image
-                  src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/hero-home.jpg"}
+                  src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/brand-home-hero.jpg"}
                   alt={item.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 55vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="tile-h5-img object-cover transition-transform duration-700"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0"
+                  className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                   style={{ background: overlays[idx % overlays.length] }}
                 />
                 <div className="relative z-10 flex h-full flex-col justify-between p-7 sm:p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  <div className="flex h-14 w-fit items-center justify-center rounded-2xl border border-white/25 bg-white/15 px-3 text-white backdrop-blur-md">
+                    {iconNode}
                   </div>
                   <div>
                     <h3 className="font-heading text-2xl font-extrabold text-white">
@@ -356,11 +408,19 @@ export default function HomePage() {
                 </div>
               </div>
             );
+
+            return (
+              <TileEntrance key={item.title} variant={entrance} index={idx} stagger={0.12} className={spanClass}>
+                <TileHoverCard hover={hover} accentColor={accent} className="h-full rounded-3xl shadow-lg">
+                  {idx === 0 ? <BlueCursorRipple className="rounded-3xl">{tileBody}</BlueCursorRipple> : tileBody}
+                </TileHoverCard>
+              </TileEntrance>
+            );
           })}
         </div>
       </Section>
 
-      {/* 5. VERTICALS: HorizontalScroll of 8 tall image cards */}
+      {/* 5. VERTICALS: E6 diagonal cascade + H3 rotating gradient border + custom vertical micro-icons */}
       <section className="overflow-hidden bg-white py-20">
         <div className="mx-auto mb-10 max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -377,53 +437,55 @@ export default function HomePage() {
         </div>
 
         <HorizontalScroll className="px-4 sm:px-6 lg:px-8">
-          {verticals.map((v) => {
-            const Icon = getIcon(v.icon);
-            const img = VERTICAL_BACKDROPS[v.slug] ?? "/media/hero-home.jpg";
+          {verticals.map((v, idx) => {
+            const img = VERTICAL_BACKDROPS[v.slug] ?? "/media/brand-home-hero.jpg";
             return (
-              <Link
-                key={v.slug}
-                href={`/verticals/${v.slug}`}
-                className="group relative flex h-[400px] w-[280px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-xl transition-transform duration-300 hover:-translate-y-2 sm:w-[310px]"
-              >
-                <Image
-                  src={img}
-                  alt={v.name}
-                  fill
-                  sizes="320px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-108"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{
-                    background: `linear-gradient(180deg, ${hexToRgba(v.color, 0.35)} 0%, ${hexToRgba(v.color, 0.85)} 65%, rgba(11,27,63,0.95) 100%)`,
-                  }}
-                />
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0B1B3F]">
-                    {v.model}
-                  </span>
-                </div>
+              <TileEntrance key={v.slug} variant="E6" index={idx} stagger={0.09} className="shrink-0 snap-start">
+                <TileHoverCard hover="H3" accentColor={v.color} className="rounded-3xl shadow-xl">
+                  <Link
+                    href={`/verticals/${v.slug}`}
+                    className="group relative flex h-[400px] w-[276px] flex-col justify-between overflow-hidden rounded-[22px] p-6 sm:w-[306px]"
+                  >
+                    <Image
+                      src={img}
+                      alt={v.name}
+                      fill
+                      sizes="320px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-108"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0"
+                      style={{
+                        background: `linear-gradient(180deg, ${hexToRgba(v.color, 0.35)} 0%, ${hexToRgba(v.color, 0.85)} 65%, rgba(11,27,63,0.95) 100%)`,
+                      }}
+                    />
+                    <div className="relative z-10 flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
+                        <VerticalMicroIcon slug={v.slug} />
+                      </span>
+                      <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0B1B3F]">
+                        {v.model}
+                      </span>
+                    </div>
 
-                <div className="relative z-10">
-                  <h3 className="font-heading text-2xl font-extrabold text-white">{v.name}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-100">{v.cardSummary}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white transition-transform group-hover:translate-x-1">
-                    Explore
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
+                    <div className="relative z-10">
+                      <h3 className="font-heading text-2xl font-extrabold text-white">{v.name}</h3>
+                      <p className="mt-2 line-clamp-2 text-sm text-slate-100">{v.cardSummary}</p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white transition-transform group-hover:translate-x-1">
+                        Explore
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                </TileHoverCard>
+              </TileEntrance>
             );
           })}
         </HorizontalScroll>
       </section>
 
-      {/* 6. PROCESS (Understand, Activate, Optimize, Scale): StickyStory with DrawLine */}
+      {/* 6. PROCESS (Understand, Activate, Optimize, Scale): E13 + counter roll + draw line + micro-icons */}
       <Section variant="slate">
         <SectionHeading
           eyebrow={page.process.eyebrow}
@@ -431,18 +493,10 @@ export default function HomePage() {
           subtext={page.process.subtitle}
           className="mb-14"
         />
-        <StickyStory
-          steps={page.process.steps.map((s, idx) => ({
-            number: s.number,
-            title: s.title,
-            description: s.description,
-            image: STORY_IMAGES[idx % STORY_IMAGES.length] ?? "/media/team-collab.jpg",
-            imageAlt: `${s.title} — ConverzMedia campaign step`,
-          }))}
-        />
+        <ProcessTimeline steps={page.process.steps} />
       </Section>
 
-      {/* 7. LEAD QUALITY: Dark navy section with glowing theme lines, animated checklist & pipeline mockup */}
+      {/* 7. LEAD QUALITY: Checklist draws ✓ on scroll + ValidationScanner moving light bar */}
       <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
         <GradientBlobs className="opacity-65" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
@@ -456,7 +510,7 @@ export default function HomePage() {
                 tone="navy"
               />
               <div className="mt-8">
-                <AnimatedQualityChecklist
+                <AnimatedChecklistDraw
                   items={page.quality.checks.map((c) => ({ label: c.label, detail: c.detail }))}
                 />
               </div>
@@ -469,13 +523,15 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <ValidationMockup mockup={page.quality.mockup} />
+              <ValidationScanner>
+                <ValidationMockup mockup={page.quality.mockup} />
+              </ValidationScanner>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8. REPORTING: Animated SVG chart lines drawing in (labels only, no fake numbers) */}
+      {/* 8. REPORTING: E14 blur-to-sharp + H4 lift with colored shadow + micro-icons */}
       <Section variant="tinted">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -489,33 +545,31 @@ export default function HomePage() {
               subtext={page.reporting.subtitle}
             />
             <div className="mt-8 space-y-4">
-              {page.reporting.bullets.map((bullet) => {
-                const Icon = getIcon(bullet.icon);
-                return (
-                  <div
-                    key={bullet.title}
-                    className="card-tilt flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm"
-                  >
-                    <div className="theme-icon-chip flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+              {page.reporting.bullets.map((bullet, idx) => (
+                <TileEntrance key={bullet.title} variant="E14" index={idx} stagger={0.12}>
+                  <TileHoverCard hover="H4" accentColor="#1D5BFF" className="rounded-2xl">
+                    <div className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+                      <div className="theme-icon-chip flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
+                        <ReportingMicroIcon index={idx} />
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-base font-bold text-[#0B1B3F]">
+                          {bullet.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-[#475569]">
+                          {bullet.description}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-[#0B1B3F]">
-                        {bullet.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-6 text-[#475569]">
-                        {bullet.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+                  </TileHoverCard>
+                </TileEntrance>
+              ))}
             </div>
           </div>
         </div>
       </Section>
 
-      {/* 9. ADVERTISERS vs PUBLISHERS: Two large expanding image panels */}
+      {/* 9. ADVERTISERS vs PUBLISHERS: E12 opposite sides + H9 expand/shrink row */}
       <Section variant="white">
         <SectionHeading
           eyebrow={page.partners.eyebrow}
@@ -524,78 +578,85 @@ export default function HomePage() {
           align="center"
         />
 
-        <div className="mt-12 flex flex-col gap-5 lg:flex-row">
-          {/* Advertiser Panel */}
-          <div className="group relative flex min-h-[380px] flex-1 flex-col justify-end overflow-hidden rounded-3xl p-8 shadow-xl transition-all duration-500 lg:hover:flex-[1.35]">
-            <Image
-              src="/media/hero-advertisers.jpg"
-              alt="US CPL Advertisers"
-              fill
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(11,27,63,0.28) 0%, rgba(11,27,63,0.92) 85%)",
-              }}
-            />
-            <div className="relative z-10">
-              <Badge className="mb-3 border-0 bg-[#F59E0B] text-[#0B1B3F]">
-                {page.partners.advertiser.badge}
-              </Badge>
-              <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
-                {page.partners.advertiser.title}
-              </h3>
-              <p className="mt-2 max-w-md text-sm leading-6 text-slate-200">
-                {page.partners.advertiser.description}
-              </p>
-              <div className="mt-6">
-                <MagneticButton href={page.partners.advertiser.cta.href} variant="amber">
-                  {page.partners.advertiser.cta.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </MagneticButton>
-              </div>
-            </div>
-          </div>
-
-          {/* Publisher Panel */}
-          <div className="group relative flex min-h-[380px] flex-1 flex-col justify-end overflow-hidden rounded-3xl p-8 shadow-xl transition-all duration-500 lg:hover:flex-[1.35]">
-            <Image
-              src="/media/hero-publishers.jpg"
-              alt="Publishers and Affiliates"
-              fill
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(147,51,234,0.28) 0%, rgba(11,27,63,0.92) 85%)",
-              }}
-            />
-            <div className="relative z-10">
-              <Badge className="mb-3 border-white/30 bg-white/90 text-[#6B21A8]">
-                {page.partners.publisher.badge}
-              </Badge>
-              <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
-                {page.partners.publisher.title}
-              </h3>
-              <p className="mt-2 max-w-md text-sm leading-6 text-slate-200">
-                {page.partners.publisher.description}
-              </p>
-              <div className="mt-6">
-                <MagneticButton href={page.partners.publisher.cta.href} variant="outline-light">
-                  {page.partners.publisher.cta.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </MagneticButton>
-              </div>
-            </div>
-          </div>
+        <div className="mt-12">
+          <PartnerExpandRow
+            left={
+              <TileEntrance variant="E12" direction="left" className="h-full">
+                <div className="group relative flex min-h-[380px] h-full flex-col justify-end overflow-hidden rounded-3xl p-8 shadow-xl">
+                  <Image
+                    src="/media/brand-meeting.jpg"
+                    alt="US CPL Advertisers"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(11,27,63,0.28) 0%, rgba(11,27,63,0.92) 85%)",
+                    }}
+                  />
+                  <div className="relative z-10">
+                    <Badge className="mb-3 border-0 bg-[#F59E0B] text-[#0B1B3F]">
+                      {page.partners.advertiser.badge}
+                    </Badge>
+                    <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+                      {page.partners.advertiser.title}
+                    </h3>
+                    <p className="mt-2 max-w-md text-sm leading-6 text-slate-200">
+                      {page.partners.advertiser.description}
+                    </p>
+                    <div className="mt-6">
+                      <MagneticButton href={page.partners.advertiser.cta.href} variant="amber">
+                        {page.partners.advertiser.cta.label}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </MagneticButton>
+                    </div>
+                  </div>
+                </div>
+              </TileEntrance>
+            }
+            right={
+              <TileEntrance variant="E12" direction="right" index={1} className="h-full">
+                <div className="group relative flex min-h-[380px] h-full flex-col justify-end overflow-hidden rounded-3xl p-8 shadow-xl">
+                  <Image
+                    src="/media/brand-publishers.jpg"
+                    alt="Publishers and Affiliates"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(147,51,234,0.28) 0%, rgba(11,27,63,0.92) 85%)",
+                    }}
+                  />
+                  <div className="relative z-10">
+                    <Badge className="mb-3 border-white/30 bg-white/90 text-[#6B21A8]">
+                      {page.partners.publisher.badge}
+                    </Badge>
+                    <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+                      {page.partners.publisher.title}
+                    </h3>
+                    <p className="mt-2 max-w-md text-sm leading-6 text-slate-200">
+                      {page.partners.publisher.description}
+                    </p>
+                    <div className="mt-6">
+                      <MagneticButton href={page.partners.publisher.cta.href} variant="outline-light">
+                        {page.partners.publisher.cta.label}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </MagneticButton>
+                    </div>
+                  </div>
+                </div>
+              </TileEntrance>
+            }
+          />
         </div>
       </Section>
 
@@ -614,7 +675,7 @@ export default function HomePage() {
       {/* 11. FINAL CTA BAND: Full-width image + strong gradient overlay + MagneticButton */}
       <section className="relative overflow-hidden py-24 text-center text-white">
         <ParallaxImage
-          src="/media/hero-home.jpg"
+          src="/media/brand-home-hero.jpg"
           alt="Start your US CPL campaign"
           className="absolute inset-0"
           imageClassName="opacity-45"

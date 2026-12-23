@@ -9,14 +9,20 @@ import { AnimatedReportingChart } from "@/components/home/animated-reporting-cha
 import {
   FloatingGlassCard,
   GradientBlobs,
-  HorizontalScroll,
   MagneticButton,
   ParallaxImage,
   RevealText,
-  StickyStory,
-  TiltCard,
 } from "@/components/motion/index";
-import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
+import {
+  AdvertiserBenefitIcon,
+  AnimatedFaqList,
+  MiniSparkline,
+  OnboardingCurtainPath,
+  TileEntrance,
+  TileHoverCard,
+  VerticalMicroIcon,
+} from "@/components/motion/tiles";
+import { Section, SectionHeading } from "@/components/sections";
 import { getAdvertisersPageContent, getAllVerticals, getSiteContent } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
@@ -33,10 +39,10 @@ export function generateMetadata(): Metadata {
 }
 
 const ONBOARD_IMAGES = [
-  "/media/team-collab.jpg",
-  "/media/hero-services.jpg",
-  "/media/hero-home.jpg",
-  "/media/hero-advertisers.jpg",
+  "/media/brand-team.jpg",
+  "/media/brand-media-buying.jpg",
+  "/media/brand-home-hero.jpg",
+  "/media/brand-meeting.jpg",
 ];
 
 export default async function AdvertisersPage({
@@ -59,7 +65,7 @@ export default async function AdvertisersPage({
       {/* 1. FULL-BLEED PHOTO HERO: Deep Navy -> Blue + Amber accents */}
       <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
-          src="/media/hero-advertisers.jpg"
+          src="/media/brand-meeting.jpg"
           alt="Executive strategy room representing US CPL advertisers"
           priority
           className="absolute inset-0"
@@ -117,154 +123,181 @@ export default async function AdvertisersPage({
             </div>
 
             <div className="space-y-3 lg:col-span-5">
-              <FloatingGlassCard
-                label="Verified US CPL Leads"
-                sublabel="Filtered to your buyer spec"
-                icon="shield"
-                delay={0}
-              />
-              <FloatingGlassCard
-                label="Real-Time CRM Post"
-                sublabel="API, webhook & ping-post"
-                icon="zap"
-                delay={0.8}
-                className="sm:ml-6"
-              />
-              <FloatingGlassCard
-                label="Sub-ID Transparency"
-                sublabel="Full source-level visibility"
-                icon="check"
-                delay={1.6}
-              />
+              <TileEntrance variant="E14" index={0} stagger={0.14}>
+                <FloatingGlassCard
+                  label="Verified US CPL Leads"
+                  sublabel="Filtered to your buyer spec"
+                  icon="shield"
+                  delay={0}
+                />
+              </TileEntrance>
+              <TileEntrance variant="E14" index={1} stagger={0.14}>
+                <FloatingGlassCard
+                  label="Real-Time CRM Post"
+                  sublabel="API, webhook & ping-post"
+                  icon="zap"
+                  delay={0.9}
+                  className="sm:ml-6"
+                />
+              </TileEntrance>
+              <TileEntrance variant="E14" index={2} stagger={0.14}>
+                <FloatingGlassCard
+                  label="Sub-ID Transparency"
+                  sublabel="Full source-level visibility"
+                  icon="check"
+                  delay={1.8}
+                />
+              </TileEntrance>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. WHITE: Asymmetric 6-Benefit Bento Grid */}
+      {/* 2. WHITE: Why Advertisers Choose (6 cards): E6 diagonal cascade + H3 rotating border + micro-icons */}
       <Section variant="white">
         <SectionHeading eyebrow={page.benefits.eyebrow} title={page.benefits.title} />
         <div className="mt-12 grid gap-5 md:grid-cols-12">
           {page.benefits.items.map((item, idx) => {
-            const Icon = getIcon(item.icon);
-            const span = idx === 0 || idx === 3 ? "md:col-span-6 lg:col-span-5" : "md:col-span-6 lg:col-span-3.5";
             const gridSpan =
               idx === 0
-                ? "lg:col-span-5"
+                ? "md:col-span-6 lg:col-span-5"
                 : idx === 1
-                  ? "lg:col-span-4"
+                  ? "md:col-span-6 lg:col-span-4"
                   : idx === 2
-                    ? "lg:col-span-3"
-                    : idx === 3
-                      ? "lg:col-span-4"
-                      : idx === 4
-                        ? "lg:col-span-4"
-                        : "lg:col-span-4";
+                    ? "md:col-span-6 lg:col-span-3"
+                    : "md:col-span-6 lg:col-span-4";
             return (
-              <TiltCard
+              <TileEntrance
                 key={item.title}
-                className={`rounded-3xl border p-7 shadow-sm ${
-                  idx === 0
-                    ? "border-[#FDE68A] bg-[#FFFBEB] md:col-span-6"
-                    : "border-[#E2E8F0] bg-[#F8FAFC] md:col-span-6"
-                } ${gridSpan} ${span ? "" : ""}`}
+                variant="E6"
+                index={idx}
+                stagger={0.1}
+                className={gridSpan}
               >
-                <div
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-                    idx === 0 ? "bg-[#F59E0B] text-[#0B1B3F]" : "theme-icon-chip"
-                  }`}
+                <TileHoverCard
+                  hover="H3"
+                  accentColor={idx === 0 ? "#F59E0B" : "#1D5BFF"}
+                  className="h-full rounded-3xl shadow-sm"
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
-              </TiltCard>
+                  <div
+                    className={`flex h-full flex-col rounded-[22px] p-7 ${
+                      idx === 0 ? "bg-[#FFFBEB]" : "bg-[#F8FAFC]"
+                    }`}
+                  >
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                        idx === 0 ? "bg-[#F59E0B] text-[#0B1B3F]" : "theme-icon-chip"
+                      }`}
+                    >
+                      <AdvertiserBenefitIcon index={idx} />
+                    </div>
+                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
+                  </div>
+                </TileHoverCard>
+              </TileEntrance>
             );
           })}
         </div>
       </Section>
 
-      {/* 3. SOFT TINTED: HorizontalScroll Vertical Filter Cards */}
-      <section className="overflow-hidden border-y border-[#DBEAFE] bg-[#EFF6FF] py-20">
-        <div className="mx-auto mb-10 max-w-[1240px] px-4 sm:px-6 lg:px-8">
+      {/* 3. SOFT TINTED: 4x2 Vertical CPL Cards — E2 spring scale + H6 flip showing lead filters */}
+      <section className="border-y border-[#DBEAFE] bg-[#EFF6FF] py-20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={page.whatYouCanBuy.eyebrow}
             title={page.whatYouCanBuy.title}
             subtext={page.whatYouCanBuy.subtitle}
           />
-        </div>
 
-        <HorizontalScroll className="px-4 sm:px-6 lg:px-8">
-          {page.whatYouCanBuy.items.map((item) => {
-            const v = verticalMap.get(item.verticalSlug);
-            const color = v?.color ?? "#2563EB";
-            const Icon = getIcon(v?.icon ?? "ShieldCheck");
-            return (
-              <Link
-                key={item.verticalSlug}
-                href={`/verticals/${item.verticalSlug}`}
-                className="card-tilt flex w-[270px] shrink-0 snap-start flex-col rounded-3xl border bg-white p-6 shadow-md sm:w-[290px]"
-                style={{ borderTop: `4px solid ${color}`, borderColor: hexToRgba(color, 0.25) }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="flex h-10 w-10 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: hexToRgba(color, 0.14), color }}
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span
-                    className="rounded-full px-3 py-1 text-[11px] font-bold"
-                    style={{ backgroundColor: hexToRgba(color, 0.12), color }}
-                  >
-                    {v?.shortName ?? item.verticalSlug}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-heading text-lg font-extrabold text-[#0B1B3F]">
-                  {item.leadType}
-                </h3>
-                <ul className="mt-3 flex-1 space-y-2">
-                  {item.filters.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-xs font-medium text-[#475569]">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: color }}
-                        aria-hidden="true"
-                      />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <span
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-bold"
-                  style={{ color }}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {page.whatYouCanBuy.items.map((item, idx) => {
+              const v = verticalMap.get(item.verticalSlug);
+              const color = v?.color ?? "#1D5BFF";
+              return (
+                <TileEntrance
+                  key={item.verticalSlug}
+                  variant="E2"
+                  index={idx}
+                  stagger={0.08}
                 >
-                  Explore vertical <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </Link>
-            );
-          })}
-        </HorizontalScroll>
+                  <TileHoverCard
+                    hover="H6"
+                    accentColor={color}
+                    className="h-[250px]"
+                    backContent={
+                      <div className="flex h-full flex-col items-center justify-center text-left">
+                        <p className="mb-3 text-xs font-extrabold uppercase tracking-wider text-white/90">
+                          {v?.shortName ?? item.verticalSlug} Filters
+                        </p>
+                        <ul className="space-y-1.5 text-xs font-medium text-white">
+                          {item.filters.map((f) => (
+                            <li key={f} className="flex items-center gap-2">
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-white/90" aria-hidden="true" />
+                              {f}
+                            </li>
+                          ))}
+                        </ul>
+                        <Link
+                          href={`/verticals/${item.verticalSlug}`}
+                          className="mt-4 inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#0B1B3F]"
+                        >
+                          Explore <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    }
+                  >
+                    <div
+                      className="flex h-full flex-col justify-between rounded-3xl border bg-white p-6 shadow-md"
+                      style={{ borderTop: `4px solid ${color}`, borderColor: hexToRgba(color, 0.25) }}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className="flex h-11 w-11 items-center justify-center rounded-xl"
+                          style={{ backgroundColor: hexToRgba(color, 0.14), color }}
+                        >
+                          <VerticalMicroIcon slug={item.verticalSlug} />
+                        </span>
+                        <span
+                          className="rounded-full px-3 py-1 text-[11px] font-bold"
+                          style={{ backgroundColor: hexToRgba(color, 0.12), color }}
+                        >
+                          {v?.shortName ?? item.verticalSlug}
+                        </span>
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-lg font-extrabold text-[#0B1B3F]">
+                          {item.leadType}
+                        </h3>
+                        <p className="mt-1 text-xs text-[#64748B]">
+                          {item.filters.length} qualifying filters
+                        </p>
+                      </div>
+                      <span
+                        className="inline-flex items-center gap-1 text-xs font-bold"
+                        style={{ color }}
+                      >
+                        Hover to see filters →
+                      </span>
+                    </div>
+                  </TileHoverCard>
+                </TileEntrance>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
-      {/* 4. WHITE: StickyStory + DrawLine Onboarding */}
+      {/* 4. WHITE: Onboarding in 4 Steps — E13 curtain + drawing path + moving dot + rolling numbers */}
       <Section variant="white">
         <SectionHeading
           eyebrow={page.onboarding.eyebrow}
           title={page.onboarding.title}
           className="mb-14"
         />
-        <StickyStory
-          steps={page.onboarding.steps.map((s, idx) => ({
-            number: s.number,
-            title: s.title,
-            description: s.description,
-            image: ONBOARD_IMAGES[idx % ONBOARD_IMAGES.length] ?? "/media/team-collab.jpg",
-            imageAlt: `${s.title} — Advertiser onboarding`,
-          }))}
-        />
+        <OnboardingCurtainPath steps={page.onboarding.steps} />
       </Section>
 
       {/* 5. Split Guarantee Photo Band */}
@@ -295,7 +328,7 @@ export default async function AdvertisersPage({
             </div>
             <div className="relative min-h-[260px] lg:col-span-5">
               <Image
-                src="/media/hero-quality.jpg"
+                src="/media/brand-call-center.jpg"
                 alt="Lead quality validation and returns protection"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -328,25 +361,27 @@ export default async function AdvertisersPage({
                 tone="navy"
               />
               <div className="mt-8 space-y-4">
-                {page.reporting.bullets.map((bullet) => {
+                {page.reporting.bullets.map((bullet, idx) => {
                   const Icon = getIcon(bullet.icon);
                   return (
-                    <div
-                      key={bullet.title}
-                      className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
-                    >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F59E0B]/20 text-[#FCD34D]">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h3 className="font-heading text-base font-bold text-white">
-                          {bullet.title}
-                        </h3>
-                        <p className="mt-1 text-sm leading-6 text-slate-200">
-                          {bullet.description}
-                        </p>
-                      </div>
-                    </div>
+                    <TileEntrance key={bullet.title} variant="E1" index={idx} stagger={0.12}>
+                      <TileHoverCard hover="H4" accentColor="#F59E0B" className="rounded-2xl">
+                        <div className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F59E0B]/20 text-[#FCD34D]">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </div>
+                          <div className="flex-1">
+                            <h3 className="font-heading text-base font-bold text-white">
+                              {bullet.title}
+                            </h3>
+                            <p className="mt-1 text-sm leading-6 text-slate-200">
+                              {bullet.description}
+                            </p>
+                            <MiniSparkline variant={idx} />
+                          </div>
+                        </div>
+                      </TileHoverCard>
+                    </TileEntrance>
                   );
                 })}
               </div>
@@ -362,7 +397,7 @@ export default async function AdvertisersPage({
       {/* 7. GLASS FORM CARD OVER BLURRED BACKGROUND PHOTO (#inquiry) */}
       <section id="inquiry" className="relative scroll-mt-24 overflow-hidden py-20">
         <Image
-          src="/media/hero-advertisers.jpg"
+          src="/media/brand-meeting.jpg"
           alt=""
           fill
           sizes="100vw"
@@ -407,7 +442,7 @@ export default async function AdvertisersPage({
             <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
           </div>
           <div className="lg:col-span-8">
-            <FAQAccordion items={page.faq.items} withJsonLd />
+            <AnimatedFaqList items={page.faq.items} />
           </div>
         </div>
       </Section>
@@ -415,7 +450,7 @@ export default async function AdvertisersPage({
       {/* 9. FULL-WIDTH PARALLAX CTA BAND */}
       <section className="relative overflow-hidden py-24 text-center text-white">
         <ParallaxImage
-          src="/media/hero-advertisers.jpg"
+          src="/media/brand-meeting.jpg"
           alt="Launch a US CPL campaign"
           className="absolute inset-0"
           imageClassName="opacity-45"

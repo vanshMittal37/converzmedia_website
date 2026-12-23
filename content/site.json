@@ -1,9 +1,11 @@
 {
-  "brandName": "ConverzMedia",
+  "brandName": "Converz Media",
   "tagline": "Drive Traffic. Generate Results.",
+  "secondaryTagline": "Connect. Convert. Grow.",
+  "useSvgLogo": false,
   "logo": "/media/logo.svg",
   "logoLight": "/media/logo-light.svg",
-  "logoAlt": "ConverzMedia — Performance Marketing & Lead Generation",
+  "logoAlt": "Converz Media — Performance Marketing & Lead Generation",
   "contact": {
     "email": "partners@converzmedia.com",
     "enquiryRecipients": {
@@ -12,31 +14,32 @@
       "compliance": "partners@converzmedia.com",
       "general": "partners@converzmedia.com"
     },
-    "phone": "TODO: +1 (XXX) XXX-XXXX",
-    "whatsapp": "TODO: +1XXXXXXXXXX",
-    "address": "TODO: Registered US business mailing address, City, State ZIP",
-    "hours": "Monday – Friday, 9:00 AM – 6:00 PM EST"
+    "phone": "TODO: +91 XXXXX XXXXX",
+    "whatsapp": "",
+    "address": "Delhi NCR, India",
+    "operations": "Operating across India & International Markets",
+    "hours": "Monday – Friday, serving US & international advertisers"
+  },
+  "instagramQr": {
+    "src": "/media/instagram-qr.jpg",
+    "alt": "Instagram QR code for Converz Media (@converzmedia)",
+    "caption": "Scan to follow us on Instagram"
   },
   "social": [
     {
-      "platform": "linkedin",
-      "label": "LinkedIn",
-      "href": "TODO: https://www.linkedin.com/company/converzmedia"
+      "platform": "facebook",
+      "label": "Facebook",
+      "href": "https://www.facebook.com/share/1aSVurpJYi/"
     },
     {
       "platform": "instagram",
       "label": "Instagram",
-      "href": "TODO: https://www.instagram.com/converzmedia"
+      "href": "https://www.instagram.com/converzmedia"
     },
     {
-      "platform": "facebook",
-      "label": "Facebook",
-      "href": "TODO: https://www.facebook.com/converzmedia"
-    },
-    {
-      "platform": "whatsapp",
-      "label": "WhatsApp",
-      "href": "TODO: https://wa.me/1XXXXXXXXXX"
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/converz-media/"
     }
   ],
   "verticalsSummary": [
@@ -160,8 +163,8 @@
       { "label": "Cookie Policy", "href": "/cookie-policy" },
       { "label": "Do Not Sell or Share My Personal Information", "href": "/privacy-policy#do-not-sell" }
     ],
-    "copyrightTemplate": "© {year} ConverzMedia. All rights reserved.",
-    "complianceNote": "All campaigns operate on US-focused performance models with CPL as our primary offering and CPI as a secondary service."
+    "copyrightTemplate": "© {year} Converz Media. All rights reserved.",
+    "complianceNote": "Based in Delhi NCR, India, operating across India & International Markets with CPL lead generation for US advertisers as our primary focus and CPI as a secondary service."
   },
   "cookieBanner": {
     "title": "Cookie preferences",

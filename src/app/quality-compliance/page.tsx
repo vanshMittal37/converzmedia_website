@@ -4,17 +4,22 @@ import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageTheme } from "@/components/page-theme";
 import {
-  FloatingGlassCard,
   GradientBlobs,
   MagneticButton,
   ParallaxImage,
   RevealText,
-  StickyStory,
   TiltCard,
 } from "@/components/motion/index";
+import {
+  DrawCheckIcon,
+  PublisherStandardIcon,
+  QualityVerticalPipeline,
+  TileEntrance,
+  TileHoverCard,
+  ZeroBlackBoxTile,
+} from "@/components/motion/tiles";
 import { Section, SectionHeading } from "@/components/sections";
 import { getQualityPageContent, getSiteContent } from "@/lib/content";
-import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -28,11 +33,11 @@ export function generateMetadata(): Metadata {
 }
 
 const PIPELINE_IMAGES = [
-  "/media/hero-quality.jpg",
-  "/media/hero-services.jpg",
-  "/media/team-collab.jpg",
-  "/media/hero-home.jpg",
-  "/media/hero-advertisers.jpg",
+  "/media/brand-quality.jpg",
+  "/media/brand-media-buying.jpg",
+  "/media/brand-team.jpg",
+  "/media/brand-call-center.jpg",
+  "/media/brand-dashboard.jpg",
 ];
 
 export default function QualityCompliancePage() {
@@ -45,7 +50,7 @@ export default function QualityCompliancePage() {
       {/* 1. FULL-BLEED PHOTO HERO: Emerald -> Sky overlay */}
       <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
-          src="/media/hero-quality.jpg"
+          src="/media/brand-quality.jpg"
           alt="Sunlit architectural glass corridor representing lead quality and compliance"
           priority
           className="absolute inset-0"
@@ -102,48 +107,46 @@ export default function QualityCompliancePage() {
               </div>
             </div>
 
+            {/* 1. Top Strip: E2 spring scale + self-drawing ticks */}
             <div className="space-y-3 lg:col-span-5">
-              <FloatingGlassCard
-                label="Consent Captured"
-                sublabel="Clear affirmative disclosures"
-                icon="shield"
-                delay={0}
-              />
-              <FloatingGlassCard
-                label="Dedupe & Geo Match"
-                sublabel="Real-time pre-delivery gates"
-                icon="check"
-                delay={0.8}
-                className="sm:ml-6"
-              />
-              <FloatingGlassCard
-                label="Sub-ID Traceability"
-                sublabel="Source-level audit visibility"
-                icon="zap"
-                delay={1.6}
-              />
+              {[
+                { label: "Consent Captured", sublabel: "Clear affirmative disclosures" },
+                { label: "Dedupe & Geo Match", sublabel: "Real-time pre-delivery gates" },
+                { label: "Sub-ID Traceability", sublabel: "Source-level audit visibility" },
+              ].map((item, idx) => (
+                <TileEntrance
+                  key={item.label}
+                  variant="E2"
+                  index={idx}
+                  stagger={0.12}
+                  className={idx === 1 ? "sm:ml-6" : ""}
+                >
+                  <div className="flex items-center gap-3.5 rounded-2xl border border-white/25 bg-white/12 px-5 py-3.5 text-white shadow-lg backdrop-blur-md">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#059669] to-[#0EA5E9] text-white">
+                      <DrawCheckIcon delay={0.2 + idx * 0.14} className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="font-heading text-sm font-bold text-white">{item.label}</p>
+                      <p className="text-xs text-slate-200">{item.sublabel}</p>
+                    </div>
+                  </div>
+                </TileEntrance>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. WHITE: StickyStory + DrawLine 5-Step Validation Pipeline */}
+      {/* 2. WHITE: Vertical 5-Stage Validation Pipeline w/ Glowing Lead Dot & Red Bot Block */}
       <Section variant="white">
         <SectionHeading
           eyebrow={page.pipeline.eyebrow}
           title={page.pipeline.title}
           subtext={page.pipeline.subtitle}
+          align="center"
           className="mb-14"
         />
-        <StickyStory
-          steps={page.pipeline.steps.map((s, idx) => ({
-            number: s.number,
-            title: s.title,
-            description: s.description,
-            image: PIPELINE_IMAGES[idx % PIPELINE_IMAGES.length] ?? "/media/hero-quality.jpg",
-            imageAlt: `${s.title} — Validation pipeline step`,
-          }))}
-        />
+        <QualityVerticalPipeline steps={page.pipeline.steps} />
       </Section>
 
       {/* 3. DARK NAVY BAND: Compliance Commitments (confirmed: true gate preserved) */}
@@ -194,25 +197,29 @@ export default function QualityCompliancePage() {
           subtext={page.publisherStandards.subtitle}
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {page.publisherStandards.items.map((item) => {
-            const Icon = getIcon(item.icon);
-            return (
-              <TiltCard
-                key={item.title}
-                className="flex h-full flex-col rounded-3xl border border-[#A7F3D0] bg-white p-7 shadow-sm"
-              >
-                <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+          {page.publisherStandards.items.map((item, idx) => (
+            <TileEntrance
+              key={item.title}
+              variant="E12"
+              index={idx}
+              direction={idx % 2 === 0 ? "left" : "right"}
+              stagger={0.12}
+            >
+              <TileHoverCard hover="H2" accentColor="#059669" className="h-full rounded-3xl">
+                <div className="flex h-full flex-col rounded-3xl border border-[#A7F3D0] bg-white p-7 shadow-sm">
+                  <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
+                    <PublisherStandardIcon index={idx} />
+                  </div>
+                  <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">{item.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-[#475569]">{item.description}</p>
                 </div>
-                <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">{item.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-[#475569]">{item.description}</p>
-              </TiltCard>
-            );
-          })}
+              </TileHoverCard>
+            </TileEntrance>
+          ))}
         </div>
       </Section>
 
-      {/* 5. WHITE: Split Photo + Reporting Transparency */}
+      {/* 5. WHITE: Split Photo + Zero Black Boxes (E7 zoom-out + opening box spilling light) */}
       <Section variant="white">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -235,29 +242,10 @@ export default function QualityCompliancePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-              <Image
-                src="/media/team-collab.jpg"
-                alt="Transparent campaign reporting review"
-                width={680}
-                height={500}
-                className="h-[420px] w-full object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(5,150,105,0.16) 0%, rgba(11,27,63,0.78) 100%)",
-                }}
-              />
-              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-white/15 p-4 text-white backdrop-blur-md">
-                <p className="font-heading text-base font-extrabold">Zero Black Boxes</p>
-                <p className="mt-1 text-xs text-slate-200">
-                  Every lead carries transparent source tags and documented reconciliation steps.
-                </p>
-              </div>
-            </div>
+            <ZeroBlackBoxTile
+              imageSrc="/media/brand-team.jpg"
+              imageAlt="Transparent campaign reporting review"
+            />
           </div>
         </div>
       </Section>
@@ -265,7 +253,7 @@ export default function QualityCompliancePage() {
       {/* 6. FULL-WIDTH PARALLAX CTA BAND */}
       <section className="relative overflow-hidden py-24 text-center text-white">
         <ParallaxImage
-          src="/media/hero-quality.jpg"
+          src="/media/brand-quality.jpg"
           alt="Discuss US CPL compliance"
           className="absolute inset-0"
           imageClassName="opacity-45"

@@ -7,18 +7,19 @@ import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 import type { SiteContent } from "@/lib/schemas";
 import { cn, hexToRgba } from "@/lib/utils";
 
 const VERTICAL_THUMBS: Record<string, string> = {
-  "auto-insurance": "/media/hero-home.jpg",
-  "home-insurance": "/media/hero-about.jpg",
-  education: "/media/team-collab.jpg",
-  loans: "/media/hero-services.jpg",
-  "debt-relief": "/media/hero-quality.jpg",
-  sweepstakes: "/media/hero-contact.jpg",
-  gaming: "/media/hero-publishers.jpg",
-  "app-installs": "/media/hero-advertisers.jpg",
+  "auto-insurance": "/media/vertical-auto-insurance.jpg",
+  "home-insurance": "/media/vertical-home-insurance.jpg",
+  education: "/media/vertical-education.jpg",
+  loans: "/media/vertical-loans.jpg",
+  "debt-relief": "/media/vertical-debt-relief.jpg",
+  sweepstakes: "/media/brand-dashboard.jpg",
+  gaming: "/media/vertical-gaming.jpg",
+  "app-installs": "/media/vertical-app-installs.jpg",
 };
 
 export function SiteHeader({ site }: { site: SiteContent }) {
@@ -71,15 +72,16 @@ export function SiteHeader({ site }: { site: SiteContent }) {
       <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5 focus-visible:outline-none"
+          className="flex shrink-0 items-center focus-visible:outline-none"
           aria-label={site.brandName}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient font-heading text-sm font-extrabold text-white shadow-sm">
-            CM
-          </span>
-          <span className="font-heading text-xl font-extrabold tracking-tight text-[#0B1B3F]">
-            Converz<span className="text-[#2563EB]">Media</span>
-          </span>
+          <Logo
+            variant="dark"
+            useSvgLogo={site.useSvgLogo}
+            logoSrc={site.logo}
+            logoLightSrc={site.logoLight}
+            alt={site.logoAlt}
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
@@ -137,7 +139,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
 
                         <div className="grid grid-cols-2 gap-2.5">
                           {verticals.map((v) => {
-                            const thumb = VERTICAL_THUMBS[v.slug] ?? "/media/hero-home.jpg";
+                            const thumb = VERTICAL_THUMBS[v.slug] ?? "/media/brand-home-hero.jpg";
                             return (
                               <Link
                                 key={v.slug}
@@ -228,8 +230,15 @@ export function SiteHeader({ site }: { site: SiteContent }) {
             <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0B1B3F]/40 backdrop-blur-sm xl:hidden" />
             <Dialog.Content className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-sm flex-col bg-white p-6 shadow-2xl xl:hidden">
               <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
-                <Dialog.Title className="font-heading text-lg font-extrabold text-[#0B1B3F]">
-                  Converz<span className="text-[#2563EB]">Media</span>
+                <Dialog.Title className="flex items-center">
+                  <Logo
+                    variant="dark"
+                    size="sm"
+                    useSvgLogo={site.useSvgLogo}
+                    logoSrc={site.logo}
+                    logoLightSrc={site.logoLight}
+                    alt={site.logoAlt}
+                  />
                 </Dialog.Title>
                 <Dialog.Close asChild>
                   <button

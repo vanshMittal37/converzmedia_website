@@ -20,18 +20,18 @@
     "socialsSubtitle": "LinkedIn, Instagram & Facebook"
   },
   "office": {
-    "addressLabel": "Office Address",
-    "hoursLabel": "Business Hours",
-    "addressValue": "TODO: Insert registered US office address, City, State ZIP",
-    "hoursValue": "TODO: Confirm hours (e.g., Mon – Fri, 9:00 AM – 6:00 PM EST)"
+    "addressLabel": "Location",
+    "hoursLabel": "Operations",
+    "addressValue": "Delhi NCR, India",
+    "hoursValue": "Operating across India & International Markets"
   },
   "directInfo": {
     "heading": "Direct Contact Details",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
-    "hoursLabel": "Business Hours",
-    "addressLabel": "Address",
-    "responseNote": "We aim to reply to qualified business inquiries within one US business day."
+    "hoursLabel": "Operations",
+    "addressLabel": "Location",
+    "responseNote": "We aim to reply to qualified inquiries serving US and international campaigns promptly."
   },
   "form": {
     "heading": "Send an Enquiry",
