@@ -22,7 +22,7 @@ export default function NotFound() {
         <Badge variant="default" className="mb-4">
           {nf.eyebrow} • 404
         </Badge>
-        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0B1B3F] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl">
           {nf.title}
         </h1>
         <p className="mt-4 text-base leading-7 text-[#475569]">{nf.description}</p>
@@ -48,7 +48,7 @@ export default function NotFound() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1B3F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+                className="rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1F3A] transition-colors hover:border-[#0A7E82] hover:text-[#0A7E82]"
               >
                 {link.label}
               </Link>

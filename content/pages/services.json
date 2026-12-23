@@ -1,5 +1,4 @@
 {
-  "theme": "services",
   "seo": {
     "title": "Performance Marketing & CPL Services",
     "description": "Explore ConverzMedia's primary CPL lead generation, traffic solutions, media buying, campaign management, and secondary CPI app install services.",
@@ -92,7 +91,7 @@
         "icon": "Share2",
         "title": "Facebook & Instagram Ads",
         "howItWorks": "Creative-tested Meta campaigns capture active US consumer demand and route shoppers into mobile-first qualification prelanders.",
-        "bestFitSlugs": ["auto-insurance", "home-insurance", "education", "debt-relief"]
+        "bestFitSlugs": ["auto-insurance", "home-insurance", "debt-relief", "education"]
       },
       {
         "icon": "Megaphone",
@@ -104,7 +103,7 @@
         "icon": "Mail",
         "title": "Email Marketing",
         "howItWorks": "Permission-based email promotions managed with active suppression lists, clear sender identity, and opt-out respect.",
-        "bestFitSlugs": ["loans", "debt-relief", "sweepstakes", "home-insurance"]
+        "bestFitSlugs": ["loans", "debt-relief", "home-insurance", "sweepstakes"]
       },
       {
         "icon": "Network",

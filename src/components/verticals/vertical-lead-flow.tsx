@@ -17,7 +17,7 @@ export function VerticalLeadFlow({
 
   return (
     <div
-      className="overflow-hidden rounded-3xl border bg-white p-4 shadow-[0_20px_50px_-24px_rgba(11,27,63,0.2)] sm:p-6"
+      className="overflow-hidden rounded-3xl border bg-white p-4 shadow-[0_20px_50px_-24px_rgba(6,20,46,0.2)] sm:p-6"
       style={{ borderColor: hexToRgba(color, 0.28) }}
     >
       <svg
@@ -96,7 +96,7 @@ export function VerticalLeadFlow({
               <text
                 x="65"
                 y={y + 30}
-                fill="#0B1B3F"
+                fill="#0B1F3A"
                 fontFamily="system-ui, sans-serif"
                 fontSize="11.5"
                 fontWeight="700"
@@ -109,7 +109,7 @@ export function VerticalLeadFlow({
 
         {/* Center Validation Gate */}
         <g>
-          <rect x="260" y="72" width="128" height="136" rx="22" fill="#0B1B3F" />
+          <rect x="260" y="72" width="128" height="136" rx="22" fill="#0B1F3A" />
           <rect
             x="260"
             y="72"
@@ -170,7 +170,7 @@ export function VerticalLeadFlow({
             x="534"
             y="170"
             textAnchor="middle"
-            fill="#0B1B3F"
+            fill="#0B1F3A"
             fontFamily="system-ui, sans-serif"
             fontSize="12.5"
             fontWeight="800"

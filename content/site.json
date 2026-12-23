@@ -2,9 +2,12 @@
   "brandName": "Converz Media",
   "tagline": "Drive Traffic. Generate Results.",
   "secondaryTagline": "Connect. Convert. Grow.",
-  "useSvgLogo": false,
-  "logo": "/media/logo.svg",
-  "logoLight": "/media/logo-light.svg",
+  "logo": "/media/logo-full.png",
+  "logoLight": "/media/logo-full.png",
+  "logoIcon": "/media/logo-icon.png",
+  "favicon": "/media/favicon.ico",
+  "icon512": "/media/icon-512.png",
+  "appleTouchIcon": "/media/apple-touch-icon.png",
   "logoAlt": "Converz Media — Performance Marketing & Lead Generation",
   "contact": {
     "email": "partners@converzmedia.com",
@@ -45,57 +48,65 @@
   "verticalsSummary": [
     {
       "slug": "auto-insurance",
+      "tier": "primary",
       "name": "Auto Insurance",
-      "color": "#2563EB",
+      "color": "#0EA5A9",
       "icon": "Car",
       "shortDescription": "State-filtered US drivers comparing auto coverage quotes."
     },
     {
       "slug": "home-insurance",
-      "name": "Home Insurance & Home Services",
-      "color": "#10B981",
+      "tier": "primary",
+      "name": "Home Insurance",
+      "color": "#0EA5A9",
       "icon": "Home",
-      "shortDescription": "Homeowner demand for property coverage, roofing, solar, and HVAC."
-    },
-    {
-      "slug": "education",
-      "name": "Education",
-      "color": "#8B5CF6",
-      "icon": "GraduationCap",
-      "shortDescription": "Prospective US students exploring degrees and trade programs."
+      "shortDescription": "Homeowner demand for property coverage and home services."
     },
     {
       "slug": "loans",
+      "tier": "primary",
       "name": "Loans & Lending",
-      "color": "#14B8A6",
+      "color": "#0EA5A9",
       "icon": "Landmark",
       "shortDescription": "US borrowers evaluating personal loans and lending options."
     },
     {
       "slug": "debt-relief",
+      "tier": "primary",
       "name": "Debt Relief",
-      "color": "#F97316",
+      "color": "#0EA5A9",
       "icon": "WalletCards",
       "shortDescription": "Consumers reviewing structured unsecured debt relief programs."
     },
     {
+      "slug": "education",
+      "tier": "additional",
+      "name": "Education",
+      "color": "#0EA5A9",
+      "icon": "GraduationCap",
+      "shortDescription": "Prospective US students exploring degrees and trade programs."
+    },
+    {
       "slug": "sweepstakes",
+      "tier": "additional",
       "name": "Sweepstakes",
-      "color": "#EC4899",
+      "color": "#0EA5A9",
       "icon": "Gift",
       "shortDescription": "Transparent US promotional opt-in and sweepstakes campaigns."
     },
     {
       "slug": "gaming",
+      "tier": "additional",
       "name": "Gaming",
-      "color": "#6366F1",
+      "color": "#0EA5A9",
       "icon": "Gamepad2",
       "shortDescription": "Player acquisition via CPL registrations and CPI installs."
     },
     {
       "slug": "app-installs",
+      "tier": "additional",
       "name": "Mobile App Installs",
-      "color": "#06B6D4",
+      "color": "#0EA5A9",
       "icon": "Smartphone",
       "shortDescription": "Secondary CPI service for clean iOS and Android installs."
     }
@@ -127,23 +138,10 @@
       {
         "heading": "Company",
         "links": [
-          { "label": "Home", "href": "/" },
           { "label": "About Us", "href": "/about" },
           { "label": "Services", "href": "/services" },
+          { "label": "Case Studies", "href": "/case-studies" },
           { "label": "Contact", "href": "/contact" }
-        ]
-      },
-      {
-        "heading": "Verticals",
-        "links": [
-          { "label": "Auto Insurance", "href": "/verticals/auto-insurance" },
-          { "label": "Home Insurance & Services", "href": "/verticals/home-insurance" },
-          { "label": "Education", "href": "/verticals/education" },
-          { "label": "Loans & Lending", "href": "/verticals/loans" },
-          { "label": "Debt Relief", "href": "/verticals/debt-relief" },
-          { "label": "Sweepstakes", "href": "/verticals/sweepstakes" },
-          { "label": "Gaming", "href": "/verticals/gaming" },
-          { "label": "Mobile App Installs", "href": "/verticals/app-installs" }
         ]
       },
       {
@@ -151,17 +149,24 @@
         "links": [
           { "label": "Advertisers", "href": "/advertisers" },
           { "label": "Publishers", "href": "/publishers" },
-          { "label": "Quality & Compliance", "href": "/quality-compliance" },
-          { "label": "Auto Prelander Flow", "href": "/prelanders/auto-insurance" },
-          { "label": "Loans Prelander Flow", "href": "/prelanders/personal-loans" }
+          { "label": "Quality & Compliance", "href": "/quality-compliance" }
+        ]
+      },
+      {
+        "heading": "Verticals",
+        "links": [
+          { "label": "Auto Insurance", "href": "/verticals/auto-insurance" },
+          { "label": "Home Insurance", "href": "/verticals/home-insurance" },
+          { "label": "Loans & Lending", "href": "/verticals/loans" },
+          { "label": "Debt Relief", "href": "/verticals/debt-relief" },
+          { "label": "View all verticals", "href": "/verticals" }
         ]
       }
     ],
     "legalLinks": [
       { "label": "Privacy Policy", "href": "/privacy-policy" },
       { "label": "Terms & Conditions", "href": "/terms-and-conditions" },
-      { "label": "Cookie Policy", "href": "/cookie-policy" },
-      { "label": "Do Not Sell or Share My Personal Information", "href": "/privacy-policy#do-not-sell" }
+      { "label": "Cookie Policy", "href": "/cookie-policy" }
     ],
     "copyrightTemplate": "© {year} Converz Media. All rights reserved.",
     "complianceNote": "Based in Delhi NCR, India, operating across India & International Markets with CPL lead generation for US advertisers as our primary focus and CPI as a secondary service."
@@ -182,9 +187,9 @@
   "seo": {
     "defaultTitle": "ConverzMedia | US CPL Lead Generation & Performance Marketing",
     "titleTemplate": "%s | ConverzMedia",
-    "defaultDescription": "US-focused performance marketing and CPL lead generation across insurance, lending, debt relief, education, home services, and mobile app installs.",
+    "defaultDescription": "US CPL lead generation focused on Auto Insurance, Home Insurance, Loans & Lending, and Debt Relief—validated before delivery.",
     "siteUrl": "https://www.converzmedia.com",
-    "ogImage": "/media/og-default.svg",
+    "ogImage": "/media/og-default.png",
     "locale": "en_US",
     "twitterCard": "summary_large_image"
   },

@@ -1,99 +1,100 @@
 {
-  "slug": "education",
-  "order": 3,
-  "category": "Consumer",
-  "name": "Education",
-  "shortName": "Education",
-  "model": "CPL",
-  "color": "#8B5CF6",
-  "icon": "GraduationCap",
-  "cardSummary": "Prospective US students exploring online degrees, certifications, trade programs, and career training.",
-  "image": {
-    "src": "/media/vertical-education.jpg",
-    "alt": "Diverse university students walking and talking on a modern campus"
-  },
-  "seo": {
-    "title": "Education CPL Leads — US Student Demand",
-    "description": "Reach prospective US students evaluating online degrees, vocational training, and career certifications through compliant CPL lead funnels.",
-    "ogImage": "/media/og-default.svg"
-  },
-  "hero": {
-    "eyebrow": "Education • CPL",
-    "title": "Education Leads",
-    "subtitle": "Deliver program-matched CPL inquiries for online universities, trade schools, healthcare tracks, and professional certification providers across the United States.",
-    "primaryButton": {
-      "label": "Get Education Leads",
-      "href": "/advertisers?vertical=education#inquiry"
-    },
-    "secondaryButton": {
-      "label": "Advertiser Overview",
-      "href": "/advertisers"
-    }
-  },
-  "overview": {
-    "heading": "Help admissions teams reach learners genuinely researching next steps.",
-    "paragraphs": [
-      "Prospective students weigh flexibility, credential value, and start dates carefully. Overstated career or salary claims damage enrollment quality and brand reputation quickly.",
-      "We focus on honest, program-aligned hooks that capture education background, field of interest, and study format preference before routing inquiries to admissions."
-    ]
-  },
-  "leadTypes": [
-    "Online degree & graduate program inquiries",
-    "Trade, vocational & skilled-hands training leads",
-    "Healthcare & allied certification requests",
-    "Career upskilling & bootcamp prospects"
-  ],
-  "qualificationFields": [
-    "Area of study & desired credential level",
-    "Highest completed education (HS Diploma / GED / College)",
-    "Online vs. hybrid / campus ZIP eligibility",
-    "Planned enrollment start window"
-  ],
-  "trafficSources": [
-    "Facebook & Instagram Ads",
-    "Social Paid Campaigns",
-    "Permission-Based Email Marketing",
-    "Vetted Education Publisher Partnerships"
-  ],
-  "validationSteps": [
-    "Program-interest and education-level eligibility gating",
-    "Campus ZIP matching for location-bound institutions",
-    "Contact format verification and duplicate screening",
-    "Pre-launch ad copy review against misleading claims"
-  ],
-  "idealAdvertisers": [
-    "Accredited online colleges and universities",
-    "Vocational and trade training schools",
-    "Professional certification and exam-prep brands",
-    "Higher-education enrollment marketing agencies"
-  ],
-  "deliveryOptions": [
-    "Real-time API / Webhook",
-    "Admissions CRM Integration",
-    "Scheduled Batch Export"
-  ],
-  "complianceNotes": [
-    "No exaggerated job placement, salary, or grant guarantees in ads",
-    "Clear identification of inquiry submission and school matching",
-    "Suppression and opt-out respect on email-driven education traffic"
-  ],
-  "confirmNote": "TODO: Confirm supported program categories, accreditation restrictions, and compliance wording with client.",
-  "faq": [
-    {
-      "question": "Can we require a high school diploma or GED?",
-      "answer": "Yes. Prior education level is a standard prelander filter configured prior to campaign launch."
-    },
-    {
-      "question": "Do you support both national online and campus-specific campaigns?",
-      "answer": "Yes. Online programs can run nationwide or by approved state list, while campus programs filter by ZIP radius."
-    },
-    {
-      "question": "How do you avoid misleading education ad copy?",
-      "answer": "Every creative is reviewed before launch to remove exaggerated employment, income, or financial aid claims."
-    },
-    {
-      "question": "Can inquiries feed directly into our admissions CRM?",
-      "answer": "Yes. Real-time webhook/API integration maps student program selections straight into your CRM."
-    }
-  ]
+    "slug":  "education",
+    "order":  5,
+    "category":  "Consumer",
+    "name":  "Education",
+    "shortName":  "Education",
+    "model":  "CPL",
+    "color":  "#0EA5A9",
+    "icon":  "GraduationCap",
+    "cardSummary":  "Prospective US students exploring online degrees, certifications, trade programs, and career training.",
+    "image":  {
+                  "src":  "/media/vertical-education.jpg",
+                  "alt":  "Diverse university students walking and talking on a modern campus"
+              },
+    "seo":  {
+                "title":  "Education CPL Leads â€” US Student Demand",
+                "description":  "Reach prospective US students evaluating online degrees, vocational training, and career certifications through compliant CPL lead funnels.",
+                "ogImage":  "/media/og-default.svg"
+            },
+    "hero":  {
+                 "eyebrow":  "Education â€¢ CPL",
+                 "title":  "Education Leads",
+                 "subtitle":  "Deliver program-matched CPL inquiries for online universities, trade schools, healthcare tracks, and professional certification providers across the United States.",
+                 "primaryButton":  {
+                                       "label":  "Get Education Leads",
+                                       "href":  "/advertisers?vertical=education#inquiry"
+                                   },
+                 "secondaryButton":  {
+                                         "label":  "Advertiser Overview",
+                                         "href":  "/advertisers"
+                                     }
+             },
+    "overview":  {
+                     "heading":  "Help admissions teams reach learners genuinely researching next steps.",
+                     "paragraphs":  [
+                                        "Prospective students weigh flexibility, credential value, and start dates carefully. Overstated career or salary claims damage enrollment quality and brand reputation quickly.",
+                                        "We focus on honest, program-aligned hooks that capture education background, field of interest, and study format preference before routing inquiries to admissions."
+                                    ]
+                 },
+    "leadTypes":  [
+                      "Online degree \u0026 graduate program inquiries",
+                      "Trade, vocational \u0026 skilled-hands training leads",
+                      "Healthcare \u0026 allied certification requests",
+                      "Career upskilling \u0026 bootcamp prospects"
+                  ],
+    "qualificationFields":  [
+                                "Area of study \u0026 desired credential level",
+                                "Highest completed education (HS Diploma / GED / College)",
+                                "Online vs. hybrid / campus ZIP eligibility",
+                                "Planned enrollment start window"
+                            ],
+    "trafficSources":  [
+                           "Facebook \u0026 Instagram Ads",
+                           "Social Paid Campaigns",
+                           "Permission-Based Email Marketing",
+                           "Vetted Education Publisher Partnerships"
+                       ],
+    "validationSteps":  [
+                            "Program-interest and education-level eligibility gating",
+                            "Campus ZIP matching for location-bound institutions",
+                            "Contact format verification and duplicate screening",
+                            "Pre-launch ad copy review against misleading claims"
+                        ],
+    "idealAdvertisers":  [
+                             "Accredited online colleges and universities",
+                             "Vocational and trade training schools",
+                             "Professional certification and exam-prep brands",
+                             "Higher-education enrollment marketing agencies"
+                         ],
+    "deliveryOptions":  [
+                            "Real-time API / Webhook",
+                            "Admissions CRM Integration",
+                            "Scheduled Batch Export"
+                        ],
+    "complianceNotes":  [
+                            "No exaggerated job placement, salary, or grant guarantees in ads",
+                            "Clear identification of inquiry submission and school matching",
+                            "Suppression and opt-out respect on email-driven education traffic"
+                        ],
+    "confirmNote":  "TODO: Confirm supported program categories, accreditation restrictions, and compliance wording with client.",
+    "faq":  [
+                {
+                    "question":  "Can we require a high school diploma or GED?",
+                    "answer":  "Yes. Prior education level is a standard prelander filter configured prior to campaign launch."
+                },
+                {
+                    "question":  "Do you support both national online and campus-specific campaigns?",
+                    "answer":  "Yes. Online programs can run nationwide or by approved state list, while campus programs filter by ZIP radius."
+                },
+                {
+                    "question":  "How do you avoid misleading education ad copy?",
+                    "answer":  "Every creative is reviewed before launch to remove exaggerated employment, income, or financial aid claims."
+                },
+                {
+                    "question":  "Can inquiries feed directly into our admissions CRM?",
+                    "answer":  "Yes. Real-time webhook/API integration maps student program selections straight into your CRM."
+                }
+            ],
+    "tier":  "additional"
 }

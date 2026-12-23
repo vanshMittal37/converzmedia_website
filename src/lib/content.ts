@@ -4,6 +4,7 @@ import type { z } from "zod";
 import {
   aboutPageSchema,
   advertisersPageSchema,
+  caseStudiesPageSchema,
   contactPageSchema,
   homePageSchema,
   prelanderSchema,
@@ -15,6 +16,7 @@ import {
   verticalsIndexPageSchema,
   type AboutPageContent,
   type AdvertisersPageContent,
+  type CaseStudiesPageContent,
   type ContactPageContent,
   type HomePageContent,
   type PrelanderContent,
@@ -107,11 +109,19 @@ export function getContactPageContent(): ContactPageContent {
   return readAndValidateJson("pages/contact.json", contactPageSchema);
 }
 
+export function getCaseStudiesPageContent(): CaseStudiesPageContent {
+  return readAndValidateJson("pages/case-studies.json", caseStudiesPageSchema);
+}
+
 export function getAllVerticals(): VerticalContent[] {
   const files = listJsonFiles("verticals");
   return files
     .map((file) => readAndValidateJson(`verticals/${file}`, verticalSchema))
-    .sort((a, b) => a.order - b.order);
+    .sort((a, b) => {
+      const tierRank = (t?: "primary" | "additional") => (t === "primary" ? 0 : 1);
+      const diff = tierRank(a.tier) - tierRank(b.tier);
+      return diff !== 0 ? diff : a.order - b.order;
+    });
 }
 
 export function getVerticalBySlug(slug: string): VerticalContent | undefined {

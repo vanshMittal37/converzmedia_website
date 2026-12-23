@@ -1,0 +1,43 @@
+{
+  "published": false,
+  "seo": {
+    "title": "Case Studies — Converz Media",
+    "description": "Verified US CPL campaign case studies from Converz Media are currently being prepared. Reach out to discuss a tailored test campaign.",
+    "ogImage": "/media/og-default.svg"
+  },
+  "hero": {
+    "eyebrow": "Case Studies",
+    "title": "Case Studies",
+    "subtitle": "Verified US CPL campaign results are currently being prepared for publication. We publish only confirmed, client-approved outcomes—no estimates or placeholder metrics."
+  },
+  "placeholders": [
+    {
+      "vertical": "Auto Insurance",
+      "status": "Coming soon",
+      "icon": "Car"
+    },
+    {
+      "vertical": "Loans & Lending",
+      "status": "Coming soon",
+      "icon": "Landmark"
+    },
+    {
+      "vertical": "Debt Relief",
+      "status": "Coming soon",
+      "icon": "WalletCards"
+    }
+  ],
+  "caseStudies": [],
+  "finalCta": {
+    "title": "Want to plan a capped test campaign?",
+    "subtitle": "Share your target US states, lead filters, and daily cap requirements—we'll respond with a focused CPL plan.",
+    "primaryButton": {
+      "label": "Get Quality Leads",
+      "href": "/advertisers#inquiry"
+    },
+    "secondaryButton": {
+      "label": "Explore Verticals",
+      "href": "/verticals"
+    }
+  }
+}

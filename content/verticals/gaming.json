@@ -1,98 +1,99 @@
 {
-  "slug": "gaming",
-  "order": 7,
-  "category": "Apps",
-  "name": "Gaming",
-  "shortName": "Gaming",
-  "model": "CPL / CPI",
-  "color": "#6366F1",
-  "icon": "Gamepad2",
-  "cardSummary": "Player acquisition for US browser, social, and mobile games via CPL sign-ups and secondary CPI installs.",
-  "image": {
-    "src": "/media/vertical-gaming.jpg",
-    "alt": "Smiling young gamer holding an unbranded wireless controller in a bright modern setup"
-  },
-  "seo": {
-    "title": "Gaming User Acquisition — CPL & CPI",
-    "description": "Acquire US gaming players through structured CPL registrations and secondary CPI mobile install campaigns with transparent source tagging.",
-    "ogImage": "/media/og-default.svg"
-  },
-  "hero": {
-    "eyebrow": "Gaming • CPL & CPI",
-    "title": "Gaming Player Acquisition Leads & Installs",
-    "subtitle": "Support US game launches and evergreen titles with honest creative previews, CPL account registrations, and secondary CPI mobile install campaigns.",
-    "primaryButton": {
-      "label": "Get Gaming Traffic",
-      "href": "/advertisers?vertical=gaming#inquiry"
-    },
-    "secondaryButton": {
-      "label": "Explore App Installs (CPI)",
-      "href": "/verticals/app-installs"
-    }
-  },
-  "overview": {
-    "heading": "Real gameplay hooks that drive stronger player retention.",
-    "paragraphs": [
-      "Bait-and-switch game ads may spike cheap clicks, but players churn immediately after loading the title. Matching creative hooks directly to real gameplay protects Day-1 and Day-7 engagement.",
-      "Every placement carries sub-ID tagging so studios can shift spend quickly toward channels generating active, engaged US players."
-    ]
-  },
-  "leadTypes": [
-    "Browser & PC account registration leads (CPL)",
-    "Pre-registration & waitlist sign-up campaigns",
-    "Mobile iOS & Android game installs (CPI)",
-    "Post-install milestone event optimization"
-  ],
-  "qualificationFields": [
-    "Platform / OS targeting (Web, iOS, Android)",
-    "US geographic verification",
-    "Registration (CPL) or install (CPI) event hook",
-    "Source & sub-ID attribution parameters"
-  ],
-  "trafficSources": [
-    "Facebook & Instagram Ads",
-    "Social Paid Campaigns",
-    "Vetted Gaming & Creator Publishers"
-  ],
-  "validationSteps": [
-    "MMP or S2S postback event confirmation before billing",
-    "Non-incentive defaults unless explicitly approved",
-    "Click-to-install anomaly and emulator monitoring",
-    "Sub-ID source visibility for retention cohorts"
-  ],
-  "idealAdvertisers": [
-    "Mobile game studios scaling US iOS & Android titles",
-    "Browser and cross-platform social game publishers",
-    "Indie teams launching pre-registration waitlists",
-    "Gaming UA agencies seeking clean supplemental reach"
-  ],
-  "deliveryOptions": [
-    "MMP Attribution Postback",
-    "Server-to-Server (S2S) Conversion Feed",
-    "Sub-ID Quality Reporting"
-  ],
-  "complianceNotes": [
-    "Creative reviewed to avoid fake gameplay or unauthorized IP usage",
-    "Age-appropriate targeting enforced for rated game categories",
-    "Clear disclosure if any promotional reward placement is scoped"
-  ],
-  "confirmNote": "TODO: Confirm supported MMPs (e.g., AppsFlyer, Adjust, Branch) and CPL vs. CPI event definitions with client.",
-  "faq": [
-    {
-      "question": "Should our game run on CPL or CPI?",
-      "answer": "Browser and waitlist titles usually fit CPL account registrations, while mobile titles run on our secondary CPI install model."
-    },
-    {
-      "question": "Can we optimize past the initial install or sign-up?",
-      "answer": "Yes. Sharing post-install tutorial or level milestones lets us optimize toward higher-retention placements."
-    },
-    {
-      "question": "Do you allow incentivized gaming installs by default?",
-      "answer": "No. Non-incentive placements are the default unless your team explicitly approves a reward flow in writing."
-    },
-    {
-      "question": "Which ad channels work best for US gaming titles?",
-      "answer": "Paid social video creatives on Facebook and Instagram alongside curated gaming partner placements tend to deliver the strongest fit."
-    }
-  ]
+    "slug":  "gaming",
+    "order":  7,
+    "category":  "Apps",
+    "name":  "Gaming",
+    "shortName":  "Gaming",
+    "model":  "CPL / CPI",
+    "color":  "#0EA5A9",
+    "icon":  "Gamepad2",
+    "cardSummary":  "Player acquisition for US browser, social, and mobile games via CPL sign-ups and secondary CPI installs.",
+    "image":  {
+                  "src":  "/media/vertical-gaming.jpg",
+                  "alt":  "Smiling young gamer holding an unbranded wireless controller in a bright modern setup"
+              },
+    "seo":  {
+                "title":  "Gaming User Acquisition â€” CPL \u0026 CPI",
+                "description":  "Acquire US gaming players through structured CPL registrations and secondary CPI mobile install campaigns with transparent source tagging.",
+                "ogImage":  "/media/og-default.svg"
+            },
+    "hero":  {
+                 "eyebrow":  "Gaming â€¢ CPL \u0026 CPI",
+                 "title":  "Gaming Player Acquisition Leads \u0026 Installs",
+                 "subtitle":  "Support US game launches and evergreen titles with honest creative previews, CPL account registrations, and secondary CPI mobile install campaigns.",
+                 "primaryButton":  {
+                                       "label":  "Get Gaming Traffic",
+                                       "href":  "/advertisers?vertical=gaming#inquiry"
+                                   },
+                 "secondaryButton":  {
+                                         "label":  "Explore App Installs (CPI)",
+                                         "href":  "/verticals/app-installs"
+                                     }
+             },
+    "overview":  {
+                     "heading":  "Real gameplay hooks that drive stronger player retention.",
+                     "paragraphs":  [
+                                        "Bait-and-switch game ads may spike cheap clicks, but players churn immediately after loading the title. Matching creative hooks directly to real gameplay protects Day-1 and Day-7 engagement.",
+                                        "Every placement carries sub-ID tagging so studios can shift spend quickly toward channels generating active, engaged US players."
+                                    ]
+                 },
+    "leadTypes":  [
+                      "Browser \u0026 PC account registration leads (CPL)",
+                      "Pre-registration \u0026 waitlist sign-up campaigns",
+                      "Mobile iOS \u0026 Android game installs (CPI)",
+                      "Post-install milestone event optimization"
+                  ],
+    "qualificationFields":  [
+                                "Platform / OS targeting (Web, iOS, Android)",
+                                "US geographic verification",
+                                "Registration (CPL) or install (CPI) event hook",
+                                "Source \u0026 sub-ID attribution parameters"
+                            ],
+    "trafficSources":  [
+                           "Facebook \u0026 Instagram Ads",
+                           "Social Paid Campaigns",
+                           "Vetted Gaming \u0026 Creator Publishers"
+                       ],
+    "validationSteps":  [
+                            "MMP or S2S postback event confirmation before billing",
+                            "Non-incentive defaults unless explicitly approved",
+                            "Click-to-install anomaly and emulator monitoring",
+                            "Sub-ID source visibility for retention cohorts"
+                        ],
+    "idealAdvertisers":  [
+                             "Mobile game studios scaling US iOS \u0026 Android titles",
+                             "Browser and cross-platform social game publishers",
+                             "Indie teams launching pre-registration waitlists",
+                             "Gaming UA agencies seeking clean supplemental reach"
+                         ],
+    "deliveryOptions":  [
+                            "MMP Attribution Postback",
+                            "Server-to-Server (S2S) Conversion Feed",
+                            "Sub-ID Quality Reporting"
+                        ],
+    "complianceNotes":  [
+                            "Creative reviewed to avoid fake gameplay or unauthorized IP usage",
+                            "Age-appropriate targeting enforced for rated game categories",
+                            "Clear disclosure if any promotional reward placement is scoped"
+                        ],
+    "confirmNote":  "TODO: Confirm supported MMPs (e.g., AppsFlyer, Adjust, Branch) and CPL vs. CPI event definitions with client.",
+    "faq":  [
+                {
+                    "question":  "Should our game run on CPL or CPI?",
+                    "answer":  "Browser and waitlist titles usually fit CPL account registrations, while mobile titles run on our secondary CPI install model."
+                },
+                {
+                    "question":  "Can we optimize past the initial install or sign-up?",
+                    "answer":  "Yes. Sharing post-install tutorial or level milestones lets us optimize toward higher-retention placements."
+                },
+                {
+                    "question":  "Do you allow incentivized gaming installs by default?",
+                    "answer":  "No. Non-incentive placements are the default unless your team explicitly approves a reward flow in writing."
+                },
+                {
+                    "question":  "Which ad channels work best for US gaming titles?",
+                    "answer":  "Paid social video creatives on Facebook and Instagram alongside curated gaming partner placements tend to deliver the strongest fit."
+                }
+            ],
+    "tier":  "additional"
 }

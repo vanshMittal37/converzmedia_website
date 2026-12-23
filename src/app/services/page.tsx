@@ -84,7 +84,7 @@ export default function ServicesPage() {
       />
 
       {/* 1. FULL-BLEED PHOTO HERO: Teal -> Emerald overlay + RevealText + Breadcrumb + Floating Glass Chips */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
           src="/media/brand-media-buying.jpg"
           alt="Teal and emerald glass prisms representing ConverzMedia services"
@@ -97,7 +97,7 @@ export default function ServicesPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(13,148,136,0.78) 52%, rgba(16,185,129,0.62) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(10,126,130,0.78) 52%, rgba(14,165,169,0.62) 100%)",
           }}
         />
         <GradientBlobs />
@@ -116,7 +116,7 @@ export default function ServicesPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-[#0EA5A9]" aria-hidden="true" />
                 {page.hero.eyebrow}
               </span>
 
@@ -125,7 +125,7 @@ export default function ServicesPage() {
                 text={page.hero.title}
                 highlightPhrase="Around Results"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="bg-gradient-to-r from-[#5EEAD4] via-[#FFFFFF] to-[#6EE7B7] bg-clip-text text-transparent"
+                highlightClassName=" text-[#67E8F9]"
               />
 
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -199,14 +199,14 @@ export default function ServicesPage() {
             <Badge className="theme-gradient-bg mb-4 border-0 text-white">
               {page.cplSection.badge}
             </Badge>
-            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1B3F] sm:text-4xl">
+            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
               {page.cplSection.title}
             </h2>
             <p className="mt-4 text-base leading-7 text-[#475569] sm:text-lg">
               {page.cplSection.description}
             </p>
             <div className="theme-soft-bg mt-6 rounded-2xl border p-6">
-              <h3 className="font-heading text-base font-bold text-[#0B1B3F]">
+              <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
                 {page.cplSection.pricingTitle}
               </h3>
               <p className="mt-1.5 text-sm leading-6 text-[#334155]">
@@ -235,7 +235,7 @@ export default function ServicesPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(13,148,136,0.1) 0%, rgba(11,27,63,0.78) 100%)",
+                    "linear-gradient(180deg, rgba(10,126,130,0.1) 0%, rgba(6,20,46,0.78) 100%)",
                 }}
               />
               <div className="absolute bottom-5 left-5 right-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -254,7 +254,7 @@ export default function ServicesPage() {
 
         {/* 2. Lead Types: E12 skew-in + H4 + custom micro-icons */}
         <div className="mt-14">
-          <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
+          <h3 className="font-heading text-xl font-bold text-[#0B1F3A]">
             {page.cplSection.leadTypesTitle}
           </h3>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
@@ -266,12 +266,12 @@ export default function ServicesPage() {
                 direction={idx % 2 === 0 ? "left" : "right"}
                 stagger={0.12}
               >
-                <TileHoverCard hover="H4" accentColor="#0D9488" className="h-full rounded-2xl">
-                  <div className="flex h-full flex-col rounded-2xl border border-[#CCFBF1] bg-[#F0FDFA]/55 p-6">
+                <TileHoverCard hover="H4" accentColor="#0A7E82" className="h-full rounded-2xl">
+                  <div className="flex h-full flex-col rounded-2xl border border-[#CCFBF1] bg-[#ECFEFF]/55 p-6">
                     <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
                       <LeadTypeMicroIcon index={idx} />
                     </div>
-                    <h4 className="font-heading text-lg font-bold text-[#0B1B3F]">{lt.title}</h4>
+                    <h4 className="font-heading text-lg font-bold text-[#0B1F3A]">{lt.title}</h4>
                     <p className="mt-1.5 text-sm leading-6 text-[#475569]">{lt.description}</p>
                   </div>
                 </TileHoverCard>
@@ -282,7 +282,7 @@ export default function ServicesPage() {
 
         {/* 3. Delivery Methods: E5 + flowing data packets -> CRM */}
         <div className="mt-14">
-          <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
+          <h3 className="font-heading text-xl font-bold text-[#0B1F3A]">
             {page.cplSection.deliveryTitle}
           </h3>
           <div className="mt-5">
@@ -297,7 +297,7 @@ export default function ServicesPage() {
       </Section>
 
       {/* 4. DARK NAVY/TEAL BAND: Traffic Solutions reusing the 4 unique Home channel components */}
-      <section id={page.trafficSolutions.id} className="relative scroll-mt-32 overflow-hidden bg-[#0B1B3F] py-20 text-white">
+      <section id={page.trafficSolutions.id} className="relative scroll-mt-32 overflow-hidden bg-[#0B1F3A] py-20 text-white">
         <GradientBlobs className="opacity-65" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -313,7 +313,7 @@ export default function ServicesPage() {
               const span = idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
               const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
               const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
-              const accents = ["#1D5BFF", "#7C3AED", "#06B6D4", "#38BDF8"];
+              const accents = ["#0EA5A9", "#1B3A63", "#06B6D4", "#38BDF8"];
               const iconNode =
                 idx === 0 ? (
                   <MetaSocialBurstIcon />
@@ -339,7 +339,7 @@ export default function ServicesPage() {
                     className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                     style={{
                       background:
-                        "linear-gradient(135deg, rgba(11,27,63,0.9) 0%, rgba(13,148,136,0.75) 100%)",
+                        "linear-gradient(135deg, rgba(6,20,46,0.9) 0%, rgba(10,126,130,0.75) 100%)",
                     }}
                   />
                   <div className="relative z-10 flex h-14 w-fit items-center justify-center rounded-2xl border border-white/25 bg-white/15 px-3 text-white backdrop-blur-md">
@@ -358,7 +358,7 @@ export default function ServicesPage() {
                           <Link
                             key={slug}
                             href={`/verticals/${v.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#0B1B3F] transition-transform hover:-translate-y-0.5"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#0B1F3A] transition-transform hover:-translate-y-0.5"
                           >
                             <span
                               className="h-2 w-2 rounded-full"
@@ -384,7 +384,7 @@ export default function ServicesPage() {
                 >
                   <TileHoverCard
                     hover={hovers[idx] ?? "H4"}
-                    accentColor={accents[idx] ?? "#0D9488"}
+                    accentColor={accents[idx] ?? "#0A7E82"}
                     className="h-full rounded-3xl shadow-xl"
                   >
                     {idx === 0 ? <BlueCursorRipple className="rounded-3xl">{cardInner}</BlueCursorRipple> : cardInner}
@@ -418,7 +418,7 @@ export default function ServicesPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(13,148,136,0.12) 0%, rgba(11,27,63,0.7) 100%)",
+                    "linear-gradient(180deg, rgba(10,126,130,0.12) 0%, rgba(6,20,46,0.7) 100%)",
                 }}
               />
             </div>
@@ -433,12 +433,12 @@ export default function ServicesPage() {
                 stagger={0.1}
                 className={idx === 4 ? "sm:col-span-2" : ""}
               >
-                <TileHoverCard hover="H1" accentColor="#0D9488" className="h-full rounded-2xl">
+                <TileHoverCard hover="H1" accentColor="#0A7E82" className="h-full rounded-2xl">
                   <div className="flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
                     <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
                       <MediaBuyingMicroIcon index={idx} />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">{item.title}</h3>
+                    <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">{item.title}</h3>
                     <p className="mt-1.5 text-sm leading-6 text-[#475569]">{item.description}</p>
                   </div>
                 </TileHoverCard>
@@ -484,7 +484,7 @@ export default function ServicesPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(6,182,212,0.75) 0%, rgba(11,27,63,0.72) 100%)",
+                    "linear-gradient(135deg, rgba(6,182,212,0.75) 0%, rgba(6,20,46,0.72) 100%)",
                 }}
               />
               <div className="relative z-10 flex h-full flex-col justify-between p-7 text-white">
@@ -509,7 +509,7 @@ export default function ServicesPage() {
                         <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#06B6D4]/15 text-[#0E7490]">
                           <CpiFeatureMicroIcon index={idx} />
                         </div>
-                        <h3 className="font-heading text-base font-bold text-[#0B1B3F]">{f.title}</h3>
+                        <h3 className="font-heading text-base font-bold text-[#0B1F3A]">{f.title}</h3>
                         <p className="mt-1.5 text-sm leading-6 text-[#475569]">{f.description}</p>
                       </div>
                     </TileHoverCard>
@@ -552,7 +552,7 @@ export default function ServicesPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(13,148,136,0.82) 55%, rgba(16,185,129,0.75) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(10,126,130,0.82) 55%, rgba(14,165,169,0.75) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

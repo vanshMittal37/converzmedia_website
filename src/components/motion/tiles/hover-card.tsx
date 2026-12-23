@@ -33,7 +33,7 @@ export interface TileHoverCardProps {
 
 export function TileHoverCard({
   hover = "H4",
-  accentColor = "#1D5BFF",
+  accentColor = "#0EA5A9",
   backContent,
   className,
   innerClassName,
@@ -126,7 +126,7 @@ export function TileHoverCard({
           <div
             className="absolute inset-0 flex items-center justify-center rounded-3xl p-6 text-center text-white [backface-visibility:hidden] [transform:rotateY(180deg)]"
             style={{
-              background: `linear-gradient(135deg, #0B1B3F 0%, ${accentColor} 100%)`,
+              background: `linear-gradient(135deg, #0B1F3A 0%, ${accentColor} 100%)`,
             }}
           >
             {backContent}
@@ -171,7 +171,7 @@ export function TileHoverCard({
           aria-hidden="true"
           className="tile-rotating-border-bg pointer-events-none absolute inset-0 rounded-[inherit]"
           style={{
-            background: `conic-gradient(from var(--tile-angle, 0deg), ${accentColor}, #38BDF8, #7C3AED, ${accentColor})`,
+            background: `conic-gradient(from var(--tile-angle, 0deg), ${accentColor}, #38BDF8, #1B3A63, ${accentColor})`,
           }}
         />
       )}

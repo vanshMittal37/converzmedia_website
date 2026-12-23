@@ -30,7 +30,7 @@ export default function VerticalsIndexPage() {
   return (
     <PageTheme theme={page.theme ?? "verticals"}>
       {/* Full-Bleed Hero */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-24 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-24 sm:pt-20">
         <ParallaxImage
           src="/media/brand-home-hero.jpg"
           alt="Converz Media office representing eight US performance marketing verticals"
@@ -43,7 +43,7 @@ export default function VerticalsIndexPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.94) 0%, rgba(37,99,235,0.78) 52%, rgba(6,182,212,0.68) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.94) 0%, rgba(14,165,169,0.78) 52%, rgba(6,182,212,0.68) 100%)",
           }}
         />
         <GradientBlobs />
@@ -70,7 +70,7 @@ export default function VerticalsIndexPage() {
                 text={page.hero.title}
                 highlightPhrase="One disciplined"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.08]"
-                highlightClassName="bg-gradient-to-r from-[#38BDF8] via-[#FFFFFF] to-[#67E8F9] bg-clip-text text-transparent"
+                highlightClassName=" text-[#67E8F9]"
               />
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg">
                 {page.hero.subtitle}

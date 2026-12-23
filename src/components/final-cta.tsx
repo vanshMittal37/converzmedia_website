@@ -18,13 +18,13 @@ export function FinalCta({
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <FadeUp>
-          <div className="relative overflow-hidden rounded-3xl bg-[#0B1B3F] px-6 py-14 text-center sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0B1F3A] px-6 py-14 text-center sm:px-12 sm:py-16">
             <div
               className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#38BDF8]/20 blur-3xl"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#2563EB]/25 blur-3xl"
+              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#0A7E82]/25 blur-3xl"
               aria-hidden="true"
             />
             <div className="relative mx-auto max-w-2xl">

@@ -1,100 +1,101 @@
 {
-  "slug": "home-insurance",
-  "order": 2,
-  "category": "Insurance",
-  "name": "Home Insurance & Home Services",
-  "shortName": "Home",
-  "model": "CPL",
-  "color": "#10B981",
-  "icon": "Home",
-  "cardSummary": "US homeowner demand for property coverage, roofing, solar, HVAC, windows, and remodeling quotes.",
-  "image": {
-    "src": "/media/vertical-home-insurance.jpg",
-    "alt": "Happy family standing in front of a modern white suburban house"
-  },
-  "seo": {
-    "title": "Home Insurance & Home Services CPL Leads",
-    "description": "Reach US homeowners requesting property insurance quotes and roofing, HVAC, solar, or remodeling estimates via ZIP-filtered CPL campaigns.",
-    "ogImage": "/media/og-default.svg"
-  },
-  "hero": {
-    "eyebrow": "Home Insurance & Home Services • CPL",
-    "title": "Home Insurance & Home Services Leads",
-    "subtitle": "Generate verified homeowner inquiries across property insurance, roofing, solar, HVAC, windows, and residential remodeling—matched strictly to your active service ZIP codes.",
-    "primaryButton": {
-      "label": "Get Home Leads",
-      "href": "/advertisers?vertical=home-insurance#inquiry"
-    },
-    "secondaryButton": {
-      "label": "Review Quality Controls",
-      "href": "/quality-compliance"
-    }
-  },
-  "overview": {
-    "heading": "Owner-verified local demand built for regional crews and agencies.",
-    "paragraphs": [
-      "Homeowners make high-value decisions and expect fast, accurate estimates. Calling renters or homes outside your service radius drains estimator calendars and inflates cost per appointment.",
-      "Our homeowner funnels confirm property ownership, service category, and target ZIP code upfront so leads arrive ready for scheduling."
-    ]
-  },
-  "leadTypes": [
-    "Homeowners insurance quote requests",
-    "Residential roofing, solar & HVAC inquiries",
-    "Windows, siding & remodeling estimates",
-    "Home warranty & bundle quote leads"
-  ],
-  "qualificationFields": [
-    "Homeowner vs. renter confirmation",
-    "Property ZIP code & service territory match",
-    "Single-family, condo, or multi-unit property type",
-    "Project scope or policy renewal timeframe"
-  ],
-  "trafficSources": [
-    "Facebook & Instagram Ads",
-    "Social Paid Campaigns",
-    "Permission-Based Email Marketing",
-    "Local-Focused Publisher Partnerships"
-  ],
-  "validationSteps": [
-    "ZIP-code radius filtering matched to regional crew coverage",
-    "Homeowner ownership verification step captured on prelander",
-    "Phone/email syntax screening and repeat-submission deduplication",
-    "US IP alignment and sub-ID attribution tracking"
-  ],
-  "idealAdvertisers": [
-    "Homeowners insurance agencies and carriers",
-    "Roofing, HVAC, solar, and window contractors",
-    "Regional remodeling and home-improvement brands",
-    "Multi-location residential service networks"
-  ],
-  "deliveryOptions": [
-    "Real-time API / Webhook",
-    "Ping-Post Routing",
-    "CRM Direct Integration",
-    "Email Intake Alerts"
-  ],
-  "complianceNotes": [
-    "TCPA-conscious consent language displayed clearly for service/insurance callbacks",
-    "Strict distinction between estimate requests and guaranteed contractor pricing",
-    "Local territory caps aligned with estimator availability"
-  ],
-  "confirmNote": "TODO: Confirm supported home service sub-verticals, homeowner filters, and TCPA consent wording with client.",
-  "faq": [
-    {
-      "question": "Can we exclude renters completely from our campaign?",
-      "answer": "Yes. Property ownership is captured directly inside the qualification flow and filtered before leads are delivered."
-    },
-    {
-      "question": "Do you support ZIP-code radius targeting for local contractors?",
-      "answer": "Yes. Campaigns can target specific states, metros, or exact ZIP allowlists matching your dispatch area."
-    },
-    {
-      "question": "Which home services trades work best on CPL?",
-      "answer": "Common programs include home insurance, roofing, solar, HVAC replacement, windows, bath/kitchen remodeling, and home warranty quotes."
-    },
-    {
-      "question": "Can leads pause automatically outside call center hours?",
-      "answer": "Yes. Dayparting and daily cap pacing can be configured during onboarding to keep response speed high."
-    }
-  ]
+    "slug":  "home-insurance",
+    "order":  2,
+    "category":  "Insurance",
+    "name":  "Home Insurance",
+    "shortName":  "Home",
+    "model":  "CPL",
+    "color":  "#0EA5A9",
+    "icon":  "Home",
+    "cardSummary":  "US homeowner demand for property coverage, roofing, solar, HVAC, windows, and remodeling quotes.",
+    "image":  {
+                  "src":  "/media/vertical-home-insurance.jpg",
+                  "alt":  "Happy family standing in front of a modern white suburban house"
+              },
+    "seo":  {
+                "title":  "Home Insurance CPL Leads — US Homeowners",
+                "description":  "Reach US homeowners requesting property insurance quotes and roofing, HVAC, solar, or remodeling estimates via ZIP-filtered CPL campaigns.",
+                "ogImage":  "/media/og-default.svg"
+            },
+    "hero":  {
+                 "eyebrow":  "Home Insurance • CPL",
+                 "title":  "Home Insurance Leads",
+                 "subtitle":  "Generate verified homeowner inquiries across property insurance, roofing, solar, HVAC, windows, and residential remodelingâ€”matched strictly to your active service ZIP codes.",
+                 "primaryButton":  {
+                                       "label":  "Get Home Leads",
+                                       "href":  "/advertisers?vertical=home-insurance#inquiry"
+                                   },
+                 "secondaryButton":  {
+                                         "label":  "Review Quality Controls",
+                                         "href":  "/quality-compliance"
+                                     }
+             },
+    "overview":  {
+                     "heading":  "Owner-verified local demand built for regional crews and agencies.",
+                     "paragraphs":  [
+                                        "Homeowners make high-value decisions and expect fast, accurate estimates. Calling renters or homes outside your service radius drains estimator calendars and inflates cost per appointment.",
+                                        "Our homeowner funnels confirm property ownership, service category, and target ZIP code upfront so leads arrive ready for scheduling."
+                                    ]
+                 },
+    "leadTypes":  [
+                      "Homeowners insurance quote requests",
+                      "Residential roofing, solar \u0026 HVAC inquiries",
+                      "Windows, siding \u0026 remodeling estimates",
+                      "Home warranty \u0026 bundle quote leads"
+                  ],
+    "qualificationFields":  [
+                                "Homeowner vs. renter confirmation",
+                                "Property ZIP code \u0026 service territory match",
+                                "Single-family, condo, or multi-unit property type",
+                                "Project scope or policy renewal timeframe"
+                            ],
+    "trafficSources":  [
+                           "Facebook \u0026 Instagram Ads",
+                           "Social Paid Campaigns",
+                           "Permission-Based Email Marketing",
+                           "Local-Focused Publisher Partnerships"
+                       ],
+    "validationSteps":  [
+                            "ZIP-code radius filtering matched to regional crew coverage",
+                            "Homeowner ownership verification step captured on prelander",
+                            "Phone/email syntax screening and repeat-submission deduplication",
+                            "US IP alignment and sub-ID attribution tracking"
+                        ],
+    "idealAdvertisers":  [
+                             "Homeowners insurance agencies and carriers",
+                             "Roofing, HVAC, solar, and window contractors",
+                             "Regional remodeling and home-improvement brands",
+                             "Multi-location residential service networks"
+                         ],
+    "deliveryOptions":  [
+                            "Real-time API / Webhook",
+                            "Ping-Post Routing",
+                            "CRM Direct Integration",
+                            "Email Intake Alerts"
+                        ],
+    "complianceNotes":  [
+                            "TCPA-conscious consent language displayed clearly for service/insurance callbacks",
+                            "Strict distinction between estimate requests and guaranteed contractor pricing",
+                            "Local territory caps aligned with estimator availability"
+                        ],
+    "confirmNote":  "TODO: Confirm supported home service sub-verticals, homeowner filters, and TCPA consent wording with client.",
+    "faq":  [
+                {
+                    "question":  "Can we exclude renters completely from our campaign?",
+                    "answer":  "Yes. Property ownership is captured directly inside the qualification flow and filtered before leads are delivered."
+                },
+                {
+                    "question":  "Do you support ZIP-code radius targeting for local contractors?",
+                    "answer":  "Yes. Campaigns can target specific states, metros, or exact ZIP allowlists matching your dispatch area."
+                },
+                {
+                    "question":  "Which home services trades work best on CPL?",
+                    "answer":  "Common programs include home insurance, roofing, solar, HVAC replacement, windows, bath/kitchen remodeling, and home warranty quotes."
+                },
+                {
+                    "question":  "Can leads pause automatically outside call center hours?",
+                    "answer":  "Yes. Dayparting and daily cap pacing can be configured during onboarding to keep response speed high."
+                }
+            ],
+    "tier":  "primary"
 }

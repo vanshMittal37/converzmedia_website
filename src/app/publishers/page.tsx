@@ -47,7 +47,7 @@ export default function PublishersPage() {
   return (
     <PageTheme theme={page.theme ?? "publishers"}>
       {/* 1. FULL-BLEED PHOTO HERO: Purple -> Magenta overlay */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
           src="/media/brand-publishers.jpg"
           alt="Performance media buyer studio desk with purple and magenta lighting"
@@ -60,7 +60,7 @@ export default function PublishersPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(147,51,234,0.78) 52%, rgba(219,39,119,0.68) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.78) 52%, rgba(14,165,169,0.68) 100%)",
           }}
         />
         <GradientBlobs />
@@ -79,7 +79,7 @@ export default function PublishersPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#F472B6]" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-[#06B6D4]" aria-hidden="true" />
                 {page.hero.eyebrow}
               </span>
 
@@ -88,7 +88,7 @@ export default function PublishersPage() {
                 text={page.hero.title}
                 highlightPhrase="Direct CPL & CPI Offers"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="bg-gradient-to-r from-[#E9D5FF] via-[#FFFFFF] to-[#FBCFE8] bg-clip-text text-transparent"
+                highlightClassName="bg-gradient-to-r from-[#CFFAFE] via-[#FFFFFF] to-[#A5F3FC] text-[#67E8F9]"
               />
 
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -118,11 +118,11 @@ export default function PublishersPage() {
                   variant="E9"
                   index={idx}
                   stagger={0.14}
-                  accentColor="#F472B6"
+                  accentColor="#06B6D4"
                   className={idx === 1 ? "sm:ml-6" : ""}
                 >
                   <div className="flex items-center gap-3.5 rounded-[22px] border border-white/25 bg-white/12 px-5 py-3.5 text-white shadow-lg backdrop-blur-md">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#9333EA] to-[#DB2777] text-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5A9] to-[#1B3A63] text-white">
                       <PublisherStripIcon index={idx} />
                     </span>
                     <div>
@@ -158,12 +158,12 @@ export default function PublishersPage() {
                 stagger={0.12}
                 className={span}
               >
-                <TileHoverCard hover="H10" accentColor="#9333EA" className="h-full rounded-3xl">
-                  <div className="flex h-full flex-col rounded-3xl border border-[#F3E8FF] bg-[#FAF5FF]/65 p-7 shadow-sm transition-shadow hover:shadow-[0_18px_38px_-16px_rgba(147,51,234,0.28)]">
+                <TileHoverCard hover="H10" accentColor="#0EA5A9" className="h-full rounded-3xl">
+                  <div className="flex h-full flex-col rounded-3xl border border-[#CCFBF1] bg-[#ECFEFF]/65 p-7 shadow-sm transition-shadow hover:shadow-[0_18px_38px_-16px_rgba(27,58,99,0.28)]">
                     <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
                       <PublisherBenefitIcon index={idx} />
                     </div>
-                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
+                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1F3A]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
@@ -176,7 +176,7 @@ export default function PublishersPage() {
       </Section>
 
       {/* 3. DARK NAVY BAND: Split Photo + Accepted / Not Accepted */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white">
         <GradientBlobs className="opacity-70" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -201,7 +201,7 @@ export default function PublishersPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(147,51,234,0.3) 0%, rgba(11,27,63,0.88) 100%)",
+                    "linear-gradient(180deg, rgba(27,58,99,0.3) 0%, rgba(6,20,46,0.88) 100%)",
                 }}
               />
               <div className="absolute bottom-6 left-6 right-6 text-white">
@@ -213,14 +213,14 @@ export default function PublishersPage() {
             </div>
 
             <div className="grid gap-5 lg:col-span-7">
-              <div className="rounded-2xl border border-[#10B981]/35 bg-white/10 p-7 backdrop-blur-md">
+              <div className="rounded-2xl border border-[#0EA5A9]/35 bg-white/10 p-7 backdrop-blur-md">
                 <h3 className="font-heading text-lg font-bold text-white">
                   {page.approvedTraffic.allowedTitle}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
                   {page.approvedTraffic.allowed.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-100">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#34D399]" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0EA5A9]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -270,7 +270,7 @@ export default function PublishersPage() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(11,27,63,0.9) 0%, rgba(147,51,234,0.78) 55%, rgba(219,39,119,0.72) 100%)",
+              "linear-gradient(135deg, rgba(6,20,46,0.9) 0%, rgba(27,58,99,0.78) 55%, rgba(14,165,169,0.72) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -320,7 +320,7 @@ export default function PublishersPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(147,51,234,0.82) 55%, rgba(219,39,119,0.75) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.82) 55%, rgba(14,165,169,0.75) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

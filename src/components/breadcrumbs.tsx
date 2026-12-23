@@ -20,13 +20,13 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               <li key={item.path} className="inline-flex items-center gap-1.5">
                 {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />}
                 {isLast ? (
-                  <span className="font-medium text-[#0B1B3F]" aria-current="page">
+                  <span className="font-medium text-[#0B1F3A]" aria-current="page">
                     {item.name}
                   </span>
                 ) : (
                   <Link
                     href={item.path}
-                    className="transition-colors hover:text-[#2563EB]"
+                    className="transition-colors hover:text-[#0A7E82]"
                   >
                     {item.name}
                   </Link>

@@ -30,8 +30,8 @@ export function DrawLine({
       >
         <defs>
           <linearGradient id="dl-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--theme-from, #2563EB)" />
-            <stop offset="50%" stopColor="var(--theme-via, #7C3AED)" />
+            <stop offset="0%" stopColor="var(--theme-from, #0A7E82)" />
+            <stop offset="50%" stopColor="var(--theme-via, #1B3A63)" />
             <stop offset="100%" stopColor="var(--theme-to, #06B6D4)" />
           </linearGradient>
         </defs>

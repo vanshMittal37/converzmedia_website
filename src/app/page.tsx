@@ -87,7 +87,7 @@ export default function HomePage() {
   return (
     <PageTheme theme={page.theme ?? "home"}>
       {/* 1. FULL-SCREEN HERO: ParallaxImage + diagonal theme overlay + GradientBlobs + RevealText + 2 MagneticButtons + FloatingGlassCards + scroll-down indicator */}
-      <section className="relative flex min-h-[calc(100svh-76px)] items-center overflow-hidden bg-[#0B1B3F] py-16 sm:py-20">
+      <section className="relative flex min-h-[calc(100svh-76px)] items-center overflow-hidden bg-[#0B1F3A] py-16 sm:py-20">
         <ParallaxImage
           src={page.hero.backgroundImage ?? "/media/brand-home-hero.jpg"}
           alt="Modern marketing team reviewing US CPL analytics on screens"
@@ -102,7 +102,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(37,99,235,0.74) 45%, rgba(124,58,237,0.64) 72%, rgba(6,182,212,0.58) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(14,165,169,0.74) 45%, rgba(27,58,99,0.64) 72%, rgba(6,182,212,0.58) 100%)",
           }}
         />
         <GradientBlobs />
@@ -121,7 +121,7 @@ export default function HomePage() {
                 text={page.hero.title}
                 highlightPhrase="Real, Verified Customers"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
-                highlightClassName="bg-gradient-to-r from-[#38BDF8] via-[#FFFFFF] to-[#67E8F9] bg-clip-text text-transparent"
+                highlightClassName=" text-[#67E8F9]"
               />
 
               <p className="mt-6 max-w-xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -154,7 +154,7 @@ export default function HomePage() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(11,27,63,0.12) 0%, rgba(11,27,63,0.6) 100%)",
+                        "linear-gradient(180deg, rgba(6,20,46,0.12) 0%, rgba(6,20,46,0.6) 100%)",
                     }}
                   />
                 </div>
@@ -217,10 +217,10 @@ export default function HomePage() {
             <TileEntrance variant="E4" className="lg:col-span-8">
               <TileHoverCard
                 hover="H5"
-                accentColor="#1D5BFF"
-                className="h-full rounded-3xl shadow-[0_24px_60px_-22px_rgba(37,99,235,0.32)]"
+                accentColor="#0EA5A9"
+                className="h-full rounded-3xl shadow-[0_24px_60px_-22px_rgba(14,165,169,0.32)]"
               >
-                <div className="relative h-full overflow-hidden rounded-3xl border border-[#BFDBFE] bg-[#0B1B3F]">
+                <div className="relative h-full overflow-hidden rounded-3xl border border-[#CCFBF1] bg-[#0B1F3A]">
                   <Image
                     src="/media/brand-meeting.jpg"
                     alt="US CPL Lead Generation platform"
@@ -232,12 +232,12 @@ export default function HomePage() {
                     className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                     style={{
                       background:
-                        "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(29,91,255,0.78) 60%, rgba(124,58,237,0.62) 100%)",
+                        "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(14,165,169,0.78) 60%, rgba(27,58,99,0.62) 100%)",
                     }}
                   />
                   <div className="relative z-10 p-8 sm:p-10">
                     <div className="mb-4 flex items-center justify-between gap-4">
-                      <Badge className="border-0 bg-[#F59E0B] text-[#0B1B3F]">
+                      <Badge className="border-0 bg-[#0A7E82] text-[#0B1F3A]">
                         {page.services.primary.badge}
                       </Badge>
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 text-[#38BDF8] backdrop-blur-md">
@@ -295,7 +295,7 @@ export default function HomePage() {
                       className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                       style={{
                         background:
-                          "linear-gradient(135deg, rgba(6,182,212,0.72) 0%, rgba(11,27,63,0.62) 100%)",
+                          "linear-gradient(135deg, rgba(6,182,212,0.72) 0%, rgba(6,20,46,0.62) 100%)",
                       }}
                     />
                     <Badge variant="cyan" className="absolute left-5 top-5 border-white/30 bg-white/95 text-[#0E7490]">
@@ -306,7 +306,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-7">
-                    <h3 className="font-heading text-2xl font-extrabold text-[#0B1B3F]">
+                    <h3 className="font-heading text-2xl font-extrabold text-[#0B1F3A]">
                       {page.services.secondary.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-6 text-[#475569]">
@@ -356,17 +356,17 @@ export default function HomePage() {
                     ? "md:col-span-5 min-h-[250px]"
                     : "md:col-span-7 min-h-[250px]";
             const overlays = [
-              "linear-gradient(135deg, rgba(29,91,255,0.84) 0%, rgba(11,27,63,0.82) 100%)",
-              "linear-gradient(135deg, rgba(124,58,237,0.84) 0%, rgba(11,27,63,0.82) 100%)",
-              "linear-gradient(135deg, rgba(6,182,212,0.82) 0%, rgba(11,27,63,0.84) 100%)",
-              "linear-gradient(135deg, rgba(11,27,63,0.88) 0%, rgba(29,91,255,0.78) 100%)",
+              "linear-gradient(135deg, rgba(14,165,169,0.84) 0%, rgba(6,20,46,0.82) 100%)",
+              "linear-gradient(135deg, rgba(27,58,99,0.84) 0%, rgba(6,20,46,0.82) 100%)",
+              "linear-gradient(135deg, rgba(6,182,212,0.82) 0%, rgba(6,20,46,0.84) 100%)",
+              "linear-gradient(135deg, rgba(6,20,46,0.88) 0%, rgba(14,165,169,0.78) 100%)",
             ];
             const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
             const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
-            const accents = ["#1D5BFF", "#7C3AED", "#06B6D4", "#38BDF8"];
+            const accents = ["#0EA5A9", "#1B3A63", "#06B6D4", "#38BDF8"];
             const entrance = entrances[idx] ?? "E1";
             const hover = hovers[idx] ?? "H4";
-            const accent = accents[idx] ?? "#1D5BFF";
+            const accent = accents[idx] ?? "#0EA5A9";
 
             const iconNode =
               idx === 0 ? (
@@ -420,10 +420,10 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 5. VERTICALS: E6 diagonal cascade + H3 rotating gradient border + custom vertical micro-icons */}
-      <section className="overflow-hidden bg-white py-20">
-        <div className="mx-auto mb-10 max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      {/* 5. VERTICALS: Primary 4 (2x2 large image cards w/ lead types + CTA) + Additional 4 compact row */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow={page.verticalsSection.eyebrow}
               title={page.verticalsSection.title}
@@ -434,55 +434,104 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
           </div>
-        </div>
 
-        <HorizontalScroll className="px-4 sm:px-6 lg:px-8">
-          {verticals.map((v, idx) => {
-            const img = VERTICAL_BACKDROPS[v.slug] ?? "/media/brand-home-hero.jpg";
-            return (
-              <TileEntrance key={v.slug} variant="E6" index={idx} stagger={0.09} className="shrink-0 snap-start">
-                <TileHoverCard hover="H3" accentColor={v.color} className="rounded-3xl shadow-xl">
-                  <Link
-                    href={`/verticals/${v.slug}`}
-                    className="group relative flex h-[400px] w-[276px] flex-col justify-between overflow-hidden rounded-[22px] p-6 sm:w-[306px]"
-                  >
-                    <Image
-                      src={img}
-                      alt={v.name}
-                      fill
-                      sizes="320px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-108"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0"
-                      style={{
-                        background: `linear-gradient(180deg, ${hexToRgba(v.color, 0.35)} 0%, ${hexToRgba(v.color, 0.85)} 65%, rgba(11,27,63,0.95) 100%)`,
-                      }}
-                    />
-                    <div className="relative z-10 flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
+          {/* Primary Verticals — 2x2 Large Image Cards */}
+          <div className="grid gap-6 md:grid-cols-2">
+            {verticals
+              .filter((v) => v.tier === "primary")
+              .map((v, idx) => {
+                const img = VERTICAL_BACKDROPS[v.slug] ?? "/media/brand-home-hero.jpg";
+                return (
+                  <TileEntrance key={v.slug} variant="E6" index={idx} stagger={0.1}>
+                    <TileHoverCard hover="H3" accentColor="#0EA5A9" className="h-full rounded-3xl shadow-md">
+                      <Link
+                        href={`/verticals/${v.slug}`}
+                        className="group relative flex min-h-[340px] h-full flex-col justify-between overflow-hidden rounded-[22px] p-7 sm:p-8"
+                      >
+                        <Image
+                          src={img}
+                          alt={v.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(180deg, rgba(6,20,46,0.55) 0%, rgba(6,20,46,0.88) 70%, rgba(6,20,46,0.95) 100%)",
+                          }}
+                        />
+                        <div className="relative z-10 flex items-center justify-between">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-[#67E8F9] backdrop-blur-sm">
+                            <VerticalMicroIcon slug={v.slug} />
+                          </span>
+                          <span className="rounded-full bg-[#0EA5A9] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#06142E]">
+                            Primary • {v.model}
+                          </span>
+                        </div>
+
+                        <div className="relative z-10 mt-10">
+                          <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+                            {v.name}
+                          </h3>
+                          <p className="mt-2 text-sm leading-6 text-slate-200">{v.cardSummary}</p>
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {v.leadTypes.slice(0, 3).map((lt) => (
+                              <span
+                                key={lt}
+                                className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-slate-100 backdrop-blur-sm"
+                              >
+                                {lt}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#67E8F9] transition-transform group-hover:translate-x-1">
+                            Get {v.shortName} leads
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </Link>
+                    </TileHoverCard>
+                  </TileEntrance>
+                );
+              })}
+          </div>
+
+          {/* Additional Verticals — Compact Row */}
+          <div className="mt-12">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-[#475569]">
+              Additional verticals
+            </h3>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {verticals
+                .filter((v) => v.tier !== "primary")
+                .map((v, idx) => (
+                  <TileEntrance key={v.slug} variant="E2" index={idx} stagger={0.08}>
+                    <Link
+                      href={`/verticals/${v.slug}`}
+                      className="group flex items-center gap-3.5 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0EA5A9]"
+                    >
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
                         <VerticalMicroIcon slug={v.slug} />
                       </span>
-                      <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0B1B3F]">
-                        {v.model}
-                      </span>
-                    </div>
-
-                    <div className="relative z-10">
-                      <h3 className="font-heading text-2xl font-extrabold text-white">{v.name}</h3>
-                      <p className="mt-2 line-clamp-2 text-sm text-slate-100">{v.cardSummary}</p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white transition-transform group-hover:translate-x-1">
-                        Explore
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </Link>
-                </TileHoverCard>
-              </TileEntrance>
-            );
-          })}
-        </HorizontalScroll>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-heading text-sm font-bold text-[#0B1F3A] group-hover:text-[#0A7E82]">
+                          {v.name}
+                        </p>
+                        <p className="text-xs text-[#64748B]">{v.model}</p>
+                      </div>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-[#0A7E82] transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </TileEntrance>
+                ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 6. PROCESS (Understand, Activate, Optimize, Scale): E13 + counter roll + draw line + micro-icons */}
@@ -497,7 +546,7 @@ export default function HomePage() {
       </Section>
 
       {/* 7. LEAD QUALITY: Checklist draws ✓ on scroll + ValidationScanner moving light bar */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white">
         <GradientBlobs className="opacity-65" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -547,13 +596,13 @@ export default function HomePage() {
             <div className="mt-8 space-y-4">
               {page.reporting.bullets.map((bullet, idx) => (
                 <TileEntrance key={bullet.title} variant="E14" index={idx} stagger={0.12}>
-                  <TileHoverCard hover="H4" accentColor="#1D5BFF" className="rounded-2xl">
+                  <TileHoverCard hover="H4" accentColor="#0EA5A9" className="rounded-2xl">
                     <div className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
                       <div className="theme-icon-chip flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                         <ReportingMicroIcon index={idx} />
                       </div>
                       <div>
-                        <h3 className="font-heading text-base font-bold text-[#0B1B3F]">
+                        <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
                           {bullet.title}
                         </h3>
                         <p className="mt-1 text-sm leading-6 text-[#475569]">
@@ -595,11 +644,11 @@ export default function HomePage() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(11,27,63,0.28) 0%, rgba(11,27,63,0.92) 85%)",
+                        "linear-gradient(180deg, rgba(6,20,46,0.28) 0%, rgba(6,20,46,0.92) 85%)",
                     }}
                   />
                   <div className="relative z-10">
-                    <Badge className="mb-3 border-0 bg-[#F59E0B] text-[#0B1B3F]">
+                    <Badge className="mb-3 border-0 bg-[#0A7E82] text-[#0B1F3A]">
                       {page.partners.advertiser.badge}
                     </Badge>
                     <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
@@ -633,11 +682,11 @@ export default function HomePage() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(147,51,234,0.28) 0%, rgba(11,27,63,0.92) 85%)",
+                        "linear-gradient(180deg, rgba(27,58,99,0.28) 0%, rgba(6,20,46,0.92) 85%)",
                     }}
                   />
                   <div className="relative z-10">
-                    <Badge className="mb-3 border-white/30 bg-white/90 text-[#6B21A8]">
+                    <Badge className="mb-3 border-white/30 bg-white/90 text-[#0A7E82]">
                       {page.partners.publisher.badge}
                     </Badge>
                     <h3 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
@@ -685,7 +734,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(37,99,235,0.82) 50%, rgba(124,58,237,0.78) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(14,165,169,0.82) 50%, rgba(27,58,99,0.78) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

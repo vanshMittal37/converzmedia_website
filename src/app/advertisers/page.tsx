@@ -63,7 +63,7 @@ export default async function AdvertisersPage({
   return (
     <PageTheme theme={page.theme ?? "advertisers"}>
       {/* 1. FULL-BLEED PHOTO HERO: Deep Navy -> Blue + Amber accents */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
           src="/media/brand-meeting.jpg"
           alt="Executive strategy room representing US CPL advertisers"
@@ -76,7 +76,7 @@ export default async function AdvertisersPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.95) 0%, rgba(30,58,138,0.82) 55%, rgba(37,99,235,0.68) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.95) 0%, rgba(27,58,99,0.82) 55%, rgba(14,165,169,0.68) 100%)",
           }}
         />
         <GradientBlobs />
@@ -94,8 +94,8 @@ export default async function AdvertisersPage({
 
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#FCD34D] backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#F59E0B]" aria-hidden="true" />
+              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0A7E82]/40 bg-[#0A7E82]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#67E8F9] backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#0A7E82]" aria-hidden="true" />
                 {page.hero.eyebrow}
               </span>
 
@@ -104,7 +104,7 @@ export default async function AdvertisersPage({
                 text={page.hero.title}
                 highlightPhrase="Verified, High-Intent"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="bg-gradient-to-r from-[#FCD34D] via-[#FFFFFF] to-[#38BDF8] bg-clip-text text-transparent"
+                highlightClassName="bg-gradient-to-r from-[#67E8F9] via-[#FFFFFF] to-[#38BDF8] text-[#67E8F9]"
               />
 
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -176,22 +176,22 @@ export default async function AdvertisersPage({
               >
                 <TileHoverCard
                   hover="H3"
-                  accentColor={idx === 0 ? "#F59E0B" : "#1D5BFF"}
+                  accentColor={idx === 0 ? "#0A7E82" : "#0EA5A9"}
                   className="h-full rounded-3xl shadow-sm"
                 >
                   <div
                     className={`flex h-full flex-col rounded-[22px] p-7 ${
-                      idx === 0 ? "bg-[#FFFBEB]" : "bg-[#F8FAFC]"
+                      idx === 0 ? "bg-[#ECFEFF]" : "bg-[#F8FAFC]"
                     }`}
                   >
                     <div
                       className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-                        idx === 0 ? "bg-[#F59E0B] text-[#0B1B3F]" : "theme-icon-chip"
+                        idx === 0 ? "bg-[#0A7E82] text-[#0B1F3A]" : "theme-icon-chip"
                       }`}
                     >
                       <AdvertiserBenefitIcon index={idx} />
                     </div>
-                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">
+                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1F3A]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
@@ -203,8 +203,8 @@ export default async function AdvertisersPage({
         </div>
       </Section>
 
-      {/* 3. SOFT TINTED: 4x2 Vertical CPL Cards — E2 spring scale + H6 flip showing lead filters */}
-      <section className="border-y border-[#DBEAFE] bg-[#EFF6FF] py-20">
+      {/* 3. SOFT TINTED: Primary 4 larger + Additional 4 compact row */}
+      <section className="border-y border-[#0EA5A9]/15 bg-[#ECFEFF] py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={page.whatYouCanBuy.eyebrow}
@@ -212,80 +212,100 @@ export default async function AdvertisersPage({
             subtext={page.whatYouCanBuy.subtitle}
           />
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {page.whatYouCanBuy.items.map((item, idx) => {
-              const v = verticalMap.get(item.verticalSlug);
-              const color = v?.color ?? "#1D5BFF";
-              return (
-                <TileEntrance
-                  key={item.verticalSlug}
-                  variant="E2"
-                  index={idx}
-                  stagger={0.08}
-                >
-                  <TileHoverCard
-                    hover="H6"
-                    accentColor={color}
-                    className="h-[250px]"
-                    backContent={
-                      <div className="flex h-full flex-col items-center justify-center text-left">
-                        <p className="mb-3 text-xs font-extrabold uppercase tracking-wider text-white/90">
-                          {v?.shortName ?? item.verticalSlug} Filters
-                        </p>
-                        <ul className="space-y-1.5 text-xs font-medium text-white">
-                          {item.filters.map((f) => (
-                            <li key={f} className="flex items-center gap-2">
-                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-white/90" aria-hidden="true" />
-                              {f}
-                            </li>
-                          ))}
-                        </ul>
-                        <Link
-                          href={`/verticals/${item.verticalSlug}`}
-                          className="mt-4 inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#0B1B3F]"
-                        >
-                          Explore <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                        </Link>
-                      </div>
-                    }
-                  >
-                    <div
-                      className="flex h-full flex-col justify-between rounded-3xl border bg-white p-6 shadow-md"
-                      style={{ borderTop: `4px solid ${color}`, borderColor: hexToRgba(color, 0.25) }}
+          {/* Primary 4 Verticals — Large 2x2 Flip Cards */}
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {page.whatYouCanBuy.items
+              .filter((item) => verticalMap.get(item.verticalSlug)?.tier === "primary")
+              .map((item, idx) => {
+                const v = verticalMap.get(item.verticalSlug);
+                return (
+                  <TileEntrance key={item.verticalSlug} variant="E2" index={idx} stagger={0.08}>
+                    <TileHoverCard
+                      hover="H6"
+                      accentColor="#0EA5A9"
+                      className="h-[260px]"
+                      backContent={
+                        <div className="flex h-full flex-col items-center justify-center text-left">
+                          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#67E8F9]">
+                            {v?.name ?? item.verticalSlug} Filters
+                          </p>
+                          <ul className="space-y-1.5 text-sm font-medium text-white">
+                            {item.filters.map((f) => (
+                              <li key={f} className="flex items-center gap-2">
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0EA5A9]" aria-hidden="true" />
+                                {f}
+                              </li>
+                            ))}
+                          </ul>
+                          <Link
+                            href={`/verticals/${item.verticalSlug}`}
+                            className="mt-5 inline-flex items-center gap-1 rounded-xl bg-[#0A7E82] px-4 py-2 text-xs font-bold text-white"
+                          >
+                            Get {v?.shortName ?? item.verticalSlug} leads <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      }
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className="flex h-11 w-11 items-center justify-center rounded-xl"
-                          style={{ backgroundColor: hexToRgba(color, 0.14), color }}
-                        >
-                          <VerticalMicroIcon slug={item.verticalSlug} />
-                        </span>
-                        <span
-                          className="rounded-full px-3 py-1 text-[11px] font-bold"
-                          style={{ backgroundColor: hexToRgba(color, 0.12), color }}
-                        >
-                          {v?.shortName ?? item.verticalSlug}
+                      <div className="flex h-full flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
+                            <VerticalMicroIcon slug={item.verticalSlug} />
+                          </span>
+                          <span className="rounded-full bg-[#06142E] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#67E8F9]">
+                            Primary • {v?.shortName ?? item.verticalSlug}
+                          </span>
+                        </div>
+                        <div>
+                          <h3 className="font-heading text-2xl font-extrabold text-[#0B1F3A]">
+                            {v?.name ?? item.leadType}
+                          </h3>
+                          <p className="mt-1 text-sm text-[#475569]">
+                            {item.leadType} — {item.filters.length} qualifying filters
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0A7E82]">
+                          Hover to see filters →
                         </span>
                       </div>
-                      <div>
-                        <h3 className="font-heading text-lg font-extrabold text-[#0B1B3F]">
-                          {item.leadType}
-                        </h3>
-                        <p className="mt-1 text-xs text-[#64748B]">
-                          {item.filters.length} qualifying filters
-                        </p>
-                      </div>
-                      <span
-                        className="inline-flex items-center gap-1 text-xs font-bold"
-                        style={{ color }}
+                    </TileHoverCard>
+                  </TileEntrance>
+                );
+              })}
+          </div>
+
+          {/* Additional 4 Verticals — Compact Row */}
+          <div className="mt-10">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#475569]">
+              Additional verticals
+            </h3>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {page.whatYouCanBuy.items
+                .filter((item) => verticalMap.get(item.verticalSlug)?.tier !== "primary")
+                .map((item, idx) => {
+                  const v = verticalMap.get(item.verticalSlug);
+                  return (
+                    <TileEntrance key={item.verticalSlug} variant="E2" index={idx} stagger={0.07}>
+                      <Link
+                        href={`/verticals/${item.verticalSlug}`}
+                        className="group flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0EA5A9]"
                       >
-                        Hover to see filters →
-                      </span>
-                    </div>
-                  </TileHoverCard>
-                </TileEntrance>
-              );
-            })}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
+                            <VerticalMicroIcon slug={item.verticalSlug} />
+                          </span>
+                          <span className="text-[11px] font-semibold text-[#64748B]">
+                            {v?.model ?? "CPL"}
+                          </span>
+                        </div>
+                        <h4 className="mt-4 font-heading text-base font-bold text-[#0B1F3A] group-hover:text-[#0A7E82]">
+                          {v?.name ?? item.verticalSlug}
+                        </h4>
+                        <p className="mt-1 text-xs text-[#64748B]">{item.leadType}</p>
+                      </Link>
+                    </TileEntrance>
+                  );
+                })}
+            </div>
           </div>
         </div>
       </section>
@@ -302,16 +322,16 @@ export default async function AdvertisersPage({
 
       {/* 5. Split Guarantee Photo Band */}
       <Section variant="slate" size="sm">
-        <div className="overflow-hidden rounded-3xl border border-[#BFDBFE] bg-white shadow-xl">
+        <div className="overflow-hidden rounded-3xl border border-[#CCFBF1] bg-white shadow-xl">
           <div className="grid items-stretch lg:grid-cols-12">
             <div className="p-8 sm:p-10 lg:col-span-7">
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#F59E0B] text-[#0B1B3F]">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0A7E82] text-[#0B1F3A]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0A7E82]">
                 {page.guarantee.eyebrow}
               </p>
-              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0B1B3F] sm:text-3xl">
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0B1F3A] sm:text-3xl">
                 {page.guarantee.title}
               </h2>
               <p className="mt-3 text-base leading-7 text-[#475569]">
@@ -319,8 +339,8 @@ export default async function AdvertisersPage({
               </p>
               <ul className="mt-5 space-y-2.5">
                 {page.guarantee.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5 text-sm font-medium text-[#0B1B3F]">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" aria-hidden="true" />
+                  <li key={pt} className="flex items-start gap-2.5 text-sm font-medium text-[#0B1F3A]">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0A7E82]" aria-hidden="true" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -339,7 +359,7 @@ export default async function AdvertisersPage({
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(11,27,63,0.45) 0%, rgba(37,99,235,0.35) 100%)",
+                    "linear-gradient(135deg, rgba(6,20,46,0.45) 0%, rgba(14,165,169,0.35) 100%)",
                 }}
               />
             </div>
@@ -348,7 +368,7 @@ export default async function AdvertisersPage({
       </Section>
 
       {/* 6. DARK NAVY BAND: Tracking & Reporting with AnimatedReportingChart */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white">
         <GradientBlobs className="opacity-65" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -365,9 +385,9 @@ export default async function AdvertisersPage({
                   const Icon = getIcon(bullet.icon);
                   return (
                     <TileEntrance key={bullet.title} variant="E1" index={idx} stagger={0.12}>
-                      <TileHoverCard hover="H4" accentColor="#F59E0B" className="rounded-2xl">
+                      <TileHoverCard hover="H4" accentColor="#0A7E82" className="rounded-2xl">
                         <div className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F59E0B]/20 text-[#FCD34D]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0A7E82]/20 text-[#67E8F9]">
                             <Icon className="h-5 w-5" aria-hidden="true" />
                           </div>
                           <div className="flex-1">
@@ -409,7 +429,7 @@ export default async function AdvertisersPage({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(11,27,63,0.88) 0%, rgba(30,58,138,0.82) 55%, rgba(37,99,235,0.78) 100%)",
+              "linear-gradient(135deg, rgba(6,20,46,0.88) 0%, rgba(27,58,99,0.82) 55%, rgba(14,165,169,0.78) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -460,7 +480,7 @@ export default async function AdvertisersPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.94) 0%, rgba(30,58,138,0.84) 60%, rgba(37,99,235,0.78) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.94) 0%, rgba(27,58,99,0.84) 60%, rgba(14,165,169,0.78) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

@@ -156,7 +156,7 @@ export function OnboardingCurtainPath({
           <motion.circle
             cy="9"
             r="6"
-            fill="#F59E0B"
+            fill="#0A7E82"
             stroke="#FFFFFF"
             strokeWidth="2"
             animate={{ cx: [0, 1000] }}
@@ -165,9 +165,9 @@ export function OnboardingCurtainPath({
         )}
         <defs>
           <linearGradient id="onboard-grad" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#0B1B3F" />
-            <stop offset="50%" stopColor="#1D5BFF" />
-            <stop offset="100%" stopColor="#F59E0B" />
+            <stop offset="0%" stopColor="#0B1F3A" />
+            <stop offset="50%" stopColor="#0EA5A9" />
+            <stop offset="100%" stopColor="#0A7E82" />
           </linearGradient>
         </defs>
       </svg>
@@ -175,11 +175,11 @@ export function OnboardingCurtainPath({
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, idx) => (
           <TileEntrance key={step.number} variant="E13" index={idx} stagger={0.14}>
-            <div className="relative flex h-full flex-col rounded-3xl border border-[#DBEAFE] bg-white p-7 shadow-sm transition-shadow hover:shadow-lg">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0B1B3F] to-[#1D5BFF] text-lg font-extrabold text-white shadow-md">
+            <div className="relative flex h-full flex-col rounded-3xl border border-[#CCFBF1] bg-white p-7 shadow-sm transition-shadow hover:shadow-lg">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0B1F3A] to-[#0EA5A9] text-lg font-extrabold text-white shadow-md">
                 <CounterRoll value={step.number} delay={idx * 0.14} />
               </div>
-              <h3 className="font-heading text-xl font-extrabold text-[#0B1B3F]">{step.title}</h3>
+              <h3 className="font-heading text-xl font-extrabold text-[#0B1F3A]">{step.title}</h3>
               <p className="mt-2.5 text-sm leading-6 text-[#475569]">{step.description}</p>
             </div>
           </TileEntrance>
@@ -257,7 +257,7 @@ export function AnimatedFaqList({
               <div
                 className={cn(
                   "overflow-hidden rounded-2xl border bg-white transition-colors",
-                  isOpen ? "border-[#1D5BFF]/40 shadow-sm" : "border-[#E2E8F0]"
+                  isOpen ? "border-[#0EA5A9]/40 shadow-sm" : "border-[#E2E8F0]"
                 )}
               >
                 <button
@@ -266,14 +266,14 @@ export function AnimatedFaqList({
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <span className="font-heading text-base font-bold text-[#0B1B3F]">
+                  <span className="font-heading text-base font-bold text-[#0B1F3A]">
                     {item.question}
                   </span>
                   <motion.span
                     aria-hidden="true"
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: prefersReduced ? 0 : 0.25, ease: "easeOut" }}
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-lg font-bold text-[#1D5BFF]"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECFEFF] text-lg font-bold text-[#0EA5A9]"
                   >
                     +
                   </motion.span>

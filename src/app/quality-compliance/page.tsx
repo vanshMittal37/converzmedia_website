@@ -48,7 +48,7 @@ export default function QualityCompliancePage() {
   return (
     <PageTheme theme={page.theme ?? "quality"}>
       {/* 1. FULL-BLEED PHOTO HERO: Emerald -> Sky overlay */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
           src="/media/brand-quality.jpg"
           alt="Sunlit architectural glass corridor representing lead quality and compliance"
@@ -61,7 +61,7 @@ export default function QualityCompliancePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(5,150,105,0.78) 52%, rgba(14,165,233,0.64) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(10,126,130,0.78) 52%, rgba(14,165,233,0.64) 100%)",
           }}
         />
         <GradientBlobs />
@@ -80,7 +80,7 @@ export default function QualityCompliancePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-[#0EA5A9]" aria-hidden="true" />
                 {page.hero.eyebrow}
               </span>
 
@@ -89,7 +89,7 @@ export default function QualityCompliancePage() {
                 text={page.hero.title}
                 highlightPhrase="Every Step"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="bg-gradient-to-r from-[#6EE7B7] via-[#FFFFFF] to-[#7DD3FC] bg-clip-text text-transparent"
+                highlightClassName="text-[#67E8F9]"
               />
 
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -122,7 +122,7 @@ export default function QualityCompliancePage() {
                   className={idx === 1 ? "sm:ml-6" : ""}
                 >
                   <div className="flex items-center gap-3.5 rounded-2xl border border-white/25 bg-white/12 px-5 py-3.5 text-white shadow-lg backdrop-blur-md">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#059669] to-[#0EA5E9] text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0A7E82] to-[#0EA5E9] text-white">
                       <DrawCheckIcon delay={0.2 + idx * 0.14} className="h-5 w-5" />
                     </span>
                     <div>
@@ -150,7 +150,7 @@ export default function QualityCompliancePage() {
       </Section>
 
       {/* 3. DARK NAVY BAND: Compliance Commitments (confirmed: true gate preserved) */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white">
         <GradientBlobs className="opacity-70" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -168,7 +168,7 @@ export default function QualityCompliancePage() {
                   key={item.key}
                   className="rounded-2xl border border-white/20 bg-white/10 p-7 backdrop-blur-md"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#10B981]/25 text-[#6EE7B7]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0EA5A9]/25 text-[#67E8F9]">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-heading text-lg font-bold text-white">{item.title}</h3>
@@ -178,7 +178,7 @@ export default function QualityCompliancePage() {
             </div>
           ) : (
             <div className="mt-10 flex items-start gap-4 rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-md">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#10B981]/25 text-[#6EE7B7]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0EA5A9]/25 text-[#67E8F9]">
                 <ShieldCheck className="h-6 w-6" aria-hidden="true" />
               </div>
               <p className="text-sm leading-7 text-slate-100 sm:text-base">
@@ -205,12 +205,12 @@ export default function QualityCompliancePage() {
               direction={idx % 2 === 0 ? "left" : "right"}
               stagger={0.12}
             >
-              <TileHoverCard hover="H2" accentColor="#059669" className="h-full rounded-3xl">
-                <div className="flex h-full flex-col rounded-3xl border border-[#A7F3D0] bg-white p-7 shadow-sm">
+              <TileHoverCard hover="H2" accentColor="#0A7E82" className="h-full rounded-3xl">
+                <div className="flex h-full flex-col rounded-3xl border border-[#CCFBF1] bg-white p-7 shadow-sm">
                   <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
                     <PublisherStandardIcon index={idx} />
                   </div>
-                  <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F]">{item.title}</h3>
+                  <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1F3A]">{item.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-[#475569]">{item.description}</p>
                 </div>
               </TileHoverCard>
@@ -232,9 +232,9 @@ export default function QualityCompliancePage() {
               {page.reportingTransparency.items.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-sm font-medium text-[#0B1B3F]"
+                  className="flex items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-sm font-medium text-[#0B1F3A]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#059669]" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0A7E82]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -263,7 +263,7 @@ export default function QualityCompliancePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(5,150,105,0.82) 55%, rgba(14,165,233,0.76) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(10,126,130,0.82) 55%, rgba(14,165,233,0.76) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

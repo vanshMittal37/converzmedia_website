@@ -49,7 +49,7 @@ export function buildAutoReplyEmailHtml(input: {
     <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;color:#334155;line-height:1.6;">
       <h2 style="color:#0b1b3f;margin-bottom:12px;">Thank you for reaching out, ${escapeHtml(input.recipientName)}.</h2>
       <p>${escapeHtml(input.summary)}</p>
-      <p>Our team reviews every submission and will respond shortly from <a href="mailto:${escapeHtml(input.contactEmail)}" style="color:#2563eb;">${escapeHtml(input.contactEmail)}</a>.</p>
+      <p>Our team reviews every submission and will respond shortly from <a href="mailto:${escapeHtml(input.contactEmail)}" style="color:#0A7E82;">${escapeHtml(input.contactEmail)}</a>.</p>
       <p style="margin-top:24px;color:#64748b;font-size:13px;">— ${escapeHtml(input.brandName)}<br/>${escapeHtml(input.tagline)}</p>
     </div>
   `;

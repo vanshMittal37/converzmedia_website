@@ -58,12 +58,12 @@ export function AdvertiserInquiryForm({
     return (
       <div
         role="status"
-        className="rounded-3xl border border-[#A7F3D0] bg-[#ECFDF5] p-8 text-center sm:p-12"
+        className="rounded-3xl border border-[#CCFBF1] bg-[#ECFEFF] p-8 text-center sm:p-12"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#10B981]/15 text-[#059669]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0EA5A9]/15 text-[#0A7E82]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0B1B3F]">
+        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0B1F3A]">
           {content.successTitle}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#334155]">
@@ -194,14 +194,14 @@ export function AdvertiserInquiryForm({
                     "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all",
                     active
                       ? "shadow-sm"
-                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#2563EB]"
+                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0A7E82]"
                   )}
                   style={
                     active
                       ? {
                           backgroundColor: hexToRgba(v.color, 0.14),
                           borderColor: v.color,
-                          color: "#0B1B3F",
+                          color: "#0B1F3A",
                         }
                       : undefined
                   }
@@ -232,7 +232,7 @@ export function AdvertiserInquiryForm({
               name="monthlyVolume"
               required
               defaultValue=""
-              className="flex h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-sm text-[#0B1B3F] focus-visible:border-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/20"
+              className="flex h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-sm text-[#0B1F3A] focus-visible:border-[#0A7E82] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7E82]/20"
             >
               <option value="">{content.fields.monthlyVolume.placeholder}</option>
               {content.fields.monthlyVolume.options.map((opt) => (
@@ -284,7 +284,7 @@ export function AdvertiserInquiryForm({
               type="checkbox"
               name="consent"
               required
-              className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-[#2563EB]"
+              className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#0A7E82] focus:ring-[#0A7E82]"
             />
             <span>{content.fields.consent.label}</span>
           </label>

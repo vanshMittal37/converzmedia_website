@@ -47,7 +47,7 @@ export function ParallaxHero({
     <section
       ref={sectionRef}
       className={cn(
-        "relative overflow-hidden bg-[#0B1B3F]",
+        "relative overflow-hidden bg-[#0B1F3A]",
         compact ? "pb-20 pt-14 sm:pb-24 sm:pt-18" : "pb-20 pt-14 sm:pb-28 sm:pt-20"
       )}
     >
@@ -72,7 +72,7 @@ export function ParallaxHero({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(125deg, color-mix(in srgb, #0B1B3F 86%, var(--theme-from, #2563EB)) 0%, color-mix(in srgb, var(--theme-from, #2563EB) 72%, #0B1B3F) 48%, color-mix(in srgb, var(--theme-to, #06B6D4) 68%, #0B1B3F) 100%)",
+            "linear-gradient(125deg, color-mix(in srgb, #0B1F3A 86%, var(--theme-from, #0A7E82)) 0%, color-mix(in srgb, var(--theme-from, #0A7E82) 72%, #0B1F3A) 48%, color-mix(in srgb, var(--theme-to, #06B6D4) 68%, #0B1F3A) 100%)",
           opacity: 0.84,
         }}
         aria-hidden="true"
@@ -90,7 +90,7 @@ export function ParallaxHero({
       />
       <div
         className="hero-mesh-orb-b pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full blur-3xl"
-        style={{ background: "var(--theme-via, #7C3AED)", opacity: 0.26 }}
+        style={{ background: "var(--theme-via, #1B3A63)", opacity: 0.26 }}
         aria-hidden="true"
       />
 

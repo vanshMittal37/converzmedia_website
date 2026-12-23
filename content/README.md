@@ -62,3 +62,22 @@ git commit -m "Update website content"
 git push
 ```
 Vercel automatically detects the push, runs `prebuild` (copying `/content/media` → `/public/media`), validates all content JSONs with Zod, rebuilds static pages, and publishes the updated site.
+
+## How to Add a Case Study (`/case-studies`)
+The Case Studies page reads from `/content/pages/case-studies.json` and stays `noindex` while `"published": false`.
+
+To publish real, client-approved case studies:
+1. Open `/content/pages/case-studies.json`.
+2. Add entries inside the `"caseStudies"` array using this exact shape:
+   ```json
+   {
+     "title": "Short descriptive title",
+     "vertical": "Auto Insurance",
+     "challenge": "What problem or cap goal the advertiser needed to solve.",
+     "approach": "Traffic channels, filters, and validation steps used.",
+     "results": "Verified, client-approved outcomes.",
+     "date": "Month YYYY"
+   }
+   ```
+3. Change `"published": false` to `"published": true`.
+4. Commit and push — `/case-studies` will automatically switch to `index, follow` and display your published cards instead of the "Coming soon" placeholders.

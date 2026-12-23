@@ -88,7 +88,7 @@ export default async function VerticalDetailPage({
   return (
     <PageTheme verticalColor={vertical.color}>
       {/* 1. FULL-BLEED VERTICAL COLOR-OVERLAY HERO + ANIMATING ICON */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-24 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-24 sm:pt-20">
         <ParallaxImage
           src={heroBg}
           alt={vertical.image.alt}
@@ -100,7 +100,7 @@ export default async function VerticalDetailPage({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `linear-gradient(125deg, rgba(11,27,63,0.92) 0%, ${hexToRgba(vertical.color, 0.82)} 60%, rgba(11,27,63,0.88) 100%)`,
+            background: `linear-gradient(125deg, rgba(6,20,46,0.92) 0%, ${hexToRgba(vertical.color, 0.82)} 60%, rgba(6,20,46,0.88) 100%)`,
           }}
         />
         <GradientBlobs />
@@ -184,7 +184,7 @@ export default async function VerticalDetailPage({
                     <li key={item.id}>
                       <a
                         href={`#${item.id}`}
-                        className="block rounded-lg px-3 py-2 font-medium text-[#334155] transition-colors hover:bg-white hover:text-[#0B1B3F]"
+                        className="block rounded-lg px-3 py-2 font-medium text-[#334155] transition-colors hover:bg-white hover:text-[#0B1F3A]"
                       >
                         {item.label}
                       </a>
@@ -199,7 +199,7 @@ export default async function VerticalDetailPage({
               {/* Overview: Image + Text Split */}
               <div id="overview" className="scroll-mt-28 grid items-center gap-8 md:grid-cols-12">
                 <div className="md:col-span-6">
-                  <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1B3F]">
+                  <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B1F3A]">
                     {vertical.overview.heading}
                   </h2>
                   <div className="mt-4 space-y-4">
@@ -226,7 +226,7 @@ export default async function VerticalDetailPage({
                       aria-hidden="true"
                       className="absolute inset-0"
                       style={{
-                        background: `linear-gradient(180deg, ${hexToRgba(vertical.color, 0.14)} 0%, rgba(11,27,63,0.75) 100%)`,
+                        background: `linear-gradient(180deg, ${hexToRgba(vertical.color, 0.14)} 0%, rgba(6,20,46,0.75) 100%)`,
                       }}
                     />
                     <p className="absolute bottom-4 left-5 right-5 font-heading text-sm font-bold text-white">
@@ -244,7 +244,7 @@ export default async function VerticalDetailPage({
                 />
                 <div className="mt-8 grid gap-6 md:grid-cols-2">
                   <TiltCard className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
-                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">Lead Types</h3>
+                    <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">Lead Types</h3>
                     <ul className="mt-4 space-y-2.5">
                       {vertical.leadTypes.map((item) => (
                         <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-[#334155]">
@@ -263,7 +263,7 @@ export default async function VerticalDetailPage({
                     className="rounded-2xl border p-7"
                     glowColor={hexToRgba(vertical.color, 0.25)}
                   >
-                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
+                    <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">
                       Data Fields Captured
                     </h3>
                     <ul className="mt-4 space-y-2.5">
@@ -302,7 +302,7 @@ export default async function VerticalDetailPage({
                 <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-5 w-5" style={{ color: vertical.color }} aria-hidden="true" />
-                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
+                    <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">
                       How We Validate Leads
                     </h3>
                   </div>
@@ -323,7 +323,7 @@ export default async function VerticalDetailPage({
                 <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7">
                   <div className="flex items-center gap-2">
                     <Users className="h-5 w-5" style={{ color: vertical.color }} aria-hidden="true" />
-                    <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">Who It&apos;s For</h3>
+                    <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">Who It&apos;s For</h3>
                   </div>
                   <ul className="mt-4 space-y-2.5">
                     {vertical.idealAdvertisers.map((buyer) => (
@@ -349,7 +349,7 @@ export default async function VerticalDetailPage({
                   borderColor: hexToRgba(vertical.color, 0.28),
                 }}
               >
-                <h3 className="font-heading text-xl font-bold text-[#0B1B3F]">
+                <h3 className="font-heading text-xl font-bold text-[#0B1F3A]">
                   Compliance Notes for {vertical.name}
                 </h3>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -365,6 +365,27 @@ export default async function VerticalDetailPage({
                   ))}
                 </ul>
               </div>
+
+              {/* Sample Consumer Flow (only on verticals with a pre-lander) */}
+              {vertical.prelanderHref && (
+                <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:flex-row sm:items-center">
+                  <div>
+                    <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">
+                      See a sample consumer flow
+                    </h3>
+                    <p className="mt-1 text-sm text-[#475569]">
+                      Walk through an illustrative {vertical.name.toLowerCase()} qualification flow and consent placement.
+                    </p>
+                  </div>
+                  <Link
+                    href={vertical.prelanderHref}
+                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#0B1F3A] bg-white px-5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#0EA5A9] hover:bg-[#ECFEFF] hover:text-[#0A7E82]"
+                  >
+                    Preview flow
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
 
               {/* FAQ */}
               <div id="faq" className="scroll-mt-28">
@@ -402,14 +423,14 @@ export default async function VerticalDetailPage({
                   aria-hidden="true"
                   className="absolute inset-0"
                   style={{
-                    background: `linear-gradient(180deg, ${hexToRgba(other.color, 0.35)} 0%, ${hexToRgba(other.color, 0.85)} 65%, rgba(11,27,63,0.95) 100%)`,
+                    background: `linear-gradient(180deg, ${hexToRgba(other.color, 0.35)} 0%, ${hexToRgba(other.color, 0.85)} 65%, rgba(6,20,46,0.95) 100%)`,
                   }}
                 />
                 <div className="relative z-10 flex items-center justify-between">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
                     <OtherIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0B1B3F]">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#0B1F3A]">
                     {other.model}
                   </span>
                 </div>
@@ -437,7 +458,7 @@ export default async function VerticalDetailPage({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `linear-gradient(125deg, rgba(11,27,63,0.94) 0%, ${hexToRgba(vertical.color, 0.85)} 100%)`,
+            background: `linear-gradient(125deg, rgba(6,20,46,0.94) 0%, ${hexToRgba(vertical.color, 0.85)} 100%)`,
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

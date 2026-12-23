@@ -48,7 +48,7 @@ export default function AboutPage() {
   return (
     <PageTheme theme={page.theme ?? "about"}>
       {/* 1. FULL-BLEED PHOTO HERO: Indigo -> Pink overlay + RevealText + Breadcrumb + Floating Glass Chips */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
         <ParallaxImage
           src="/media/brand-reception.jpg"
           alt="ConverzMedia strategy team collaborating in a bright studio"
@@ -61,7 +61,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(79,70,229,0.74) 50%, rgba(236,72,153,0.58) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.74) 50%, rgba(14,165,169,0.58) 100%)",
           }}
         />
         <GradientBlobs />
@@ -80,7 +80,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#F472B6]" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-[#06B6D4]" aria-hidden="true" />
                 {page.hero.eyebrow}
               </span>
 
@@ -89,7 +89,7 @@ export default function AboutPage() {
                 text={page.hero.title}
                 highlightPhrase="US Market"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="bg-gradient-to-r from-[#C4B5FD] via-[#FFFFFF] to-[#F9A8D4] bg-clip-text text-transparent"
+                highlightClassName=" text-[#67E8F9]"
               />
 
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -138,7 +138,7 @@ export default function AboutPage() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <div className="relative pb-12 pr-6 sm:pr-14">
-              <div className="overflow-hidden rounded-3xl border border-[#E0E7FF] shadow-2xl">
+              <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] shadow-2xl">
                 <Image
                   src="/media/brand-team.jpg"
                   alt="Digital strategists aligning data, media, and creative"
@@ -171,7 +171,7 @@ export default function AboutPage() {
       </Section>
 
       {/* 3. DARK NAVY BAND WITH THEME GLOWS: Asymmetric Four Pillars Bento */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white">
         <GradientBlobs className="opacity-70" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -270,13 +270,13 @@ export default function AboutPage() {
                   total={page.values.items.length}
                   stagger={0.12}
                 >
-                  <TileHoverCard hover="H2" accentColor="#4F46E5" className="rounded-2xl">
+                  <TileHoverCard hover="H2" accentColor="#1B3A63" className="rounded-2xl">
                     <div className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
                       <div className="theme-icon-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
                         <ValueMicroIcon index={idx} />
                       </div>
                       <div>
-                        <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">
+                        <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">
                           {item.title}
                         </h3>
                         <p className="mt-1 text-sm leading-6 text-[#475569]">{item.description}</p>
@@ -302,13 +302,13 @@ export default function AboutPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(79,70,229,0.18) 0%, rgba(11,27,63,0.82) 100%)",
+                    "linear-gradient(180deg, rgba(27,58,99,0.18) 0%, rgba(6,20,46,0.82) 100%)",
                 }}
               />
               <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-white/15 p-5 text-white backdrop-blur-md">
                 <p className="font-heading text-lg font-extrabold">{site.tagline}</p>
                 {site.secondaryTagline && (
-                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#F9A8D4]">
+                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#67E8F9]">
                     {site.secondaryTagline}
                   </p>
                 )}
@@ -339,7 +339,7 @@ export default function AboutPage() {
                 <Badge variant="subtle" className="mb-4 w-fit">
                   {member.role}
                 </Badge>
-                <h3 className="font-heading text-lg font-bold text-[#0B1B3F]">{member.name}</h3>
+                <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">{member.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#475569]">{member.bio}</p>
               </TiltCard>
             ))}
@@ -360,7 +360,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(79,70,229,0.82) 55%, rgba(236,72,153,0.72) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.82) 55%, rgba(14,165,169,0.72) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

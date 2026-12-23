@@ -165,7 +165,7 @@ export function DeliveryFlowGrid({
               <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
                 <DeliveryMicroIcon index={idx} />
               </div>
-              <h4 className="font-heading text-base font-bold text-[#0B1B3F]">{method.title}</h4>
+              <h4 className="font-heading text-base font-bold text-[#0B1F3A]">{method.title}</h4>
               <p className="mt-1.5 text-sm leading-6 text-[#475569]">{method.description}</p>
             </div>
           </TileEntrance>
@@ -184,14 +184,14 @@ export function DeliveryFlowGrid({
             <g key={x}>
               <path
                 d={`M${x} 0 C${x} 32, 400 24, 400 54`}
-                stroke="#99F6E4"
+                stroke="#CCFBF1"
                 strokeWidth="2"
                 strokeDasharray="5 5"
               />
               {active && (
                 <motion.circle
                   r="4"
-                  fill="#0D9488"
+                  fill="#0A7E82"
                   initial={{ opacity: 0 }}
                   animate={{
                     cx: [x, x, 400, 400],
@@ -210,12 +210,12 @@ export function DeliveryFlowGrid({
           ))}
         </svg>
 
-        <div className="inline-flex items-center gap-3 rounded-2xl border border-[#0D9488]/40 bg-[#0B1B3F] px-6 py-3 text-white shadow-lg">
+        <div className="inline-flex items-center gap-3 rounded-2xl border border-[#0A7E82]/40 bg-[#0B1F3A] px-6 py-3 text-white shadow-lg">
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0EA5A9] opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0EA5A9]" />
           </span>
-          <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-[#5EEAD4]">
+          <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-[#67E8F9]">
             Advertiser CRM
           </span>
           <span className="text-xs text-slate-300">Live validated routing</span>
@@ -415,7 +415,7 @@ export function CampaignStickyCounter({
         {/* Progress line */}
         <div className="absolute bottom-2 left-2.5 top-2 w-1 rounded-full bg-[#E2E8F0]">
           <motion.div
-            className="w-full rounded-full bg-gradient-to-b from-[#0D9488] via-[#10B981] to-[#06B6D4]"
+            className="w-full rounded-full bg-gradient-to-b from-[#0A7E82] via-[#0EA5A9] to-[#06B6D4]"
             style={{ height: prefersReduced ? "100%" : progressHeight }}
           />
         </div>
@@ -431,9 +431,9 @@ export function CampaignStickyCounter({
                 className={cn(
                   "relative cursor-pointer rounded-2xl border p-6 transition-all duration-300",
                   isActive
-                    ? "border-[#0D9488] bg-white shadow-[0_18px_40px_-20px_rgba(13,148,136,0.35)]"
+                    ? "border-[#0A7E82] bg-white shadow-[0_18px_40px_-20px_rgba(10,126,130,0.35)]"
                     : passed
-                      ? "border-[#99F6E4] bg-[#F0FDFA]/50"
+                      ? "border-[#CCFBF1] bg-[#ECFEFF]/50"
                       : "border-[#E2E8F0] bg-[#F8FAFC] opacity-75"
                 )}
               >
@@ -442,17 +442,17 @@ export function CampaignStickyCounter({
                   className={cn(
                     "absolute -left-[29px] top-7 h-3.5 w-3.5 rounded-full border-2 border-white transition-colors",
                     isActive
-                      ? "bg-[#0D9488] shadow-[0_0_12px_rgba(13,148,136,0.7)]"
+                      ? "bg-[#0A7E82] shadow-[0_0_12px_rgba(10,126,130,0.7)]"
                       : passed
-                        ? "bg-[#10B981]"
+                        ? "bg-[#0EA5A9]"
                         : "bg-[#CBD5E1]"
                   )}
                 />
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-lg font-extrabold text-[#0D9488]">
+                  <span className="font-mono text-lg font-extrabold text-[#0A7E82]">
                     <CounterRoll value={step.number} delay={idx * 0.08} />
                   </span>
-                  <h3 className="font-heading text-xl font-extrabold text-[#0B1B3F]">
+                  <h3 className="font-heading text-xl font-extrabold text-[#0B1F3A]">
                     {step.title}
                   </h3>
                 </div>
@@ -465,7 +465,7 @@ export function CampaignStickyCounter({
 
       {/* Pinned Visual */}
       <div className="sticky top-28 hidden lg:col-span-6 lg:block">
-        <div className="relative h-[460px] overflow-hidden rounded-3xl border border-[#CCFBF1] bg-[#0B1B3F] shadow-2xl">
+        <div className="relative h-[460px] overflow-hidden rounded-3xl border border-[#CCFBF1] bg-[#0B1F3A] shadow-2xl">
           {steps.map((step, idx) => (
             <motion.div
               key={step.number}
@@ -486,11 +486,11 @@ export function CampaignStickyCounter({
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(11,27,63,0.18) 0%, rgba(11,27,63,0.88) 100%)",
+                    "linear-gradient(180deg, rgba(6,20,46,0.18) 0%, rgba(6,20,46,0.88) 100%)",
                 }}
               />
               <div className="absolute bottom-7 left-7 right-7">
-                <span className="inline-flex rounded-full bg-[#0D9488] px-3 py-1 font-mono text-xs font-bold text-white">
+                <span className="inline-flex rounded-full bg-[#0A7E82] px-3 py-1 font-mono text-xs font-bold text-white">
                   Step {step.number}
                 </span>
                 <h4 className="mt-2 font-heading text-2xl font-extrabold text-white">

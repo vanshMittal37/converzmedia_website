@@ -16,7 +16,7 @@ export function MarqueeStrip({ items }: { items: MarqueeItem[] }) {
           return (
             <div
               key={`${item.label}-${idx}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0B1B3F] shadow-sm sm:text-sm"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] shadow-sm sm:text-sm"
             >
               <span className="theme-icon-chip flex h-6 w-6 items-center justify-center rounded-full">
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />

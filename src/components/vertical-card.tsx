@@ -18,7 +18,7 @@ export function VerticalCard({
     <HoverLift className="h-full">
       <Link
         href={`/verticals/${vertical.slug}`}
-        className="gradient-border-card group flex h-full flex-col rounded-2xl p-6 shadow-[0_1px_2px_rgba(11,27,63,0.04),0_8px_24px_-12px_rgba(11,27,63,0.08)] transition-shadow duration-200 hover:shadow-[0_4px_12px_rgba(11,27,63,0.06),0_20px_36px_-14px_rgba(37,99,235,0.14)]"
+        className="gradient-border-card group flex h-full flex-col rounded-2xl p-6 shadow-[0_1px_2px_rgba(6,20,46,0.04),0_8px_24px_-12px_rgba(6,20,46,0.08)] transition-shadow duration-200 hover:shadow-[0_4px_12px_rgba(6,20,46,0.06),0_20px_36px_-14px_rgba(14,165,169,0.14)]"
       >
         <div className="flex items-start justify-between gap-3">
           <div
@@ -41,7 +41,7 @@ export function VerticalCard({
           </span>
         </div>
 
-        <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1B3F] transition-colors group-hover:text-[#2563EB]">
+        <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1F3A] transition-colors group-hover:text-[#0A7E82]">
           {vertical.name}
         </h3>
         <p className="mt-2.5 flex-1 text-sm leading-6 text-[#475569]">

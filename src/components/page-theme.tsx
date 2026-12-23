@@ -1,26 +1,16 @@
 import type { ReactNode } from "react";
-import {
-  getPageThemeStyle,
-  getVerticalThemeStyle,
-  type PageThemeName,
-} from "@/lib/themes";
+import type { PageThemeName } from "@/lib/themes";
 
+/**
+ * Unified single-palette wrapper (navy #06142E / #0B1F3A / #1B3A63, teal #0EA5A9, white #FFFFFF).
+ * Accepts optional legacy props so callers don't break.
+ */
 export function PageTheme({
-  theme,
-  verticalColor,
   children,
 }: {
   theme?: PageThemeName;
   verticalColor?: string;
   children: ReactNode;
 }) {
-  const style = verticalColor
-    ? getVerticalThemeStyle(verticalColor)
-    : getPageThemeStyle(theme ?? "home");
-
-  return (
-    <div data-page-theme={verticalColor ? "vertical" : theme ?? "home"} style={style}>
-      {children}
-    </div>
-  );
+  return <div className="bg-white text-[#475569]">{children}</div>;
 }

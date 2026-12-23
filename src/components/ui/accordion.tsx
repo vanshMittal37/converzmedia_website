@@ -14,7 +14,7 @@ const AccordionItem = React.forwardRef<
   <AccordionPrimitive.Item
     ref={ref}
     className={cn(
-      "rounded-2xl border border-[#E2E8F0] bg-white px-6 transition-colors data-[state=open]:border-[#BFDBFE] data-[state=open]:bg-[#F8FAFC]",
+      "rounded-2xl border border-[#E2E8F0] bg-white px-6 transition-colors data-[state=open]:border-[#CCFBF1] data-[state=open]:bg-[#F8FAFC]",
       className
     )}
     {...props}
@@ -30,14 +30,14 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between gap-4 py-5 text-left font-heading text-base font-semibold text-[#0B1B3F] transition-all hover:text-[#2563EB] [&[data-state=open]>svg]:rotate-180",
+        "flex flex-1 items-center justify-between gap-4 py-5 text-left font-heading text-base font-semibold text-[#0B1F3A] transition-all hover:text-[#0A7E82] [&[data-state=open]>svg]:rotate-180",
         className
       )}
       {...props}
     >
       {children}
       <ChevronDown
-        className="h-5 w-5 shrink-0 text-[#2563EB] transition-transform duration-200"
+        className="h-5 w-5 shrink-0 text-[#0A7E82] transition-transform duration-200"
         aria-hidden="true"
       />
     </AccordionPrimitive.Trigger>

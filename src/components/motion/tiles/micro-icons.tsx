@@ -154,8 +154,8 @@ export function PaidSocialMegaphoneIcon({ className }: { className?: string }) {
         className="pointer-events-none absolute inset-0 h-14 w-14 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         aria-hidden="true"
       >
-        <circle cx="28" cy="28" r="24" stroke="#E9D5FF" strokeWidth="1.5" strokeDasharray="6 4" />
-        <path d="M28 0v8M28 48v8M0 28h8M48 28h8" stroke="#E9D5FF" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="28" cy="28" r="24" stroke="#CFFAFE" strokeWidth="1.5" strokeDasharray="6 4" />
+        <path d="M28 0v8M28 48v8M0 28h8M48 28h8" stroke="#CFFAFE" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
       <svg viewBox="0 0 40 40" fill="none" className="h-10 w-10 text-white" aria-hidden="true">
         <motion.path
@@ -219,7 +219,7 @@ export function EmailFlyIcon({ className }: { className?: string }) {
           transition={{ duration: 2.8, repeat: Infinity, times: [0, 0.55, 0.78, 1] }}
           style={{ originX: "62px", originY: "24px" }}
         >
-          <circle cx="62" cy="24" r="8" fill="#10B981" />
+          <circle cx="62" cy="24" r="8" fill="#0EA5A9" />
           <path d="M58.5 24l2.3 2.3 4.8-4.8" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </motion.g>
       </svg>
@@ -353,7 +353,7 @@ export function VerticalMicroIcon({ slug, className }: { slug: string; className
           />
           <motion.path
             d="M13 6v3M13 17v3"
-            stroke="#FDE047"
+            stroke="#67E8F9"
             strokeWidth="2"
             strokeLinecap="round"
             animate={active ? { opacity: [0, 1, 0] } : { opacity: 1 }}
@@ -384,7 +384,7 @@ export function VerticalMicroIcon({ slug, className }: { slug: string; className
             cx="17.5"
             cy="13"
             r="1.2"
-            fill="#A5B4FC"
+            fill="#67E8F9"
             animate={active ? { opacity: [0.3, 1, 0.3] } : { opacity: 1 }}
             transition={{ duration: 1.1, repeat: Infinity }}
           />

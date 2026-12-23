@@ -35,14 +35,14 @@ export function QualityVerticalPipeline({
       {/* Vertical track */}
       <div className="absolute bottom-4 left-4 top-4 w-1 rounded-full bg-[#CBD5E1] sm:left-6">
         <motion.div
-          className="w-full origin-top rounded-full bg-gradient-to-b from-[#059669] via-[#10B981] to-[#0EA5E9]"
+          className="w-full origin-top rounded-full bg-gradient-to-b from-[#0A7E82] via-[#0EA5A9] to-[#0EA5E9]"
           style={{ height: "100%", scaleY: prefersReduced ? 1 : lineScaleY }}
         />
         {!prefersReduced && (
           <motion.span
             aria-hidden="true"
             style={{ top: dotTop }}
-            className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#10B981] shadow-[0_0_18px_5px_rgba(16,185,129,0.65)]"
+            className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0EA5A9] shadow-[0_0_18px_5px_rgba(14,165,169,0.65)]"
           />
         )}
       </div>
@@ -58,7 +58,7 @@ export function QualityVerticalPipeline({
               className={cn(
                 "relative flex flex-col gap-3 rounded-3xl border p-6 transition-all duration-500 sm:flex-row sm:items-center sm:justify-between sm:p-7",
                 passed
-                  ? "border-[#10B981]/60 bg-[#ECFDF5]/65 shadow-[0_18px_36px_-22px_rgba(5,150,105,0.35)]"
+                  ? "border-[#0EA5A9]/60 bg-[#ECFEFF]/65 shadow-[0_18px_36px_-22px_rgba(10,126,130,0.35)]"
                   : "border-[#E2E8F0] bg-white shadow-sm"
               )}
             >
@@ -68,7 +68,7 @@ export function QualityVerticalPipeline({
                 className={cn(
                   "absolute -left-[41px] top-7 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold transition-all duration-500 sm:-left-[51px]",
                   passed
-                    ? "bg-[#10B981] text-white shadow-[0_0_14px_rgba(16,185,129,0.55)]"
+                    ? "bg-[#0EA5A9] text-white shadow-[0_0_14px_rgba(14,165,169,0.55)]"
                     : "bg-[#E2E8F0] text-[#475569]"
                 )}
               >
@@ -77,16 +77,16 @@ export function QualityVerticalPipeline({
 
               <div className="flex-1">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[#059669]">
+                  <span className="font-mono text-xs font-bold text-[#0A7E82]">
                     STAGE {step.number}
                   </span>
                   {passed && (
-                    <span className="rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#047857]">
+                    <span className="rounded-full bg-[#0EA5A9]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#0A7E82]">
                       Cleared
                     </span>
                   )}
                 </div>
-                <h3 className="mt-1.5 font-heading text-xl font-extrabold text-[#0B1B3F]">
+                <h3 className="mt-1.5 font-heading text-xl font-extrabold text-[#0B1F3A]">
                   {step.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-6 text-[#475569]">{step.description}</p>
@@ -136,7 +136,7 @@ export function PublisherStandardIcon({ index, className }: { index: number; cla
         <path d="M2.5 13s4-6 10.5-6 10.5 6 10.5 6-4 6-10.5 6-10.5-6-10.5-6z" stroke="currentColor" strokeWidth="1.8" />
         <motion.path
           d="M9.5 13l2.3 2.3L16.5 10.5"
-          stroke="#059669"
+          stroke="#0A7E82"
           strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -227,7 +227,7 @@ export function ZeroBlackBoxTile({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(5,150,105,0.16) 0%, rgba(11,27,63,0.84) 100%)",
+              "linear-gradient(180deg, rgba(10,126,130,0.16) 0%, rgba(6,20,46,0.84) 100%)",
           }}
         />
 
@@ -244,7 +244,7 @@ export function ZeroBlackBoxTile({
             )}
             <svg viewBox="0 0 48 48" fill="none" className="relative h-14 w-14" aria-hidden="true">
               {/* Box base */}
-              <path d="M8 22h32v18a2 2 0 01-2 2H10a2 2 0 01-2-2V22z" fill="#0B1B3F" stroke="#6EE7B7" strokeWidth="2.2" />
+              <path d="M8 22h32v18a2 2 0 01-2 2H10a2 2 0 01-2-2V22z" fill="#0B1F3A" stroke="#67E8F9" strokeWidth="2.2" />
               {/* Spilling light beams */}
               <motion.path
                 d="M14 22l-4-14h28l-4 14H14z"
@@ -255,7 +255,7 @@ export function ZeroBlackBoxTile({
               {/* Opening lid */}
               <motion.path
                 d="M6 22l6-8h12"
-                stroke="#6EE7B7"
+                stroke="#67E8F9"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 animate={active ? { rotate: [0, -28, 0] } : { rotate: -22 }}
@@ -274,7 +274,7 @@ export function ZeroBlackBoxTile({
               <defs>
                 <linearGradient id="spill-light" x1="24" y1="8" x2="24" y2="22" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
-                  <stop offset="100%" stopColor="#6EE7B7" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#67E8F9" stopOpacity="0.85" />
                 </linearGradient>
               </defs>
             </svg>

@@ -22,7 +22,7 @@ export function buildPageMetadata(input: {
   const canonicalUrl = `${baseUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
   const dynamicOgUrl = `${baseUrl}/api/og?title=${encodeURIComponent(input.title)}`;
   const imageUrl =
-    input.ogImage && input.ogImage !== "/media/og-default.svg"
+    input.ogImage && input.ogImage !== "/media/og-default.svg" && input.ogImage !== "/media/og-default.png"
       ? input.ogImage.startsWith("http")
         ? input.ogImage
         : `${baseUrl}${input.ogImage}`
@@ -72,9 +72,17 @@ export function buildOrganizationJsonLd() {
     name: site.brandName,
     description: site.seo.defaultDescription,
     url: baseUrl,
-    logo: `${baseUrl}${site.logo}`,
+    logo: `${baseUrl}${site.logoIcon ?? "/media/logo-icon.png"}`,
     email: site.contact.email,
     slogan: site.tagline,
+    knowsAbout: [
+      "US CPL Lead Generation",
+      "Auto Insurance Leads",
+      "Home Insurance Leads",
+      "Loans & Lending Leads",
+      "Debt Relief Leads",
+      "Mobile App Installs (CPI)",
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Delhi NCR",

@@ -1,99 +1,100 @@
 {
-  "slug": "debt-relief",
-  "order": 5,
-  "category": "Finance",
-  "name": "Debt Relief",
-  "shortName": "Debt",
-  "model": "CPL",
-  "color": "#F97316",
-  "icon": "WalletCards",
-  "cardSummary": "US consumers carrying unsecured debt who are actively evaluating structured relief and consolidation options.",
-  "image": {
-    "src": "/media/vertical-debt-relief.jpg",
-    "alt": "Relieved adult smiling at a bright white desk with neatly organized paperwork folders"
-  },
-  "seo": {
-    "title": "Debt Relief CPL Leads — US Consumers",
-    "description": "Acquire filter-matched US debt relief CPL inquiries with minimum debt thresholds, respectful messaging, and state-level compliance checks.",
-    "ogImage": "/media/og-default.svg"
-  },
-  "hero": {
-    "eyebrow": "Debt Relief • CPL",
-    "title": "Debt Relief Leads",
-    "subtitle": "Connect your enrollment specialists with US consumers carrying unsecured debt who are actively exploring structured relief options—without exaggerated forgiveness promises.",
-    "primaryButton": {
-      "label": "Get Debt Relief Leads",
-      "href": "/advertisers?vertical=debt-relief#inquiry"
-    },
-    "secondaryButton": {
-      "label": "Review Quality Controls",
-      "href": "/quality-compliance"
-    }
-  },
-  "overview": {
-    "heading": "Respectful education first, unrealistic claims never.",
-    "paragraphs": [
-      "Consumers exploring debt relief want clarity and judgment-free guidance. Fear-based ads or government-impersonation hooks erode trust and drive steep early drop-off during enrollment calls.",
-      "Our funnels confirm unsecured debt type, estimated amount range, and eligible state upfront so your team speaks with informed prospects who fit your program minimums."
-    ]
-  },
-  "leadTypes": [
-    "Unsecured credit card debt relief inquiries",
-    "Debt consolidation & settlement consultation leads",
-    "Medical & personal unsecured debt prospects",
-    "Financial hardship review requests"
-  ],
-  "qualificationFields": [
-    "Estimated total unsecured debt bracket",
-    "Primary debt category (credit card, medical, personal)",
-    "US state eligibility verification",
-    "Preferred contact method & affirmative consent"
-  ],
-  "trafficSources": [
-    "Facebook & Instagram Ads",
-    "Social Paid Campaigns",
-    "Permission-Based Email Marketing",
-    "Vetted Financial Publisher Partnerships"
-  ],
-  "validationSteps": [
-    "Minimum estimated debt-amount gating prior to post",
-    "State allowlist verification for permitted enrollment states",
-    "Contact formatting checks and duplicate suppression",
-    "Creative pre-approval eliminating prohibited claims"
-  ],
-  "idealAdvertisers": [
-    "Debt settlement and relief enrollment firms",
-    "Debt consolidation and counseling providers",
-    "Financial wellness and restructuring brands",
-    "Performance agencies managing regulated finance buyers"
-  ],
-  "deliveryOptions": [
-    "Real-time API / Webhook",
-    "Ping-Post Routing",
-    "CRM Direct Integration"
-  ],
-  "complianceNotes": [
-    "TCPA-conscious consent language captured prior to callback",
-    "No government-program impersonation or guaranteed elimination claims",
-    "State-by-state restrictions enforced strictly before routing"
-  ],
-  "confirmNote": "TODO: Confirm minimum debt thresholds, permitted states, and legal disclosure language with client.",
-  "faq": [
-    {
-      "question": "Can we enforce a minimum estimated debt balance?",
-      "answer": "Yes. Consumers select an unsecured debt range bracket and only qualifying tiers pass through to your CRM."
-    },
-    {
-      "question": "How do you screen out misleading debt relief ads?",
-      "answer": "All ads and landing pages pass pre-launch review banning fake government seals, bailout framing, or guaranteed forgiveness wording."
-    },
-    {
-      "question": "Can debt relief leads exclude specific US states?",
-      "answer": "Yes. Only states you are authorized to serve are allowed through our pre-delivery geo filter."
-    },
-    {
-      "question": "Are leads tagged with source sub-IDs?",
-      "answer": "Yes. Sub-IDs travel with every record so you can compare enrollment outcomes by channel."
-    }
-  ]
+    "slug":  "debt-relief",
+    "order":  4,
+    "category":  "Finance",
+    "name":  "Debt Relief",
+    "shortName":  "Debt",
+    "model":  "CPL",
+    "color":  "#0EA5A9",
+    "icon":  "WalletCards",
+    "cardSummary":  "US consumers carrying unsecured debt who are actively evaluating structured relief and consolidation options.",
+    "image":  {
+                  "src":  "/media/vertical-debt-relief.jpg",
+                  "alt":  "Relieved adult smiling at a bright white desk with neatly organized paperwork folders"
+              },
+    "seo":  {
+                "title":  "Debt Relief CPL Leads â€” US Consumers",
+                "description":  "Acquire filter-matched US debt relief CPL inquiries with minimum debt thresholds, respectful messaging, and state-level compliance checks.",
+                "ogImage":  "/media/og-default.svg"
+            },
+    "hero":  {
+                 "eyebrow":  "Debt Relief â€¢ CPL",
+                 "title":  "Debt Relief Leads",
+                 "subtitle":  "Connect your enrollment specialists with US consumers carrying unsecured debt who are actively exploring structured relief optionsâ€”without exaggerated forgiveness promises.",
+                 "primaryButton":  {
+                                       "label":  "Get Debt Relief Leads",
+                                       "href":  "/advertisers?vertical=debt-relief#inquiry"
+                                   },
+                 "secondaryButton":  {
+                                         "label":  "Review Quality Controls",
+                                         "href":  "/quality-compliance"
+                                     }
+             },
+    "overview":  {
+                     "heading":  "Respectful education first, unrealistic claims never.",
+                     "paragraphs":  [
+                                        "Consumers exploring debt relief want clarity and judgment-free guidance. Fear-based ads or government-impersonation hooks erode trust and drive steep early drop-off during enrollment calls.",
+                                        "Our funnels confirm unsecured debt type, estimated amount range, and eligible state upfront so your team speaks with informed prospects who fit your program minimums."
+                                    ]
+                 },
+    "leadTypes":  [
+                      "Unsecured credit card debt relief inquiries",
+                      "Debt consolidation \u0026 settlement consultation leads",
+                      "Medical \u0026 personal unsecured debt prospects",
+                      "Financial hardship review requests"
+                  ],
+    "qualificationFields":  [
+                                "Estimated total unsecured debt bracket",
+                                "Primary debt category (credit card, medical, personal)",
+                                "US state eligibility verification",
+                                "Preferred contact method \u0026 affirmative consent"
+                            ],
+    "trafficSources":  [
+                           "Facebook \u0026 Instagram Ads",
+                           "Social Paid Campaigns",
+                           "Permission-Based Email Marketing",
+                           "Vetted Financial Publisher Partnerships"
+                       ],
+    "validationSteps":  [
+                            "Minimum estimated debt-amount gating prior to post",
+                            "State allowlist verification for permitted enrollment states",
+                            "Contact formatting checks and duplicate suppression",
+                            "Creative pre-approval eliminating prohibited claims"
+                        ],
+    "idealAdvertisers":  [
+                             "Debt settlement and relief enrollment firms",
+                             "Debt consolidation and counseling providers",
+                             "Financial wellness and restructuring brands",
+                             "Performance agencies managing regulated finance buyers"
+                         ],
+    "deliveryOptions":  [
+                            "Real-time API / Webhook",
+                            "Ping-Post Routing",
+                            "CRM Direct Integration"
+                        ],
+    "complianceNotes":  [
+                            "TCPA-conscious consent language captured prior to callback",
+                            "No government-program impersonation or guaranteed elimination claims",
+                            "State-by-state restrictions enforced strictly before routing"
+                        ],
+    "confirmNote":  "TODO: Confirm minimum debt thresholds, permitted states, and legal disclosure language with client.",
+    "faq":  [
+                {
+                    "question":  "Can we enforce a minimum estimated debt balance?",
+                    "answer":  "Yes. Consumers select an unsecured debt range bracket and only qualifying tiers pass through to your CRM."
+                },
+                {
+                    "question":  "How do you screen out misleading debt relief ads?",
+                    "answer":  "All ads and landing pages pass pre-launch review banning fake government seals, bailout framing, or guaranteed forgiveness wording."
+                },
+                {
+                    "question":  "Can debt relief leads exclude specific US states?",
+                    "answer":  "Yes. Only states you are authorized to serve are allowed through our pre-delivery geo filter."
+                },
+                {
+                    "question":  "Are leads tagged with source sub-IDs?",
+                    "answer":  "Yes. Sub-IDs travel with every record so you can compare enrollment outcomes by channel."
+                }
+            ],
+    "tier":  "primary"
 }

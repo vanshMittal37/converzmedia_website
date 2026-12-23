@@ -94,7 +94,7 @@ export default async function ContactPage({
   return (
     <PageTheme theme={page.theme ?? "contact"}>
       {/* 1. FULL-BLEED PHOTO HERO: Sky -> Violet overlay + Floating Glass Chips */}
-      <section className="relative overflow-hidden bg-[#0B1B3F] pb-28 pt-14 sm:pb-32 sm:pt-20">
+      <section className="relative overflow-hidden bg-[#0B1F3A] pb-28 pt-14 sm:pb-32 sm:pt-20">
         <ParallaxImage
           src="/media/brand-reception.jpg"
           alt="Sunlit modern office lounge welcoming Converz Media partners"
@@ -107,7 +107,7 @@ export default async function ContactPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(11,27,63,0.92) 0%, rgba(14,165,233,0.74) 52%, rgba(139,92,246,0.68) 100%)",
+              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(14,165,233,0.74) 52%, rgba(14,165,169,0.68) 100%)",
           }}
         />
         <GradientBlobs />
@@ -135,7 +135,7 @@ export default async function ContactPage({
                 text={page.hero.title}
                 highlightPhrase="Talk"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[4rem] lg:leading-[1.06]"
-                highlightClassName="bg-gradient-to-r from-[#7DD3FC] via-[#FFFFFF] to-[#C4B5FD] bg-clip-text text-transparent"
+                highlightClassName=" text-[#67E8F9]"
               />
 
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
@@ -171,7 +171,7 @@ export default async function ContactPage({
                 <div className="theme-gradient-bg flex h-11 w-11 items-center justify-center rounded-xl text-white">
                   <ContactEnvelopeIcon />
                 </div>
-                <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1B3F]">
+                <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1F3A]">
                   {page.cards.emailTitle}
                 </h2>
                 <p className="mt-2 flex-1 text-sm text-[#475569]">{page.directInfo.responseNote}</p>
@@ -185,11 +185,11 @@ export default async function ContactPage({
 
             {whatsappConfigured && (
               <TileEntrance variant="E5" index={1} stagger={0.12}>
-                <TiltCard className="flex h-full flex-col rounded-2xl border border-[#A7F3D0] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(16,185,129,0.24)]">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#10B981] text-white">
+                <TiltCard className="flex h-full flex-col rounded-2xl border border-[#CCFBF1] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(14,165,169,0.24)]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0EA5A9] text-white">
                     <ContactTypingBubbleIcon />
                   </div>
-                  <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1B3F]">
+                  <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1F3A]">
                     {page.cards.whatsappTitle}
                   </h2>
                   <p className="mt-2 flex-1 text-sm text-[#475569]">{site.contact.whatsapp}</p>
@@ -198,7 +198,7 @@ export default async function ContactPage({
                       asChild
                       variant="outline"
                       size="sm"
-                      className="w-full border-[#10B981] text-[#047857] hover:bg-[#ECFDF5]"
+                      className="w-full border-[#0EA5A9] text-[#0A7E82] hover:bg-[#ECFEFF]"
                     >
                       <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                         {page.cards.whatsappButton}
@@ -210,11 +210,11 @@ export default async function ContactPage({
             )}
 
             <TileEntrance variant="E5" index={whatsappConfigured ? 2 : 1} stagger={0.12}>
-              <TiltCard className="flex h-full flex-col rounded-2xl border border-[#DDD6FE] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(139,92,246,0.24)]">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#8B5CF6] text-white">
+              <TiltCard className="flex h-full flex-col rounded-2xl border border-[#CCFBF1] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(14,165,169,0.24)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0EA5A9] text-white">
                   <ContactTypingBubbleIcon />
                 </div>
-                <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1B3F]">
+                <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1F3A]">
                   {page.cards.socialsTitle}
                 </h2>
                 <p className="mt-2 flex-1 text-sm text-[#475569]">{page.cards.socialsSubtitle}</p>
@@ -226,7 +226,7 @@ export default async function ContactPage({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Follow ${site.brandName} on ${s.label}`}
-                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0B1B3F] transition-colors hover:border-[#8B5CF6] hover:text-[#6D28D9]"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0B1F3A] transition-colors hover:border-[#0EA5A9] hover:text-[#0A7E82]"
                       >
                         <SocialGlyph platform={s.platform} />
                         <span>{s.label}</span>
@@ -255,7 +255,7 @@ export default async function ContactPage({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(11,27,63,0.9) 0%, rgba(14,165,233,0.72) 55%, rgba(139,92,246,0.76) 100%)",
+              "linear-gradient(135deg, rgba(6,20,46,0.9) 0%, rgba(14,165,233,0.72) 55%, rgba(14,165,169,0.76) 100%)",
           }}
         />
 

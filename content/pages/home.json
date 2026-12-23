@@ -1,14 +1,13 @@
 {
-  "theme": "home",
   "seo": {
-    "title": "US CPL Lead Generation & Verified Customers",
-    "description": "High-intent US Cost Per Lead (CPL) campaigns across Facebook, Instagram, email, and vetted publisher networks—validated before delivery to your CRM.",
+    "title": "US CPL Lead Generation — Auto, Home, Loans & Debt",
+    "description": "High-intent US CPL leads for Auto Insurance, Home Insurance, Loans & Lending, and Debt Relief—validated before real-time CRM delivery.",
     "ogImage": "/media/og-default.svg"
   },
   "hero": {
     "eyebrow": "US-Focused CPL Lead Generation",
     "title": "US Lead Generation That Delivers Real, Verified Customers",
-    "subtitle": "We acquire high-intent Cost Per Lead (CPL) prospects from Facebook, Instagram, email marketing, and vetted publisher networks—screened and validated before delivery to your CRM.",
+    "subtitle": "Primary focus: validated US CPL leads for Auto Insurance, Home Insurance, Loans & Lending, and Debt Relief—plus additional consumer verticals and secondary CPI.",
     "backgroundImage": "/media/brand-home-hero.jpg",
     "primaryButton": {
       "label": "Get Quality Leads",
@@ -128,9 +127,9 @@
     ]
   },
   "verticalsSection": {
-    "eyebrow": "Core Verticals",
-    "title": "Eight US consumer verticals. Consistent acquisition standards.",
-    "subtitle": "Dedicated color-coded reporting, vertical-specific qualification flows, and compliance-aware messaging.",
+    "eyebrow": "Core US CPL Verticals",
+    "title": "Focused on four core US CPL verticals. Built to scale cleanly.",
+    "subtitle": "Our main focus is Auto Insurance, Home Insurance, Loans & Lending, and Debt Relief—supported by four additional consumer and app verticals.",
     "cta": {
       "label": "Explore All Verticals",
       "href": "/verticals"

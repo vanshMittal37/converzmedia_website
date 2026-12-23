@@ -10,13 +10,13 @@ export function AnimatedReportingChart({
   mockup: HomePageContent["reporting"]["mockup"];
 }) {
   const prefersReduced = useReducedMotion();
-  const channelColors = ["#2563EB", "#7C3AED", "#06B6D4", "#38BDF8"];
+  const channelColors = ["#0A7E82", "#1B3A63", "#06B6D4", "#38BDF8"];
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/20 bg-white p-6 shadow-[0_28px_64px_-22px_rgba(11,27,63,0.45)] sm:p-8">
+    <div className="overflow-hidden rounded-3xl border border-white/20 bg-white p-6 shadow-[0_28px_64px_-22px_rgba(6,20,46,0.45)] sm:p-8">
       <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
         <div>
-          <p className="font-heading text-base font-extrabold text-[#0B1B3F]">{mockup.title}</p>
+          <p className="font-heading text-base font-extrabold text-[#0B1F3A]">{mockup.title}</p>
           <p className="text-xs text-[#64748B]">{mockup.subtitle}</p>
         </div>
         <div className="theme-icon-chip flex h-10 w-10 items-center justify-center rounded-xl">
@@ -42,7 +42,7 @@ export function AnimatedReportingChart({
                 }}
               />
             </div>
-            <p className="mt-2 text-[11px] font-bold text-[#0B1B3F]">{metric.tag}</p>
+            <p className="mt-2 text-[11px] font-bold text-[#0B1F3A]">{metric.tag}</p>
           </div>
         ))}
       </div>
@@ -50,7 +50,7 @@ export function AnimatedReportingChart({
       {/* Animated SVG Drawing Line Chart (no fake numbers) */}
       <div className="mt-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#0B1B3F]">
+          <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
             {mockup.chartTitle}
           </span>
           <span className="text-[11px] text-[#64748B]">{mockup.chartCaption}</span>
@@ -59,12 +59,12 @@ export function AnimatedReportingChart({
         <svg viewBox="0 0 520 160" fill="none" className="h-auto w-full" aria-label="Animated trend chart illustration">
           <defs>
             <linearGradient id="rc-line-a" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#2563EB" />
-              <stop offset="50%" stopColor="#7C3AED" />
+              <stop offset="0%" stopColor="#0A7E82" />
+              <stop offset="50%" stopColor="#1B3A63" />
               <stop offset="100%" stopColor="#06B6D4" />
             </linearGradient>
             <linearGradient id="rc-fill" x1="0" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.18" />
+              <stop offset="0%" stopColor="#0A7E82" stopOpacity="0.18" />
               <stop offset="100%" stopColor="#06B6D4" stopOpacity="0" />
             </linearGradient>
           </defs>

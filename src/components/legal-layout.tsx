@@ -79,12 +79,12 @@ export function LegalLayout({
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             Legal Document
           </Badge>
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0B1B3F] sm:text-5xl">
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl">
             {title}
           </h1>
           {lastUpdated && (
             <p className="mt-4 inline-flex items-center gap-2 text-sm text-[#64748B]">
-              <Calendar className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+              <Calendar className="h-4 w-4 text-[#0A7E82]" aria-hidden="true" />
               <span>Last Updated: {lastUpdated}</span>
             </p>
           )}
@@ -98,7 +98,7 @@ export function LegalLayout({
                 aria-label="Table of contents"
                 className="sticky top-28 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6"
               >
-                <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#0B1B3F]">
+                <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
                   On This Page
                 </h2>
                 <ul className="mt-4 space-y-2.5 text-sm">
@@ -106,7 +106,7 @@ export function LegalLayout({
                     <li key={item.id}>
                       <a
                         href={`#${item.id}`}
-                        className="block leading-snug text-[#475569] transition-colors hover:text-[#2563EB]"
+                        className="block leading-snug text-[#475569] transition-colors hover:text-[#0A7E82]"
                       >
                         {item.text}
                       </a>
@@ -144,7 +144,7 @@ export function LegalLayout({
                   </div>
                 ),
                 thead: ({ children }) => (
-                  <thead className="bg-[#F8FAFC] font-heading text-xs uppercase tracking-wider text-[#0B1B3F]">
+                  <thead className="bg-[#F8FAFC] font-heading text-xs uppercase tracking-wider text-[#0B1F3A]">
                     {children}
                   </thead>
                 ),

@@ -50,6 +50,10 @@ export const siteSchema = z.object({
   useSvgLogo: z.boolean().optional(),
   logo: z.string().min(1),
   logoLight: z.string().min(1),
+  logoIcon: z.string().min(1).optional(),
+  favicon: z.string().min(1).optional(),
+  icon512: z.string().min(1).optional(),
+  appleTouchIcon: z.string().min(1).optional(),
   logoAlt: z.string().min(1),
   contact: z.object({
     email: z.string().email(),
@@ -81,6 +85,7 @@ export const siteSchema = z.object({
     .array(
       z.object({
         slug: z.string().min(1),
+        tier: z.enum(["primary", "additional"]).optional(),
         name: z.string().min(1),
         color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
         icon: z.string().min(1),
@@ -759,6 +764,7 @@ export const contactPageSchema = z.object({
 export const verticalSchema = z.object({
   slug: z.string().min(1),
   order: z.number().int().positive(),
+  tier: z.enum(["primary", "additional"]).optional(),
   category: z.enum(["Insurance", "Finance", "Consumer", "Apps"]),
   name: z.string().min(1),
   shortName: z.string().min(1),
@@ -792,6 +798,37 @@ export const verticalSchema = z.object({
   confirmNote: z.string().optional(),
   prelanderHref: z.string().optional(),
   faq: z.array(faqItemSchema).min(1),
+});
+
+/* ---------------- pages/case-studies.json ---------------- */
+export const caseStudiesPageSchema = z.object({
+  published: z.boolean(),
+  seo: seoSchema,
+  hero: z.object({
+    eyebrow: z.string().min(1),
+    title: z.string().min(1),
+    subtitle: z.string().min(1),
+  }),
+  placeholders: z
+    .array(
+      z.object({
+        vertical: z.string().min(1),
+        status: z.string().min(1),
+        icon: z.string().min(1),
+      })
+    )
+    .min(1),
+  caseStudies: z.array(
+    z.object({
+      title: z.string().min(1),
+      vertical: z.string().min(1),
+      challenge: z.string().min(1),
+      approach: z.string().min(1),
+      results: z.string().min(1),
+      date: z.string().min(1),
+    })
+  ),
+  finalCta: finalCtaSchema,
 });
 
 /* ---------------- prelanders/*.json (/go/*) ---------------- */
@@ -930,6 +967,7 @@ export type PublishersPageContent = z.infer<typeof publishersPageSchema>;
 export type QualityPageContent = z.infer<typeof qualityPageSchema>;
 export type VerticalsIndexPageContent = z.infer<typeof verticalsIndexPageSchema>;
 export type ContactPageContent = z.infer<typeof contactPageSchema>;
+export type CaseStudiesPageContent = z.infer<typeof caseStudiesPageSchema>;
 export type VerticalContent = z.infer<typeof verticalSchema>;
 export type PrelanderContent = z.infer<typeof prelanderSchema>;
 export type ContactSubmission = z.infer<typeof contactSubmissionSchema>;

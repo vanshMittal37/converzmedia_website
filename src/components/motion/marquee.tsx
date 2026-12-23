@@ -27,7 +27,7 @@ export function Marquee({
       <div className="marquee-track flex w-max items-center gap-6">
         {repeated.map((label, idx) => (
           <div key={`${label}-${idx}`} className="inline-flex shrink-0 items-center gap-6">
-            <span className="font-heading text-sm font-extrabold uppercase tracking-widest text-[#0B1B3F] sm:text-base">
+            <span className="font-heading text-sm font-extrabold uppercase tracking-widest text-[#0B1F3A] sm:text-base">
               {label}
             </span>
             <span

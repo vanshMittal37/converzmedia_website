@@ -41,6 +41,14 @@ export function generateMetadata(): Metadata {
       template: site.seo.titleTemplate,
     },
     description: site.seo.defaultDescription,
+    icons: {
+      icon: [
+        { url: site.favicon ?? "/media/favicon.ico" },
+        { url: site.icon512 ?? "/media/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: site.favicon ?? "/media/favicon.ico",
+      apple: [{ url: site.appleTouchIcon ?? "/media/apple-touch-icon.png", sizes: "180x180" }],
+    },
     openGraph: {
       type: "website",
       locale: site.seo.locale,
@@ -80,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#0B1B3F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#0B1F3A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           {site.ui.skipToContent}
         </a>

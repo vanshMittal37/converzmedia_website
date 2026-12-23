@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Facebook, Globe, Instagram, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { FooterWordmark } from "@/components/footer-wordmark";
 import { LedDivider } from "@/components/led-divider";
-import { Logo } from "@/components/Logo";
 import type { SiteContent } from "@/lib/schemas";
 import { isTodoValue } from "@/lib/utils";
 
@@ -50,7 +49,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
     : false;
 
   return (
-    <footer className="relative overflow-hidden bg-[#0B1B3F] text-slate-300">
+    <footer className="relative overflow-hidden bg-[#0B1F3A] text-slate-300">
       <LedDivider />
       <div
         className="footer-glow-primary pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full blur-3xl"
@@ -67,26 +66,48 @@ export function SiteFooter({ site }: { site: SiteContent }) {
 
       <div className="relative mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: Brand + Both Taglines */}
+          {/* Column 1: Brand + One-line description + Socials + Instagram QR */}
           <div className="lg:col-span-3">
             <Link href="/" className="inline-flex items-center">
-              <Logo
-                variant="light"
-                useSvgLogo={site.useSvgLogo}
-                logoSrc={site.logo}
-                logoLightSrc={site.logoLight}
+              <img
+                src={site.logoLight}
                 alt={site.logoAlt}
+                className="logo-fade-in h-12 w-auto object-contain"
               />
             </Link>
-            <p className="mt-4 text-sm font-semibold tracking-wide text-[#38BDF8]">
-              {site.tagline}
-            </p>
-            {site.secondaryTagline && (
-              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-slate-200">
-                {site.secondaryTagline}
-              </p>
+            <p className="mt-3 text-sm leading-6 text-slate-300">{site.tagline}</p>
+
+            {validSocials.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                {validSocials.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow ${site.brandName} on ${item.label}`}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#0EA5A9] hover:bg-[#0EA5A9]/15 hover:text-white"
+                  >
+                    <SocialIcon platform={item.platform} />
+                  </a>
+                ))}
+              </div>
             )}
-            <p className="mt-3 text-sm leading-6 text-slate-300">{site.footer.summary}</p>
+
+            {site.instagramQr && qrExists && (
+              <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-2.5 backdrop-blur-sm">
+                <Image
+                  src={site.instagramQr.src}
+                  alt={site.instagramQr.alt}
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 rounded-lg bg-white object-cover p-0.5"
+                />
+                <p className="max-w-[120px] text-xs font-medium leading-snug text-slate-200">
+                  {site.instagramQr.caption}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Columns 2, 3, 4: Company, Verticals, Partners */}
@@ -131,7 +152,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-2.5 text-sm font-semibold text-[#6EE7B7] transition-colors hover:bg-[#10B981]/20"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0EA5A9]/30 bg-[#0EA5A9]/10 px-4 py-2.5 text-sm font-semibold text-[#67E8F9] transition-colors hover:bg-[#0EA5A9]/20"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp Us
@@ -151,38 +172,6 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                 )}
               </div>
             </div>
-
-            {validSocials.length > 0 && (
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                {validSocials.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow ${site.brandName} on ${item.label}`}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 hover:text-white"
-                  >
-                    <SocialIcon platform={item.platform} />
-                  </a>
-                ))}
-              </div>
-            )}
-
-            {site.instagramQr && qrExists && (
-              <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-2.5 backdrop-blur-sm">
-                <Image
-                  src={site.instagramQr.src}
-                  alt={site.instagramQr.alt}
-                  width={56}
-                  height={56}
-                  className="h-14 w-14 rounded-lg bg-white object-cover p-0.5"
-                />
-                <p className="max-w-[120px] text-xs font-medium leading-snug text-slate-200">
-                  {site.instagramQr.caption}
-                </p>
-              </div>
-            )}
           </div>
         </div>
 

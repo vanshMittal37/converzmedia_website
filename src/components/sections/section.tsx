@@ -6,8 +6,8 @@ export type SectionVariant = "white" | "slate" | "tinted" | "navy";
 const VARIANT_CLASSES: Record<SectionVariant, string> = {
   white: "bg-white text-[#475569]",
   slate: "bg-[#F8FAFC] border-y border-[#E2E8F0] text-[#475569]",
-  tinted: "bg-[#EFF6FF] border-y border-[#DBEAFE] text-[#334155]",
-  navy: "bg-[#0B1B3F] text-slate-200",
+  tinted: "bg-[#ECFEFF] border-y border-[#CCFBF1] text-[#334155]",
+  navy: "bg-[#0B1F3A] text-slate-200",
 };
 
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
