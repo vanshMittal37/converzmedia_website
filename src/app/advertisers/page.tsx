@@ -104,7 +104,7 @@ export default async function AdvertisersPage({
                 text={page.hero.title}
                 highlightPhrase="Verified, High-Intent"
                 className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="bg-gradient-to-r from-[#67E8F9] via-[#FFFFFF] to-[#38BDF8] text-[#67E8F9]"
+                highlightClassName="text-[#67E8F9]"
               />
 
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
