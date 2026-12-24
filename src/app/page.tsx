@@ -233,141 +233,134 @@ export default function HomePage() {
       {/* 2b. KEYWORD MARQUEE */}
       <Marquee items={marqueeKeywords} />
 
-      {/* 3. CPL vs CPI: E4 for CPL (large), E2 for CPI; H5; custom micro-icons */}
-      <Section id="cpl-vs-cpi" variant="white" className="relative scroll-mt-24">
-        <GradientBlobs className="opacity-40" />
-        <div className="relative">
-          <SectionHeading
-            eyebrow={page.services.eyebrow}
-            title={page.services.title}
-            subtext={page.services.subtitle}
-            align="center"
+      {/* 3. CPL vs CPI: Sculpted dark-navy swoosh left + angled layered white CPI card right */}
+      <section id="cpl-vs-cpi" className="relative scroll-mt-24 overflow-hidden bg-white py-20 lg:py-24">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 680"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="cpl-navy-curve" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#06142E" />
+              <stop offset="68%" stopColor="#0B2E45" />
+              <stop offset="100%" stopColor="#0A5C63" />
+            </linearGradient>
+          </defs>
+          <path d="M0 0H1020C930 190 880 390 730 680H0V0Z" fill="url(#cpl-navy-curve)" />
+          <path
+            d="M1020 0C950 195 905 390 765 680H720C865 390 915 190 995 0H1020Z"
+            fill="#0EA5A9"
+            fillOpacity="0.22"
           />
+        </svg>
 
-          <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
-            {/* Large CPL Image Card: E4 + H5 */}
-            <TileEntrance variant="E4" className="lg:col-span-8">
-              <TileHoverCard
-                hover="H5"
-                accentColor="#0EA5A9"
-                className="h-full rounded-3xl shadow-[0_24px_60px_-22px_rgba(14,165,169,0.32)]"
-              >
-                <div className="relative h-full overflow-hidden rounded-3xl border border-[#CCFBF1] bg-[#0B1F3A]">
-                  <Image
-                    src="/media/brand-meeting.jpg"
-                    alt="US CPL Lead Generation platform"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="tile-h5-img object-cover opacity-45 transition-transform duration-700"
-                  />
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Left: Primary CPL Service */}
+            <TileEntrance variant="E4" className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#67E8F9]">
+                <CplFormIcon className="h-4 w-4" />
+                {page.services.primary.badge}
+              </span>
+              <h2 className="mt-5 font-heading text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[3rem]">
+                Cost Per Lead (CPL){" "}
+                <span className="block text-[#67E8F9]">Lead Generation</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-200">
+                {page.services.primary.description}
+              </p>
+
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                {page.services.primary.highlights.map((item) => (
                   <div
-                    className="tile-h5-overlay absolute inset-0 transition-all duration-500"
-                    style={{
-                      background:
-                        "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(14,165,169,0.78) 60%, rgba(27,58,99,0.62) 100%)",
-                    }}
-                  />
-                  <div className="relative z-10 p-8 sm:p-10">
-                    <div className="mb-4 flex items-center justify-between gap-4">
-                      <Badge className="border-0 bg-[#0A7E82] text-[#0B1F3A]">
-                        {page.services.primary.badge}
-                      </Badge>
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/12 text-[#38BDF8] backdrop-blur-md">
-                        <CplFormIcon className="h-7 w-7" />
-                      </span>
-                    </div>
-                    <h3 className="font-heading text-3xl font-extrabold text-white sm:text-4xl">
-                      {page.services.primary.title}
-                    </h3>
-                    <p className="mt-3 max-w-2xl text-base leading-7 text-slate-100">
-                      {page.services.primary.description}
+                    key={item.title}
+                    className="rounded-2xl border border-white/15 bg-white/6 p-4 backdrop-blur-sm"
+                  >
+                    <p className="flex items-center gap-2 font-heading text-sm font-bold text-white">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0EA5A9]" aria-hidden="true" />
+                      {item.title}
                     </p>
-                    <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                      {page.services.primary.highlights.map((item) => (
-                        <div
-                          key={item.title}
-                          className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md"
-                        >
-                          <p className="flex items-center gap-2 font-heading text-sm font-bold text-white">
-                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-                            {item.title}
-                          </p>
-                          <p className="mt-1 text-xs leading-5 text-slate-200">{item.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-8">
-                      <MagneticButton href={page.services.primary.cta.href} variant="amber">
-                        {page.services.primary.cta.label}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </MagneticButton>
-                    </div>
+                    <p className="mt-1 text-xs leading-5 text-slate-300">{item.description}</p>
                   </div>
-                </div>
-              </TileHoverCard>
+                ))}
+              </div>
+
+              <div className="mt-8">
+                <MagneticButton href={page.services.primary.cta.href} variant="theme">
+                  {page.services.primary.cta.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </MagneticButton>
+              </div>
             </TileEntrance>
 
-            {/* Smaller CPI Card: E2 + H5 */}
-            <TileEntrance variant="E2" index={1} className="lg:col-span-4">
-              <TileHoverCard
-                hover="H5"
-                accentColor="#06B6D4"
-                className="flex h-full flex-col rounded-3xl shadow-[0_18px_40px_-18px_rgba(6,182,212,0.3)]"
-              >
-                <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#A5F3FC] bg-white">
-                  <div className="relative h-44 w-full overflow-hidden">
-                    <Image
-                      src="/media/brand-dashboard.jpg"
-                      alt="Mobile app install CPI secondary service"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="tile-h5-img object-cover transition-transform duration-700"
-                    />
-                    <div
-                      className="tile-h5-overlay absolute inset-0 transition-all duration-500"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, rgba(6,182,212,0.72) 0%, rgba(6,20,46,0.62) 100%)",
-                      }}
-                    />
-                    <Badge variant="cyan" className="absolute left-5 top-5 border-white/30 bg-white/95 text-[#0E7490]">
+            {/* Right: Tilted Layered White CPI Card + Teal Backing Shape + Upward Curve */}
+            <TileEntrance variant="E2" index={1} className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md pt-4">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-4 translate-y-3 rotate-[3deg] rounded-[28px] bg-[#0EA5A9]"
+                />
+                <div className="relative -rotate-[1.5deg] overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white p-7 shadow-[0_24px_60px_-20px_rgba(6,20,46,0.28)] sm:p-8">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex rounded-full bg-[#ECFEFF] px-3 py-1 text-xs font-bold text-[#0A7E82]">
                       {page.services.secondary.badge}
-                    </Badge>
-                    <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-white backdrop-blur-md">
-                      <CpiPhoneIcon className="h-7 w-7" />
+                    </span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
+                      <CpiPhoneIcon className="h-6 w-6" />
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="font-heading text-2xl font-extrabold text-[#0B1F3A]">
-                      {page.services.secondary.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-6 text-[#475569]">
-                      {page.services.secondary.description}
-                    </p>
-                    <ul className="mt-5 flex-1 space-y-2.5">
-                      {page.services.secondary.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2 text-sm text-[#334155]">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" aria-hidden="true" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6">
-                      <Link
-                        href={page.services.secondary.cta.href}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#06B6D4] px-5 py-3 text-sm font-bold text-[#0E7490] transition-colors hover:bg-[#ECFEFF]"
-                      >
-                        {page.services.secondary.cta.label}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
+
+                  <h3 className="mt-5 font-heading text-2xl font-extrabold text-[#0B1F3A]">
+                    {page.services.secondary.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
+                    {page.services.secondary.description}
+                  </p>
+
+                  {/* Clean upward curve visual (no invented stats) */}
+                  <div className="relative mt-6 overflow-hidden rounded-2xl bg-[#F8FAFC] p-4">
+                    <svg viewBox="0 0 320 96" className="h-24 w-full" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="cpi-curve-fill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#0EA5A9" stopOpacity="0.32" />
+                          <stop offset="100%" stopColor="#0EA5A9" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0 80 C45 78 65 55 110 58 C155 61 180 35 225 38 C265 40 285 18 312 14 L312 96 L0 96 Z"
+                        fill="url(#cpi-curve-fill)"
+                      />
+                      <path
+                        d="M0 80 C45 78 65 55 110 58 C155 61 180 35 225 38 C265 40 285 18 312 14"
+                        stroke="#0A7E82"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                      />
+                      <circle cx="312" cy="14" r="6" fill="#FFFFFF" stroke="#0A7E82" strokeWidth="3" />
+                    </svg>
+                    <div className="mt-2 inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-bold text-[#0B1F3A] shadow-sm">
+                      <span className="h-2 w-2 rounded-full bg-[#0EA5A9]" aria-hidden="true" />
+                      MMP Attribution Verified
                     </div>
                   </div>
+
+                  <div className="mt-6">
+                    <Link
+                      href={page.services.secondary.cta.href}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0B1F3A] bg-white px-5 py-3 text-sm font-bold text-[#0B1F3A] transition-colors hover:border-[#0A7E82] hover:bg-[#ECFEFF] hover:text-[#0A7E82]"
+                    >
+                      {page.services.secondary.cta.label}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-              </TileHoverCard>
+              </div>
             </TileEntrance>
           </div>
         </div>
-      </Section>
+      </section>
 
       {/* 4. TRAFFIC CHANNELS: 4 unique entrance + hover + micro-icon combos */}
       <Section variant="slate">

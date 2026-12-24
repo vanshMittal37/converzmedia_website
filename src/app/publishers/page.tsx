@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { GeometricHero } from "@/components/geometric-hero";
 import { PageTheme } from "@/components/page-theme";
 import { PublisherRegistrationForm } from "@/components/publisher-registration-form";
 import {
@@ -46,96 +47,26 @@ export default function PublishersPage() {
 
   return (
     <PageTheme theme={page.theme ?? "publishers"}>
-      {/* 1. FULL-BLEED PHOTO HERO: Purple -> Magenta overlay */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
-        <ParallaxImage
-          src="/media/brand-publishers.jpg"
-          alt="Performance media buyer studio desk with purple and magenta lighting"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.78) 52%, rgba(14,165,169,0.68) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
-            <Breadcrumbs
-              items={[
-                { name: site.ui.breadcrumbHome, path: "/" },
-                { name: page.hero.eyebrow, path: "/publishers" },
-              ]}
-            />
-          </div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#06B6D4]" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </span>
-
-              <RevealText
-                as="h1"
-                text={page.hero.title}
-                highlightPhrase="Direct CPL & CPI Offers"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="text-[#67E8F9]"
-              />
-
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                {page.hero.subtitle}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <MagneticButton href={page.hero.primaryButton.href} variant="theme">
-                  {page.hero.primaryButton.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </MagneticButton>
-                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
-                  {page.hero.secondaryButton.label}
-                </MagneticButton>
-              </div>
-            </div>
-
-            {/* 1. Top Strip Cards: E9 border draw + custom micro-icons */}
-            <div className="space-y-3 lg:col-span-5">
-              {[
-                { label: "Evergreen US Verticals", sublabel: "8 active CPL & CPI categories" },
-                { label: "Clear Offer Guidelines", sublabel: "No hidden rules or surprises" },
-                { label: "Direct Partner Support", sublabel: "Fast approvals & feedback" },
-              ].map((item, idx) => (
-                <TileEntrance
-                  key={item.label}
-                  variant="E9"
-                  index={idx}
-                  stagger={0.14}
-                  accentColor="#06B6D4"
-                  className={idx === 1 ? "sm:ml-6" : ""}
-                >
-                  <div className="flex items-center gap-3.5 rounded-[22px] border border-white/25 bg-white/12 px-5 py-3.5 text-white shadow-lg backdrop-blur-md">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5A9] to-[#1B3A63] text-white">
-                      <PublisherStripIcon index={idx} />
-                    </span>
-                    <div>
-                      <p className="font-heading text-sm font-bold text-white">{item.label}</p>
-                      <p className="text-xs text-slate-200">{item.sublabel}</p>
-                    </div>
-                  </div>
-                </TileEntrance>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. CLEAN ARCH GEOMETRIC HERO (Zero color blur) */}
+      <GeometricHero
+        variant="arch"
+        breadcrumbs={[
+          { name: site.ui.breadcrumbHome, path: "/" },
+          { name: page.hero.eyebrow, path: "/publishers" },
+        ]}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        highlightPhrase="Direct CPL & CPI Offers"
+        subtitle={page.hero.subtitle}
+        imageSrc="/media/brand-publishers.jpg"
+        imageAlt="Affiliate manager speaking with a publisher partner"
+        primaryButton={page.hero.primaryButton}
+        secondaryButton={page.hero.secondaryButton}
+        chips={[
+          { label: "Evergreen Verticals", sublabel: "Active CPL & CPI" },
+          { label: "Direct Support", sublabel: "Fast partner approvals" },
+        ]}
+      />
 
       {/* 2. WHITE: Why Publish With Us (6 cards) — E10 staggered 3D turn + H10 magnetic + micro-icons */}
       <Section variant="white">
@@ -262,7 +193,7 @@ export default function PublishersPage() {
           alt=""
           fill
           sizes="100vw"
-          className="scale-105 object-cover blur-[2px]"
+          className="scale-105 object-cover"
           aria-hidden="true"
         />
         <div

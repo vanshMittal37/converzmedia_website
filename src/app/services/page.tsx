@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { GeometricHero } from "@/components/geometric-hero";
 import { JsonLd } from "@/components/json-ld";
 import { PageTheme } from "@/components/page-theme";
 import {
@@ -83,96 +84,27 @@ export default function ServicesPage() {
         })}
       />
 
-      {/* 1. FULL-BLEED PHOTO HERO: Teal -> Emerald overlay + RevealText + Breadcrumb + Floating Glass Chips */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
-        <ParallaxImage
-          src="/media/brand-media-buying.jpg"
-          alt="Teal and emerald glass prisms representing ConverzMedia services"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(10,126,130,0.78) 52%, rgba(14,165,169,0.62) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
-            <Breadcrumbs
-              items={[
-                { name: site.ui.breadcrumbHome, path: "/" },
-                { name: page.hero.eyebrow, path: "/services" },
-              ]}
-            />
-          </div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#0EA5A9]" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </span>
-
-              <RevealText
-                as="h1"
-                text={page.hero.title}
-                highlightPhrase="Around Results"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName=" text-[#67E8F9]"
-              />
-
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                {page.hero.subtitle}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <MagneticButton href={page.hero.primaryButton.href} variant="amber">
-                  {page.hero.primaryButton.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </MagneticButton>
-                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
-                  {page.hero.secondaryButton.label}
-                </MagneticButton>
-              </div>
-            </div>
-
-            <div className="space-y-3 lg:col-span-5">
-              <TileEntrance variant="E8" index={0} stagger={0.14}>
-                <FloatingGlassCard
-                  label="CPL Primary Model"
-                  sublabel="Pay for qualified US leads"
-                  icon="check"
-                  delay={0}
-                />
-              </TileEntrance>
-              <TileEntrance variant="E8" index={1} stagger={0.14}>
-                <FloatingGlassCard
-                  label="Real-Time API & Ping-Post"
-                  sublabel="Schema-matched delivery"
-                  icon="zap"
-                  delay={0.9}
-                  className="sm:ml-6"
-                />
-              </TileEntrance>
-              <TileEntrance variant="E8" index={2} stagger={0.14}>
-                <FloatingGlassCard
-                  label="Secondary CPI Service"
-                  sublabel="Clean iOS & Android installs"
-                  icon="shield"
-                  delay={1.8}
-                />
-              </TileEntrance>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. SCULPTED NAVY-LEFT + TRAPEZIUM UN-BLURRED PHOTO HERO */}
+      <GeometricHero
+        variant="trapezium"
+        darkLeft
+        breadcrumbs={[
+          { name: site.ui.breadcrumbHome, path: "/" },
+          { name: page.hero.eyebrow, path: "/services" },
+        ]}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        highlightPhrase="Around Results"
+        subtitle={page.hero.subtitle}
+        imageSrc="/media/brand-media-buying.jpg"
+        imageAlt="Media buyer managing campaigns at dual monitors"
+        primaryButton={page.hero.primaryButton}
+        secondaryButton={page.hero.secondaryButton}
+        chips={[
+          { label: "CPL Primary Model", sublabel: "Qualified US leads" },
+          { label: "Real-Time API", sublabel: "Schema-matched post" },
+        ]}
+      />
 
       {/* Sticky Sub-Nav */}
       <nav

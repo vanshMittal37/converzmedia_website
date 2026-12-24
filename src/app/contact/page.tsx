@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Facebook, Globe, Instagram, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { GeometricHero } from "@/components/geometric-hero";
 import { Button } from "@/components/ui/button";
 import { PageTheme } from "@/components/page-theme";
 import { ContactForm } from "@/components/contact-form";
@@ -93,77 +94,27 @@ export default async function ContactPage({
 
   return (
     <PageTheme theme={page.theme ?? "contact"}>
-      {/* 1. FULL-BLEED PHOTO HERO: Sky -> Violet overlay + Floating Glass Chips */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] pb-28 pt-14 sm:pb-32 sm:pt-20">
-        <ParallaxImage
-          src="/media/brand-reception.jpg"
-          alt="Sunlit modern office lounge welcoming Converz Media partners"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(14,165,233,0.74) 52%, rgba(14,165,169,0.68) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+      {/* 1. CLEAN PILL-SPLIT GEOMETRIC HERO (Zero color blur) */}
+      <GeometricHero
+        variant="pill-split"
+        breadcrumbs={[
+          { name: site.ui.breadcrumbHome, path: "/" },
+          { name: page.hero.eyebrow, path: "/contact" },
+        ]}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        highlightPhrase="Talk"
+        subtitle={page.hero.subtitle}
+        imageSrc="/media/brand-reception.jpg"
+        imageAlt="Modern Converz Media office reception"
+        chips={[
+          { label: site.contact.email, sublabel: "Partnerships inbox" },
+          { label: site.contact.address, sublabel: "India & International" },
+        ]}
+      />
 
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
-            <Breadcrumbs
-              items={[
-                { name: site.ui.breadcrumbHome, path: "/" },
-                { name: page.hero.eyebrow, path: "/contact" },
-              ]}
-            />
-          </div>
-
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#38BDF8]" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </span>
-
-              <RevealText
-                as="h1"
-                text={page.hero.title}
-                highlightPhrase="Talk"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[4rem] lg:leading-[1.06]"
-                highlightClassName=" text-[#67E8F9]"
-              />
-
-              <p className="mt-5 max-w-xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                {page.hero.subtitle}
-              </p>
-            </div>
-
-            <div className="space-y-3 lg:col-span-5">
-              <FloatingGlassCard
-                label={site.contact.email}
-                sublabel="Direct partnerships inbox"
-                icon="check"
-                delay={0}
-              />
-              <FloatingGlassCard
-                label={site.contact.address}
-                sublabel="India & International Markets"
-                icon="zap"
-                delay={0.8}
-                className="sm:ml-6"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. OVERLAPPING CONTACT CARDS */}
-      <section className="relative z-10 -mt-16 pb-16">
+      {/* 2. CONTACT CARDS */}
+      <section className="bg-[#F8FAFC] py-16">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className={`grid gap-6 ${whatsappConfigured ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
             <TileEntrance variant="E5" index={0} stagger={0.12}>
@@ -247,7 +198,7 @@ export default async function ContactPage({
           alt=""
           fill
           sizes="100vw"
-          className="scale-105 object-cover blur-[2px]"
+          className="scale-105 object-cover"
           aria-hidden="true"
         />
         <div

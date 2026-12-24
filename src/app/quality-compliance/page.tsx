@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { GeometricHero } from "@/components/geometric-hero";
 import { PageTheme } from "@/components/page-theme";
 import {
   GradientBlobs,
@@ -47,95 +48,26 @@ export default function QualityCompliancePage() {
 
   return (
     <PageTheme theme={page.theme ?? "quality"}>
-      {/* 1. FULL-BLEED PHOTO HERO: Emerald -> Sky overlay */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
-        <ParallaxImage
-          src="/media/brand-quality.jpg"
-          alt="Sunlit architectural glass corridor representing lead quality and compliance"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(10,126,130,0.78) 52%, rgba(14,165,233,0.64) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
-            <Breadcrumbs
-              items={[
-                { name: site.ui.breadcrumbHome, path: "/" },
-                { name: page.hero.eyebrow, path: "/quality-compliance" },
-              ]}
-            />
-          </div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#0EA5A9]" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </span>
-
-              <RevealText
-                as="h1"
-                text={page.hero.title}
-                highlightPhrase="Every Step"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="text-[#67E8F9]"
-              />
-
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                {page.hero.subtitle}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <MagneticButton href={page.hero.primaryButton.href} variant="amber">
-                  {page.hero.primaryButton.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </MagneticButton>
-                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
-                  {page.hero.secondaryButton.label}
-                </MagneticButton>
-              </div>
-            </div>
-
-            {/* 1. Top Strip: E2 spring scale + self-drawing ticks */}
-            <div className="space-y-3 lg:col-span-5">
-              {[
-                { label: "Consent Captured", sublabel: "Clear affirmative disclosures" },
-                { label: "Dedupe & Geo Match", sublabel: "Real-time pre-delivery gates" },
-                { label: "Sub-ID Traceability", sublabel: "Source-level audit visibility" },
-              ].map((item, idx) => (
-                <TileEntrance
-                  key={item.label}
-                  variant="E2"
-                  index={idx}
-                  stagger={0.12}
-                  className={idx === 1 ? "sm:ml-6" : ""}
-                >
-                  <div className="flex items-center gap-3.5 rounded-2xl border border-white/25 bg-white/12 px-5 py-3.5 text-white shadow-lg backdrop-blur-md">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0A7E82] to-[#0EA5E9] text-white">
-                      <DrawCheckIcon delay={0.2 + idx * 0.14} className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="font-heading text-sm font-bold text-white">{item.label}</p>
-                      <p className="text-xs text-slate-200">{item.sublabel}</p>
-                    </div>
-                  </div>
-                </TileEntrance>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. CLEAN SQUARE-OFFSET GEOMETRIC HERO (Zero color blur) */}
+      <GeometricHero
+        variant="square-offset"
+        breadcrumbs={[
+          { name: site.ui.breadcrumbHome, path: "/" },
+          { name: page.hero.eyebrow, path: "/quality-compliance" },
+        ]}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        highlightPhrase="Every Step"
+        subtitle={page.hero.subtitle}
+        imageSrc="/media/brand-quality.jpg"
+        imageAlt="Analyst reviewing lead validation shield and checks"
+        primaryButton={page.hero.primaryButton}
+        secondaryButton={page.hero.secondaryButton}
+        chips={[
+          { label: "Consent Captured", sublabel: "Affirmative disclosures" },
+          { label: "Dedupe & Geo Match", sublabel: "Pre-delivery gates" },
+        ]}
+      />
 
       {/* 2. WHITE: Vertical 5-Stage Validation Pipeline w/ Glowing Lead Dot & Red Bot Block */}
       <Section variant="white">

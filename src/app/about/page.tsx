@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { GeometricHero } from "@/components/geometric-hero";
 import { PageTheme } from "@/components/page-theme";
 import {
   FloatingGlassCard,
@@ -47,91 +48,26 @@ export default function AboutPage() {
 
   return (
     <PageTheme theme={page.theme ?? "about"}>
-      {/* 1. FULL-BLEED PHOTO HERO: Indigo -> Pink overlay + RevealText + Breadcrumb + Floating Glass Chips */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
-        <ParallaxImage
-          src="/media/brand-reception.jpg"
-          alt="ConverzMedia strategy team collaborating in a bright studio"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.74) 50%, rgba(14,165,169,0.58) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
-            <Breadcrumbs
-              items={[
-                { name: site.ui.breadcrumbHome, path: "/" },
-                { name: page.hero.eyebrow, path: "/about" },
-              ]}
-            />
-          </div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#06B6D4]" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </span>
-
-              <RevealText
-                as="h1"
-                text={page.hero.title}
-                highlightPhrase="US Market"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName=" text-[#67E8F9]"
-              />
-
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                {page.hero.subtitle}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <MagneticButton href={page.hero.primaryButton.href} variant="amber">
-                  {page.hero.primaryButton.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </MagneticButton>
-                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
-                  {page.hero.secondaryButton.label}
-                </MagneticButton>
-              </div>
-            </div>
-
-            {/* Floating Glass Chips */}
-            <div className="space-y-3 lg:col-span-5">
-              <FloatingGlassCard
-                label="Data + Media + Creative"
-                sublabel="Connected acquisition workflow"
-                icon="zap"
-                delay={0}
-              />
-              <FloatingGlassCard
-                label="US-Focused Partner"
-                sublabel="Primary CPL • Secondary CPI"
-                icon="check"
-                delay={0.8}
-                className="sm:ml-6"
-              />
-              <FloatingGlassCard
-                label="Quality Over Volume"
-                sublabel="Documented pre-delivery standards"
-                icon="shield"
-                delay={1.6}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. CLEAN CIRCLE GEOMETRIC HERO (Zero color blur) */}
+      <GeometricHero
+        variant="circle"
+        breadcrumbs={[
+          { name: site.ui.breadcrumbHome, path: "/" },
+          { name: page.hero.eyebrow, path: "/about" },
+        ]}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        highlightPhrase="US Advertisers"
+        subtitle={page.hero.subtitle}
+        imageSrc="/media/brand-reception.jpg"
+        imageAlt="Converz Media reception office"
+        primaryButton={page.hero.primaryButton}
+        secondaryButton={page.hero.secondaryButton}
+        chips={[
+          { label: "Data + Media + Creative", sublabel: "Connected workflow" },
+          { label: "Quality Over Volume", sublabel: "Validated standards" },
+        ]}
+      />
 
       {/* 2. WHITE: Overlapping Dual-Photo Collage + Story / Mission */}
       <Section variant="white">

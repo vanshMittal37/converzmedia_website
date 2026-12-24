@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { GeometricHero } from "@/components/geometric-hero";
 import { PageTheme } from "@/components/page-theme";
 import { AdvertiserInquiryForm } from "@/components/advertiser-inquiry-form";
 import { AnimatedReportingChart } from "@/components/home/animated-reporting-chart";
@@ -62,96 +63,27 @@ export default async function AdvertisersPage({
 
   return (
     <PageTheme theme={page.theme ?? "advertisers"}>
-      {/* 1. FULL-BLEED PHOTO HERO: Deep Navy -> Blue + Amber accents */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-28 sm:pt-20">
-        <ParallaxImage
-          src="/media/brand-meeting.jpg"
-          alt="Executive strategy room representing US CPL advertisers"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.95) 0%, rgba(27,58,99,0.82) 55%, rgba(14,165,169,0.68) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
-            <Breadcrumbs
-              items={[
-                { name: site.ui.breadcrumbHome, path: "/" },
-                { name: page.hero.eyebrow, path: "/advertisers" },
-              ]}
-            />
-          </div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0A7E82]/40 bg-[#0A7E82]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#67E8F9] backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#0A7E82]" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </span>
-
-              <RevealText
-                as="h1"
-                text={page.hero.title}
-                highlightPhrase="Verified, High-Intent"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-                highlightClassName="text-[#67E8F9]"
-              />
-
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
-                {page.hero.subtitle}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <MagneticButton href={page.hero.primaryButton.href} variant="amber">
-                  {page.hero.primaryButton.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </MagneticButton>
-                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
-                  {page.hero.secondaryButton.label}
-                </MagneticButton>
-              </div>
-            </div>
-
-            <div className="space-y-3 lg:col-span-5">
-              <TileEntrance variant="E14" index={0} stagger={0.14}>
-                <FloatingGlassCard
-                  label="Verified US CPL Leads"
-                  sublabel="Filtered to your buyer spec"
-                  icon="shield"
-                  delay={0}
-                />
-              </TileEntrance>
-              <TileEntrance variant="E14" index={1} stagger={0.14}>
-                <FloatingGlassCard
-                  label="Real-Time CRM Post"
-                  sublabel="API, webhook & ping-post"
-                  icon="zap"
-                  delay={0.9}
-                  className="sm:ml-6"
-                />
-              </TileEntrance>
-              <TileEntrance variant="E14" index={2} stagger={0.14}>
-                <FloatingGlassCard
-                  label="Sub-ID Transparency"
-                  sublabel="Full source-level visibility"
-                  icon="check"
-                  delay={1.8}
-                />
-              </TileEntrance>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. SCULPTED NAVY-LEFT + ANGLED TILTED PHOTO HERO (Zero color blur) */}
+      <GeometricHero
+        variant="angled"
+        darkLeft
+        breadcrumbs={[
+          { name: site.ui.breadcrumbHome, path: "/" },
+          { name: page.hero.eyebrow, path: "/advertisers" },
+        ]}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        highlightPhrase="Verified, High-Intent"
+        subtitle={page.hero.subtitle}
+        imageSrc="/media/brand-meeting.jpg"
+        imageAlt="Strategy meeting reviewing US CPL campaign goals"
+        primaryButton={page.hero.primaryButton}
+        secondaryButton={page.hero.secondaryButton}
+        chips={[
+          { label: "Verified US CPL Leads", sublabel: "Filtered to spec" },
+          { label: "Sub-ID Transparency", sublabel: "Source-level clarity" },
+        ]}
+      />
 
       {/* 2. WHITE: Why Advertisers Choose (6 cards): E6 diagonal cascade + H3 rotating border + micro-icons */}
       <Section variant="white">
@@ -421,7 +353,7 @@ export default async function AdvertisersPage({
           alt=""
           fill
           sizes="100vw"
-          className="object-cover blur-[2px] scale-105"
+          className="object-cover scale-105"
           aria-hidden="true"
         />
         <div
