@@ -257,9 +257,12 @@ export function SiteHeader({ site }: { site: SiteContent }) {
           <Button
             asChild
             size="sm"
-            className="border-0 bg-[#0A7E82] text-white hover:bg-[#08696D]"
+            className="rounded-full border-0 bg-[#0A7E82] px-5 text-white hover:bg-[#08696D]"
           >
-            <Link href={site.nav.primaryCta.href}>{site.nav.primaryCta.label}</Link>
+            <Link href={site.nav.primaryCta.href}>
+              {site.nav.primaryCta.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </Button>
         </div>
 

@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Users, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PageTheme } from "@/components/page-theme";
 import {
-  FloatingGlassCard,
   GradientBlobs,
-  HorizontalScroll,
   MagneticButton,
   Marquee,
   ParallaxImage,
@@ -86,112 +84,146 @@ export default function HomePage() {
 
   return (
     <PageTheme theme={page.theme ?? "home"}>
-      {/* 1. FULL-SCREEN HERO: ParallaxImage + diagonal theme overlay + GradientBlobs + RevealText + 2 MagneticButtons + FloatingGlassCards + scroll-down indicator */}
-      <section className="relative flex min-h-[calc(100svh-76px)] items-center overflow-hidden bg-[#0B1F3A] py-16 sm:py-20">
-        <ParallaxImage
-          src={page.hero.backgroundImage ?? "/media/brand-home-hero.jpg"}
-          alt="Modern marketing team reviewing US CPL analytics on screens"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-55"
-        />
-
-        {/* Diagonal Theme Gradient Overlay (blue -> violet -> cyan) */}
-        <div
+      {/* 1. CLEAN WHITE HERO MATCHING CLIENT DESIGN REFERENCE */}
+      <section className="relative overflow-hidden bg-white pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
+        {/* Soft flowing pale-teal abstract wave curves behind right side */}
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(14,165,169,0.74) 45%, rgba(27,58,99,0.64) 72%, rgba(6,182,212,0.58) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+          viewBox="0 0 1440 760"
+          fill="none"
+          preserveAspectRatio="xMaxYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <path
+            d="M840 -40C980 60 1060 180 1200 180C1320 180 1400 120 1480 40V760H760C830 620 960 520 1120 480C1280 440 1380 340 1480 240"
+            fill="#ECFEFF"
+            fillOpacity="0.85"
+          />
+          <path
+            d="M1140 -20C1220 90 1310 150 1460 160V760H960C1060 660 1200 580 1340 500C1400 465 1440 420 1480 370"
+            fill="#CCFBF1"
+            fillOpacity="0.45"
+          />
+        </svg>
 
         <div className="relative mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Left Column: Pill, H1, Subtext, 2 Buttons */}
+            <div className="lg:col-span-6">
+              <span className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-bold text-[#0B1F3A] shadow-[0_2px_10px_-4px_rgba(6,20,46,0.1)] sm:text-sm">
+                {/* Clean inline US flag SVG */}
+                <svg
+                  viewBox="0 0 24 16"
+                  className="h-3.5 w-5 shrink-0 overflow-hidden rounded-[2px] border border-slate-200"
+                  aria-hidden="true"
+                >
+                  <rect width="24" height="16" fill="#FFFFFF" />
+                  <rect y="0" width="24" height="1.23" fill="#B22234" />
+                  <rect y="2.46" width="24" height="1.23" fill="#B22234" />
+                  <rect y="4.92" width="24" height="1.23" fill="#B22234" />
+                  <rect y="7.38" width="24" height="1.23" fill="#B22234" />
+                  <rect y="9.84" width="24" height="1.23" fill="#B22234" />
+                  <rect y="12.3" width="24" height="1.23" fill="#B22234" />
+                  <rect y="14.76" width="24" height="1.24" fill="#B22234" />
+                  <rect width="10" height="8.6" fill="#3C3B6E" />
+                </svg>
                 {page.hero.eyebrow}
               </span>
 
               <RevealText
                 as="h1"
                 text={page.hero.title}
-                highlightPhrase="Real, Verified Customers"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
-                highlightClassName=" text-[#67E8F9]"
+                highlightPhrase="Verified Customers"
+                className="font-heading text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0B1F3A] sm:text-5xl lg:text-[3.5rem]"
+                highlightClassName="text-[#0A7E82]"
               />
 
-              <p className="mt-6 max-w-xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
+              <p className="mt-6 max-w-lg text-base leading-7 text-[#475569] sm:text-[1.0625rem] sm:leading-8">
                 {page.hero.subtitle}
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <MagneticButton href={page.hero.primaryButton.href} variant="amber">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <MagneticButton href={page.hero.primaryButton.href} variant="theme">
                   {page.hero.primaryButton.label}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </MagneticButton>
-                <MagneticButton href={page.hero.secondaryButton.href} variant="outline-light">
+                <Link
+                  href={page.hero.secondaryButton.href}
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[#0B1F3A] bg-white px-7 text-sm font-bold text-[#0B1F3A] transition-colors duration-200 hover:border-[#0A7E82] hover:bg-[#ECFEFF] hover:text-[#0A7E82] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5A9] focus-visible:ring-offset-2 sm:text-base"
+                >
                   {page.hero.secondaryButton.label}
-                </MagneticButton>
+                </Link>
               </div>
             </div>
 
-            {/* Orbiting Floating Glass UI Cards */}
-            <div className="relative lg:col-span-5">
-              <div className="relative mx-auto max-w-md rounded-3xl border border-white/25 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
-                <div className="relative h-64 overflow-hidden rounded-2xl sm:h-72">
+            {/* Right Column: Bright Team Photo w/ Soft Teal Offset Frame + Overlapping White 3-Column Trust Card */}
+            <div className="relative lg:col-span-6">
+              {/* Soft pale-teal backdrop frame */}
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-4 -left-4 right-6 top-5 rounded-[36px] bg-[#CCFBF1]/75 sm:-bottom-5 sm:-left-5"
+              />
+
+              <div className="relative">
+                {/* Main crisp photo — zero dark overlay */}
+                <div className="relative h-[320px] w-full overflow-hidden rounded-[28px] border border-white/80 bg-[#F8FAFC] shadow-[0_24px_60px_-24px_rgba(6,20,46,0.22)] sm:h-[390px] lg:h-[420px]">
                   <Image
                     src="/media/brand-team.jpg"
-                    alt="US performance campaign strategists collaborating"
+                    alt="Converz Media team collaborating in the office"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                  />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(6,20,46,0.12) 0%, rgba(6,20,46,0.6) 100%)",
-                    }}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
                   />
                 </div>
 
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-1">
-                  <FloatingGlassCard
-                    label="Lead validated ✓"
-                    sublabel="Dedupe, syntax & geo matched"
-                    icon="check"
-                    delay={0}
-                  />
-                  <FloatingGlassCard
-                    label="Consent captured"
-                    sublabel="Clear affirmative disclosure"
-                    icon="shield"
-                    delay={0.9}
-                  />
-                  <FloatingGlassCard
-                    label="Delivered to CRM in real time"
-                    sublabel="Sub-ID tagged API / ping-post"
-                    icon="zap"
-                    delay={1.7}
-                  />
+                {/* Overlapping white 3-column trust strip card */}
+                <div className="relative z-10 mx-3 -mt-12 grid grid-cols-1 divide-y divide-[#E2E8F0] rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-[0_20px_48px_-16px_rgba(6,20,46,0.16)] sm:mx-5 sm:-mt-14 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:p-5">
+                  <div className="flex items-center gap-3 py-2.5 sm:px-3 sm:py-1">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
+                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-heading text-sm font-bold leading-tight text-[#0B1F3A]">
+                        Lead Validated
+                      </p>
+                      <p className="mt-0.5 text-xs leading-snug text-[#64748B]">
+                        Dedupe &amp; geo-matched
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 py-2.5 sm:px-4 sm:py-1">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
+                      <Users className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-heading text-sm font-bold leading-tight text-[#0B1F3A]">
+                        Consent Captured
+                      </p>
+                      <p className="mt-0.5 text-xs leading-snug text-[#64748B]">
+                        Clear &amp; compliant
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 py-2.5 sm:px-4 sm:py-1">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
+                      <Zap className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-heading text-sm font-bold leading-tight text-[#0B1F3A]">
+                        CRM Delivery
+                      </p>
+                      <p className="mt-0.5 text-xs leading-snug text-[#64748B]">
+                        Real-time &amp; reliable
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-
-          {/* Scroll-down indicator */}
-          <a
-            href="#cpl-vs-cpi"
-            aria-label="Scroll down"
-            className="mt-12 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-200 transition-colors hover:text-white lg:mt-16"
-          >
-            <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
-            Scroll to explore
-          </a>
         </div>
       </section>
 
