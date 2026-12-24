@@ -55,16 +55,18 @@ export function GeometricHero({
     <section
       className={cn(
         "relative overflow-hidden py-14 sm:py-20 lg:py-24",
-        isDark ? "bg-white" : "bg-white"
+        isDark
+          ? "bg-[linear-gradient(160deg,#06142E_0%,#0B2E45_68%,#0A5C63_100%)] lg:bg-white lg:bg-none"
+          : "bg-white"
       )}
     >
-      {/* Clean sculpted curved/diagonal vector backdrop (no blur, no rainbow fog) */}
+      {/* Clean sculpted curved/diagonal vector backdrop (desktop only for darkLeft split so mobile white text always has full navy contrast) */}
       {isDark ? (
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 680"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
         >
           <defs>
             <linearGradient id="geo-dark-left" x1="0" y1="0" x2="1" y2="1">

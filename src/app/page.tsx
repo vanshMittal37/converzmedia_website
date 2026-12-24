@@ -233,13 +233,16 @@ export default function HomePage() {
       {/* 2b. KEYWORD MARQUEE */}
       <Marquee items={marqueeKeywords} />
 
-      {/* 3. CPL vs CPI: Sculpted dark-navy swoosh left + angled layered white CPI card right */}
-      <section id="cpl-vs-cpi" className="relative scroll-mt-24 overflow-hidden bg-white py-20 lg:py-24">
+      {/* 3. CPL vs CPI: Full navy on mobile/tablet; sculpted dark-navy swoosh left + white right on desktop */}
+      <section
+        id="cpl-vs-cpi"
+        className="relative scroll-mt-24 overflow-hidden bg-[linear-gradient(160deg,#06142E_0%,#0B2E45_68%,#0A5C63_100%)] py-20 lg:bg-white lg:bg-none lg:py-24"
+      >
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 680"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
         >
           <defs>
             <linearGradient id="cpl-navy-curve" x1="0" y1="0" x2="1" y2="1">
