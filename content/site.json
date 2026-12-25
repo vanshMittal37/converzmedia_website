@@ -50,7 +50,7 @@
       "slug": "auto-insurance",
       "tier": "primary",
       "name": "Auto Insurance",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "Car",
       "shortDescription": "State-filtered US drivers comparing auto coverage quotes."
     },
@@ -58,7 +58,7 @@
       "slug": "home-insurance",
       "tier": "primary",
       "name": "Home Insurance",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "Home",
       "shortDescription": "Homeowner demand for property coverage and home services."
     },
@@ -66,7 +66,7 @@
       "slug": "loans",
       "tier": "primary",
       "name": "Loans & Lending",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "Landmark",
       "shortDescription": "US borrowers evaluating personal loans and lending options."
     },
@@ -74,7 +74,7 @@
       "slug": "debt-relief",
       "tier": "primary",
       "name": "Debt Relief",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "WalletCards",
       "shortDescription": "Consumers reviewing structured unsecured debt relief programs."
     },
@@ -82,7 +82,7 @@
       "slug": "education",
       "tier": "additional",
       "name": "Education",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "GraduationCap",
       "shortDescription": "Prospective US students exploring degrees and trade programs."
     },
@@ -90,7 +90,7 @@
       "slug": "sweepstakes",
       "tier": "additional",
       "name": "Sweepstakes",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "Gift",
       "shortDescription": "Transparent US promotional opt-in and sweepstakes campaigns."
     },
@@ -98,7 +98,7 @@
       "slug": "gaming",
       "tier": "additional",
       "name": "Gaming",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "Gamepad2",
       "shortDescription": "Player acquisition via CPL registrations and CPI installs."
     },
@@ -106,7 +106,7 @@
       "slug": "app-installs",
       "tier": "additional",
       "name": "Mobile App Installs",
-      "color": "#0EA5A9",
+      "color": "#0B63F6",
       "icon": "Smartphone",
       "shortDescription": "Secondary CPI service for clean iOS and Android installs."
     }

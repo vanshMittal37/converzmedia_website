@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { PageThemeName } from "@/lib/themes";
 
 /**
- * Unified single-palette wrapper (navy #06142E / #0B1F3A / #1B3A63, teal #0EA5A9, white #FFFFFF).
+ * Unified single-palette wrapper (navy #071633 / #0A1F44 / #1E3A6E, electric blue #0B63F6, white #FFFFFF).
  * Accepts optional legacy props so callers don't break.
  */
 export function PageTheme({

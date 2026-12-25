@@ -35,14 +35,14 @@ export function QualityVerticalPipeline({
       {/* Vertical track */}
       <div className="absolute bottom-4 left-4 top-4 w-1 rounded-full bg-[#CBD5E1] sm:left-6">
         <motion.div
-          className="w-full origin-top rounded-full bg-gradient-to-b from-[#0A7E82] via-[#0EA5A9] to-[#0EA5E9]"
+          className="w-full origin-top rounded-full bg-gradient-to-b from-[#0B63F6] via-[#0B63F6] to-[#0EA5E9]"
           style={{ height: "100%", scaleY: prefersReduced ? 1 : lineScaleY }}
         />
         {!prefersReduced && (
           <motion.span
             aria-hidden="true"
             style={{ top: dotTop }}
-            className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0EA5A9] shadow-[0_0_18px_5px_rgba(14,165,169,0.65)]"
+            className="absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0B63F6] shadow-[0_0_18px_5px_rgba(11,99,246,0.65)]"
           />
         )}
       </div>
@@ -58,7 +58,7 @@ export function QualityVerticalPipeline({
               className={cn(
                 "relative flex flex-col gap-3 rounded-3xl border p-6 transition-all duration-500 sm:flex-row sm:items-center sm:justify-between sm:p-7",
                 passed
-                  ? "border-[#0EA5A9]/60 bg-[#ECFEFF]/65 shadow-[0_18px_36px_-22px_rgba(10,126,130,0.35)]"
+                  ? "border-[#0B63F6]/60 bg-[#EEF4FF]/65 shadow-[0_18px_36px_-22px_rgba(11,99,246,0.35)]"
                   : "border-[#E2E8F0] bg-white shadow-sm"
               )}
             >
@@ -68,7 +68,7 @@ export function QualityVerticalPipeline({
                 className={cn(
                   "absolute -left-[41px] top-7 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold transition-all duration-500 sm:-left-[51px]",
                   passed
-                    ? "bg-[#0EA5A9] text-white shadow-[0_0_14px_rgba(14,165,169,0.55)]"
+                    ? "bg-[#0B63F6] text-white shadow-[0_0_14px_rgba(11,99,246,0.55)]"
                     : "bg-[#E2E8F0] text-[#475569]"
                 )}
               >
@@ -77,16 +77,16 @@ export function QualityVerticalPipeline({
 
               <div className="flex-1">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[#0A7E82]">
+                  <span className="font-mono text-xs font-bold text-[#0B63F6]">
                     STAGE {step.number}
                   </span>
                   {passed && (
-                    <span className="rounded-full bg-[#0EA5A9]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#0A7E82]">
+                    <span className="rounded-full bg-[#0B63F6]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#0B63F6]">
                       Cleared
                     </span>
                   )}
                 </div>
-                <h3 className="mt-1.5 font-heading text-xl font-extrabold text-[#0B1F3A]">
+                <h3 className="mt-1.5 font-heading text-xl font-extrabold text-[#0A1F44]">
                   {step.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-6 text-[#475569]">{step.description}</p>
@@ -136,7 +136,7 @@ export function PublisherStandardIcon({ index, className }: { index: number; cla
         <path d="M2.5 13s4-6 10.5-6 10.5 6 10.5 6-4 6-10.5 6-10.5-6-10.5-6z" stroke="currentColor" strokeWidth="1.8" />
         <motion.path
           d="M9.5 13l2.3 2.3L16.5 10.5"
-          stroke="#0A7E82"
+          stroke="#0B63F6"
           strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -227,7 +227,7 @@ export function ZeroBlackBoxTile({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,126,130,0.16) 0%, rgba(6,20,46,0.84) 100%)",
+              "linear-gradient(180deg, rgba(11,99,246,0.16) 0%, rgba(7,22,51,0.84) 100%)",
           }}
         />
 
@@ -237,14 +237,14 @@ export function ZeroBlackBoxTile({
             {active && (
               <motion.div
                 aria-hidden="true"
-                className="absolute -top-3 h-10 w-10 rounded-full bg-[#38BDF8]/65 blur-xl"
+                className="absolute -top-3 h-10 w-10 rounded-full bg-[#60A5FA]/65 blur-xl"
                 animate={{ opacity: [0.3, 0.95, 0.3], scale: [0.8, 1.35, 0.8] }}
                 transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
               />
             )}
             <svg viewBox="0 0 48 48" fill="none" className="relative h-14 w-14" aria-hidden="true">
               {/* Box base */}
-              <path d="M8 22h32v18a2 2 0 01-2 2H10a2 2 0 01-2-2V22z" fill="#0B1F3A" stroke="#67E8F9" strokeWidth="2.2" />
+              <path d="M8 22h32v18a2 2 0 01-2 2H10a2 2 0 01-2-2V22z" fill="#0A1F44" stroke="#60A5FA" strokeWidth="2.2" />
               {/* Spilling light beams */}
               <motion.path
                 d="M14 22l-4-14h28l-4 14H14z"
@@ -255,7 +255,7 @@ export function ZeroBlackBoxTile({
               {/* Opening lid */}
               <motion.path
                 d="M6 22l6-8h12"
-                stroke="#67E8F9"
+                stroke="#60A5FA"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 animate={active ? { rotate: [0, -28, 0] } : { rotate: -22 }}
@@ -264,7 +264,7 @@ export function ZeroBlackBoxTile({
               />
               <motion.path
                 d="M42 22l-6-8H24"
-                stroke="#38BDF8"
+                stroke="#60A5FA"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 animate={active ? { rotate: [0, 28, 0] } : { rotate: 22 }}
@@ -273,8 +273,8 @@ export function ZeroBlackBoxTile({
               />
               <defs>
                 <linearGradient id="spill-light" x1="24" y1="8" x2="24" y2="22" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
-                  <stop offset="100%" stopColor="#67E8F9" stopOpacity="0.85" />
+                  <stop offset="0%" stopColor="#60A5FA" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.85" />
                 </linearGradient>
               </defs>
             </svg>

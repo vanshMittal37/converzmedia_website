@@ -2,15 +2,13 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { getIcon } from "@/lib/icons";
-import { hexToRgba } from "@/lib/utils";
 
 export function VerticalHeroIcon({
   icon,
-  color,
   model,
 }: {
   icon: string;
-  color: string;
+  color?: string;
   model: string;
 }) {
   const prefersReduced = useReducedMotion();
@@ -18,18 +16,17 @@ export function VerticalHeroIcon({
 
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, scale: 0.72, rotate: -10 }}
+      initial={prefersReduced ? false : { opacity: 0, scale: 0.78, rotate: -8 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto flex h-44 w-44 flex-col items-center justify-center rounded-[2.25rem] border border-white/30 bg-white/14 text-white shadow-[0_28px_64px_-16px_rgba(6,20,46,0.45)] backdrop-blur-xl sm:h-52 sm:w-52"
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto flex h-44 w-44 flex-col items-center justify-center rounded-[2rem] border border-[#DCE9FF] bg-[#EEF4FF] text-[#0B63F6] shadow-[0_24px_56px_-18px_rgba(11,99,246,0.28)] sm:h-52 sm:w-52"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-[2.75rem] blur-2xl"
-        style={{ backgroundColor: hexToRgba(color, 0.45) }}
+        className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-[#DCE9FF]/55 blur-2xl"
       />
       <Icon className="relative z-10 h-20 w-20 sm:h-24 sm:w-24" aria-hidden="true" />
-      <span className="relative z-10 mt-3 rounded-full bg-white/95 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0B1F3A]">
+      <span className="relative z-10 mt-3 rounded-full bg-[#DCE9FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0A1F44]">
         {model}
       </span>
     </motion.div>

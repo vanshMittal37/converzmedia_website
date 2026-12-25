@@ -11,14 +11,14 @@ export function StepCard({ number, title, description, className }: StepCardProp
   return (
     <div
       className={cn(
-        "card-tilt relative flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(6,20,46,0.03),0_10px_24px_-14px_rgba(6,20,46,0.1)]",
+        "card-tilt relative flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(7,22,51,0.03),0_10px_24px_-14px_rgba(7,22,51,0.1)]",
         className
       )}
     >
       <span className="theme-gradient-bg inline-flex h-11 w-11 items-center justify-center rounded-xl font-heading text-sm font-extrabold text-white shadow-md">
         {number}
       </span>
-      <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1F3A]">{title}</h3>
+      <h3 className="mt-5 font-heading text-lg font-bold text-[#0A1F44]">{title}</h3>
       <p className="mt-2.5 text-sm leading-6 text-[#475569]">{description}</p>
     </div>
   );

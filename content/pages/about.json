@@ -37,28 +37,28 @@
         "title": "Data",
         "description": "Sub-ID attribution, geo/filter checks, and downstream feedback loops that show exactly which segments perform.",
         "backLine": "Every decision starts with clean sub-ID tracking and real disposition feedback.",
-        "color": "#0EA5A9"
+        "color": "#0B63F6"
       },
       {
         "icon": "Megaphone",
         "title": "Media",
         "description": "Paid social, Facebook & Instagram, permission-based email, and vetted publisher partnerships matched to vertical rules.",
         "backLine": "Pre-approved channels scaled to your daily caps and target US states.",
-        "color": "#0EA5A9"
+        "color": "#0B63F6"
       },
       {
         "icon": "Layers",
         "title": "Creative",
         "description": "Clear, compliant ad hooks and mobile-first prelanders engineered to educate shoppers before they submit.",
         "backLine": "Honest messaging built for high contact rates—not gimmicky clickbait.",
-        "color": "#0EA5A9"
+        "color": "#0B63F6"
       },
       {
         "icon": "Target",
         "title": "Results",
         "description": "Pay-for-performance CPL execution focused on contactability, conversion efficiency, and long-term buyer ROI.",
         "backLine": "Measured by qualified US leads delivered and retained—never vanity clicks.",
-        "color": "#0EA5A9"
+        "color": "#0B63F6"
       }
     ]
   },

@@ -6,41 +6,42 @@ import { TileEntrance } from "./entrances";
 import { DrawCheckIcon, ProcessMicroIcon } from "./micro-icons";
 import { cn } from "@/lib/utils";
 
-/* ---------------- 1. Trust Pills (E8 + slow mobile marquee) ---------------- */
+/* ---------------- 1. Trust Bar (white rounded bar, blue check icons, thin dividers; 2x2 on mobile) ---------------- */
 export function TrustPillsStrip({ items }: { items: { label: string }[] }) {
-  const prefersReduced = useReducedMotion();
-  const loopItems = [...items, ...items, ...items];
-
   return (
-    <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-4">
-      {/* Desktop: E8 drop bounce */}
-      <div className="mx-auto hidden max-w-[1240px] flex-wrap items-center justify-center gap-3 px-4 md:flex">
-        {items.map((item, idx) => (
-          <TileEntrance key={item.label} variant="E8" index={idx} stagger={0.12}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#CCFBF1] bg-white px-4 py-2 text-xs font-bold text-[#0B1F3A] shadow-sm">
-              <DrawCheckIcon delay={0.18 + idx * 0.12} className="text-[#0EA5A9]" />
-              {item.label}
-            </span>
-          </TileEntrance>
-        ))}
-      </div>
-
-      {/* Mobile: continuous slow marquee */}
-      <div className="marquee-wrapper overflow-hidden md:hidden">
-        <div
-          className={cn(
-            "flex w-max items-center gap-3 px-3",
-            !prefersReduced && "marquee-track-slow"
-          )}
-        >
-          {loopItems.map((item, idx) => (
-            <span
-              key={`${item.label}-${idx}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#CCFBF1] bg-white px-4 py-2 text-xs font-bold text-[#0B1F3A] shadow-sm"
+    <div className="relative bg-transparent px-4 pb-8 pt-2 sm:px-6 sm:pb-10 lg:px-8">
+      <div className="mx-auto max-w-[980px]">
+        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_12px_32px_-16px_rgba(7,22,51,0.14)] md:grid-cols-4 md:rounded-full">
+          {items.map((item, idx) => (
+            <TileEntrance
+              key={item.label}
+              variant="E8"
+              index={idx}
+              stagger={0.08}
+              className={cn(
+                "flex items-center justify-center border-[#E2E8F0] px-4 py-3.5 sm:px-5 sm:py-4",
+                // Mobile 2x2 dividers
+                idx < 2 && "border-b md:border-b-0",
+                idx % 2 === 0 && "border-r",
+                // Desktop horizontal dividers
+                idx < items.length - 1 ? "md:border-r" : "md:border-r-0"
+              )}
             >
-              <DrawCheckIcon delay={0.1} className="text-[#0EA5A9]" />
-              {item.label}
-            </span>
+              <span className="inline-flex items-center justify-center gap-2.5 text-center text-xs font-semibold text-[#0A1F44] sm:text-[13px] md:whitespace-nowrap">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0B63F6] text-white">
+                  <svg viewBox="0 0 14 14" fill="none" className="h-3 w-3" aria-hidden="true">
+                    <path
+                      d="M3 7.2L5.7 9.9L11 4.4"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span>{item.label}</span>
+              </span>
+            </TileEntrance>
           ))}
         </div>
       </div>
@@ -82,7 +83,7 @@ export function BlueCursorRipple({
           className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
           style={{
             opacity: pos.active ? 1 : 0,
-            background: `radial-gradient(240px circle at ${pos.x}% ${pos.y}%, rgba(56,189,248,0.42), rgba(14,165,169,0.12) 45%, transparent 72%)`,
+            background: `radial-gradient(240px circle at ${pos.x}% ${pos.y}%, rgba(96,165,250,0.42), rgba(11,99,246,0.12) 45%, transparent 72%)`,
           }}
         />
       )}
@@ -159,9 +160,9 @@ export function ProcessTimeline({
         />
         <defs>
           <linearGradient id="process-line-grad" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#0EA5A9" />
-            <stop offset="50%" stopColor="#1B3A63" />
-            <stop offset="100%" stopColor="#06B6D4" />
+            <stop offset="0%" stopColor="#0B63F6" />
+            <stop offset="50%" stopColor="#1E3A6E" />
+            <stop offset="100%" stopColor="#0B63F6" />
           </linearGradient>
         </defs>
       </svg>
@@ -169,16 +170,16 @@ export function ProcessTimeline({
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, idx) => (
           <TileEntrance key={step.number} variant="E13" index={idx} stagger={0.14}>
-            <div className="relative flex h-full flex-col rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(14,165,169,0.28)]">
+            <div className="relative flex h-full flex-col rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(11,99,246,0.28)]">
               <div className="mb-5 flex items-center justify-between">
                 <span className="theme-icon-chip flex h-12 w-12 items-center justify-center rounded-2xl">
                   <ProcessMicroIcon index={idx} />
                 </span>
-                <span className="text-2xl font-extrabold text-[#0EA5A9]">
+                <span className="text-2xl font-extrabold text-[#0B63F6]">
                   <CounterRoll value={step.number} delay={idx * 0.14} />
                 </span>
               </div>
-              <h3 className="font-heading text-xl font-extrabold text-[#0B1F3A]">{step.title}</h3>
+              <h3 className="font-heading text-xl font-extrabold text-[#0A1F44]">{step.title}</h3>
               <p className="mt-2.5 text-sm leading-6 text-[#475569]">{step.description}</p>
             </div>
           </TileEntrance>
@@ -206,7 +207,7 @@ export function AnimatedChecklistDraw({
           transition={{ duration: 0.45, delay: idx * 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="flex items-start gap-3.5 rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-sm"
         >
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#0EA5A9]/60 bg-[#0EA5A9]/20 text-[#0EA5A9]">
+          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#0B63F6]/60 bg-[#0B63F6]/20 text-[#0B63F6]">
             <svg viewBox="0 0 18 18" fill="none" className="h-4 w-4" aria-hidden="true">
               <motion.path
                 d="M4 9.5l3.2 3.2L14 5.5"
@@ -246,7 +247,7 @@ export function ValidationScanner({
       {!prefersReduced && (
         <div
           aria-hidden="true"
-          className="validation-scan-bar pointer-events-none absolute inset-x-0 top-0 z-20 h-20 bg-gradient-to-b from-transparent via-[#38BDF8]/22 to-transparent"
+          className="validation-scan-bar pointer-events-none absolute inset-x-0 top-0 z-20 h-20 bg-gradient-to-b from-transparent via-[#60A5FA]/22 to-transparent"
         />
       )}
     </div>

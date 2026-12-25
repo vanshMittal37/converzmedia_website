@@ -87,20 +87,20 @@ export function CookieConsent({ config }: { config: CookieConsentConfig }) {
         <div
           role="dialog"
           aria-label={config.title}
-          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#CBD5E1] bg-white/95 p-5 shadow-[0_20px_48px_-14px_rgba(6,20,46,0.22)] backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-auto"
+          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#CBD5E1] bg-white/95 p-5 shadow-[0_20px_48px_-14px_rgba(7,22,51,0.22)] backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-auto"
         >
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0A7E82]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0B63F6]">
               <Cookie className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="flex-1">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="font-heading text-sm font-bold text-[#0B1F3A]">{config.title}</h2>
+                <h2 className="font-heading text-sm font-bold text-[#0A1F44]">{config.title}</h2>
                 <button
                   type="button"
                   onClick={() => updateConsent("rejected")}
                   aria-label="Dismiss cookie banner"
-                  className="rounded-lg p-1 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0B1F3A]"
+                  className="rounded-lg p-1 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0A1F44]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -109,7 +109,7 @@ export function CookieConsent({ config }: { config: CookieConsentConfig }) {
                 {config.description}{" "}
                 <Link
                   href={config.policyHref}
-                  className="font-semibold text-[#0A7E82] underline underline-offset-2 hover:text-[#1D4ED8]"
+                  className="font-semibold text-[#0B63F6] underline underline-offset-2 hover:text-[#0A52CC]"
                 >
                   {config.policyLabel}
                 </Link>

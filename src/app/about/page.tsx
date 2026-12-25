@@ -107,7 +107,7 @@ export default function AboutPage() {
       </Section>
 
       {/* 3. DARK NAVY BAND WITH THEME GLOWS: Asymmetric Four Pillars Bento */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#0A1F44] py-20 text-white">
         <GradientBlobs className="opacity-70" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -206,13 +206,13 @@ export default function AboutPage() {
                   total={page.values.items.length}
                   stagger={0.12}
                 >
-                  <TileHoverCard hover="H2" accentColor="#1B3A63" className="rounded-2xl">
+                  <TileHoverCard hover="H2" accentColor="#1E3A6E" className="rounded-2xl">
                     <div className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
                       <div className="theme-icon-chip flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
                         <ValueMicroIcon index={idx} />
                       </div>
                       <div>
-                        <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">
+                        <h3 className="font-heading text-lg font-bold text-[#0A1F44]">
                           {item.title}
                         </h3>
                         <p className="mt-1 text-sm leading-6 text-[#475569]">{item.description}</p>
@@ -238,13 +238,13 @@ export default function AboutPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(27,58,99,0.18) 0%, rgba(6,20,46,0.82) 100%)",
+                    "linear-gradient(180deg, rgba(30,58,110,0.18) 0%, rgba(7,22,51,0.82) 100%)",
                 }}
               />
               <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-white/15 p-5 text-white backdrop-blur-md">
                 <p className="font-heading text-lg font-extrabold">{site.tagline}</p>
                 {site.secondaryTagline && (
-                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#67E8F9]">
+                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-[#60A5FA]">
                     {site.secondaryTagline}
                   </p>
                 )}
@@ -275,7 +275,7 @@ export default function AboutPage() {
                 <Badge variant="subtle" className="mb-4 w-fit">
                   {member.role}
                 </Badge>
-                <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">{member.name}</h3>
+                <h3 className="font-heading text-lg font-bold text-[#0A1F44]">{member.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#475569]">{member.bio}</p>
               </TiltCard>
             ))}
@@ -296,7 +296,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.82) 55%, rgba(14,165,169,0.72) 100%)",
+              "linear-gradient(125deg, rgba(7,22,51,0.92) 0%, rgba(30,58,110,0.82) 55%, rgba(11,99,246,0.72) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

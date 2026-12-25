@@ -58,7 +58,7 @@ export function PageHero({
               {eyebrow}
             </Badge>
           )}
-          <h1 className="text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+          <h1 className="text-4xl font-extrabold tracking-tight text-[#0A1F44] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
             {title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-[#475569]">

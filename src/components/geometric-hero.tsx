@@ -56,7 +56,7 @@ export function GeometricHero({
       className={cn(
         "relative overflow-hidden py-14 sm:py-20 lg:py-24",
         isDark
-          ? "bg-[linear-gradient(160deg,#06142E_0%,#0B2E45_68%,#0A5C63_100%)] lg:bg-white lg:bg-none"
+          ? "bg-[linear-gradient(160deg,#071633_0%,#0A1F44_68%,#1E3A6E_100%)] lg:bg-white lg:bg-none"
           : "bg-white"
       )}
     >
@@ -70,9 +70,9 @@ export function GeometricHero({
         >
           <defs>
             <linearGradient id="geo-dark-left" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#06142E" />
-              <stop offset="65%" stopColor="#0B2E45" />
-              <stop offset="100%" stopColor="#0A5C63" />
+              <stop offset="0%" stopColor="#071633" />
+              <stop offset="65%" stopColor="#0A1F44" />
+              <stop offset="100%" stopColor="#1E3A6E" />
             </linearGradient>
           </defs>
           <path
@@ -81,7 +81,7 @@ export function GeometricHero({
           />
           <path
             d="M980 0C920 190 885 370 765 680H720C845 360 885 180 960 0H980Z"
-            fill="#0EA5A9"
+            fill="#0B63F6"
             fillOpacity="0.22"
           />
         </svg>
@@ -94,11 +94,11 @@ export function GeometricHero({
         >
           <path
             d="M900 -40C1020 80 1120 160 1280 160C1380 160 1430 120 1480 60V720H820C910 580 1040 500 1200 460C1320 430 1410 350 1480 260"
-            fill="#ECFEFF"
+            fill="#EEF4FF"
           />
           <path
             d="M1180 -20C1260 100 1350 160 1480 170V720H1020C1110 600 1230 530 1360 470C1410 445 1450 400 1480 350"
-            fill="#CCFBF1"
+            fill="#DCE9FF"
             fillOpacity="0.45"
           />
         </svg>
@@ -122,11 +122,11 @@ export function GeometricHero({
               className={cn(
                 "mb-5 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-wider",
                 isDark
-                  ? "border-white/25 bg-white/10 text-[#67E8F9]"
-                  : "border-[#CBD5E1] bg-white text-[#0B1F3A] shadow-sm"
+                  ? "border-white/25 bg-white/10 text-[#60A5FA]"
+                  : "border-[#CBD5E1] bg-white text-[#0A1F44] shadow-sm"
               )}
             >
-              <span className="h-2 w-2 rounded-full bg-[#0EA5A9]" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-[#0B63F6]" aria-hidden="true" />
               {eyebrow}
             </span>
 
@@ -136,9 +136,9 @@ export function GeometricHero({
               highlightPhrase={highlightPhrase}
               className={cn(
                 "font-heading text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[3.35rem]",
-                isDark ? "text-white" : "text-[#0B1F3A]"
+                isDark ? "text-white" : "text-[#0A1F44]"
               )}
-              highlightClassName={isDark ? "text-[#67E8F9]" : "text-[#0A7E82]"}
+              highlightClassName={isDark ? "text-[#60A5FA]" : "text-[#0B63F6]"}
             />
 
             <p
@@ -165,7 +165,7 @@ export function GeometricHero({
                       "inline-flex h-12 items-center justify-center rounded-xl border px-7 text-sm font-bold transition-colors sm:text-base",
                       isDark
                         ? "border-white/45 bg-transparent text-white hover:border-white hover:bg-white/10"
-                        : "border-[#0B1F3A] bg-white text-[#0B1F3A] hover:border-[#0A7E82] hover:bg-[#ECFEFF] hover:text-[#0A7E82]"
+                        : "border-[#0A1F44] bg-white text-[#0A1F44] hover:border-[#0B63F6] hover:bg-[#EEF4FF] hover:text-[#0B63F6]"
                     )}
                   >
                     {secondaryButton.label}
@@ -181,9 +181,9 @@ export function GeometricHero({
               <div className="relative h-[300px] w-[300px] sm:h-[380px] sm:w-[380px]">
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-3 -left-4 h-full w-full rounded-full border-2 border-[#0EA5A9]/40 bg-[#ECFEFF]"
+                  className="absolute -bottom-3 -left-4 h-full w-full rounded-full border-2 border-[#0B63F6]/40 bg-[#EEF4FF]"
                 />
-                <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-white shadow-[0_24px_60px_-22px_rgba(6,20,46,0.28)]">
+                <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-white shadow-[0_24px_60px_-22px_rgba(7,22,51,0.28)]">
                   <Image src={imageSrc} alt={imageAlt} fill priority sizes="400px" className="object-cover" />
                 </div>
               </div>
@@ -193,7 +193,7 @@ export function GeometricHero({
               <div className="relative w-full max-w-[540px]">
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl bg-[#0EA5A9]"
+                  className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl bg-[#0B63F6]"
                   style={{ clipPath: "polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%)" }}
                 />
                 <div
@@ -209,9 +209,9 @@ export function GeometricHero({
               <div className="relative w-full max-w-[540px]">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 translate-x-3 translate-y-3 rotate-[2deg] rounded-[28px] bg-[#0A7E82]"
+                  className="absolute inset-0 translate-x-3 translate-y-3 rotate-[2deg] rounded-[28px] bg-[#0B63F6]"
                 />
-                <div className="relative h-[300px] w-full -rotate-[1.5deg] overflow-hidden rounded-[28px] border-4 border-white bg-white shadow-[0_24px_60px_-20px_rgba(6,20,46,0.25)] sm:h-[360px]">
+                <div className="relative h-[300px] w-full -rotate-[1.5deg] overflow-hidden rounded-[28px] border-4 border-white bg-white shadow-[0_24px_60px_-20px_rgba(7,22,51,0.25)] sm:h-[360px]">
                   <Image src={imageSrc} alt={imageAlt} fill priority sizes="560px" className="object-cover" />
                 </div>
               </div>
@@ -221,9 +221,9 @@ export function GeometricHero({
               <div className="relative w-full max-w-[420px]">
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-3 -right-4 top-5 left-4 rounded-t-full rounded-b-[28px] bg-[#CCFBF1]"
+                  className="absolute -bottom-3 -right-4 top-5 left-4 rounded-t-full rounded-b-[28px] bg-[#DCE9FF]"
                 />
-                <div className="relative h-[340px] w-full overflow-hidden rounded-t-full rounded-b-[28px] border-4 border-white shadow-[0_24px_60px_-22px_rgba(6,20,46,0.25)] sm:h-[400px]">
+                <div className="relative h-[340px] w-full overflow-hidden rounded-t-full rounded-b-[28px] border-4 border-white shadow-[0_24px_60px_-22px_rgba(7,22,51,0.25)] sm:h-[400px]">
                   <Image src={imageSrc} alt={imageAlt} fill priority sizes="440px" className="object-cover" />
                 </div>
               </div>
@@ -233,9 +233,9 @@ export function GeometricHero({
               <div className="relative w-full max-w-[480px]">
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-4 -left-4 right-5 top-5 rounded-3xl border-2 border-[#0EA5A9] bg-[#ECFEFF]"
+                  className="absolute -bottom-4 -left-4 right-5 top-5 rounded-3xl border-2 border-[#0B63F6] bg-[#EEF4FF]"
                 />
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_24px_60px_-20px_rgba(6,20,46,0.25)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_24px_60px_-20px_rgba(7,22,51,0.25)]">
                   <Image src={imageSrc} alt={imageAlt} fill priority sizes="500px" className="object-cover" />
                 </div>
               </div>
@@ -245,9 +245,9 @@ export function GeometricHero({
               <div className="relative w-full max-w-[540px]">
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-3 -right-3 left-3 top-3 rounded-[999px] bg-[#CCFBF1]"
+                  className="absolute -bottom-3 -right-3 left-3 top-3 rounded-[999px] bg-[#DCE9FF]"
                 />
-                <div className="relative h-[260px] w-full overflow-hidden rounded-[999px] border-4 border-white shadow-[0_24px_60px_-20px_rgba(6,20,46,0.24)] sm:h-[310px]">
+                <div className="relative h-[260px] w-full overflow-hidden rounded-[999px] border-4 border-white shadow-[0_24px_60px_-20px_rgba(7,22,51,0.24)] sm:h-[310px]">
                   <Image src={imageSrc} alt={imageAlt} fill priority sizes="560px" className="object-cover" />
                 </div>
               </div>
@@ -259,9 +259,9 @@ export function GeometricHero({
                 {chips.slice(0, 2).map((chip) => (
                   <div
                     key={chip.label}
-                    className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 shadow-[0_12px_30px_-10px_rgba(6,20,46,0.2)]"
+                    className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 shadow-[0_12px_30px_-10px_rgba(7,22,51,0.2)]"
                   >
-                    <p className="font-heading text-xs font-extrabold text-[#0B1F3A]">
+                    <p className="font-heading text-xs font-extrabold text-[#0A1F44]">
                       {chip.label}
                     </p>
                     <p className="text-[11px] text-[#64748B]">{chip.sublabel}</p>

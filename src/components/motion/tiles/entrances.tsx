@@ -162,7 +162,7 @@ export function TileEntrance({
   index = 0,
   total = 1,
   direction = "left",
-  accentColor = "#0EA5A9",
+  accentColor = "#0B63F6",
   stagger = 0.12,
   delay = 0,
   className,

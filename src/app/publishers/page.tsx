@@ -89,12 +89,12 @@ export default function PublishersPage() {
                 stagger={0.12}
                 className={span}
               >
-                <TileHoverCard hover="H10" accentColor="#0EA5A9" className="h-full rounded-3xl">
-                  <div className="flex h-full flex-col rounded-3xl border border-[#CCFBF1] bg-[#ECFEFF]/65 p-7 shadow-sm transition-shadow hover:shadow-[0_18px_38px_-16px_rgba(27,58,99,0.28)]">
+                <TileHoverCard hover="H10" accentColor="#0B63F6" className="h-full rounded-3xl">
+                  <div className="flex h-full flex-col rounded-3xl border border-[#DCE9FF] bg-[#EEF4FF]/65 p-7 shadow-sm transition-shadow hover:shadow-[0_18px_38px_-16px_rgba(30,58,110,0.28)]">
                     <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
                       <PublisherBenefitIcon index={idx} />
                     </div>
-                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0B1F3A]">
+                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0A1F44]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
@@ -107,7 +107,7 @@ export default function PublishersPage() {
       </Section>
 
       {/* 3. DARK NAVY BAND: Split Photo + Accepted / Not Accepted */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#0A1F44] py-20 text-white">
         <GradientBlobs className="opacity-70" />
         <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -132,7 +132,7 @@ export default function PublishersPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(27,58,99,0.3) 0%, rgba(6,20,46,0.88) 100%)",
+                    "linear-gradient(180deg, rgba(30,58,110,0.3) 0%, rgba(7,22,51,0.88) 100%)",
                 }}
               />
               <div className="absolute bottom-6 left-6 right-6 text-white">
@@ -144,14 +144,14 @@ export default function PublishersPage() {
             </div>
 
             <div className="grid gap-5 lg:col-span-7">
-              <div className="rounded-2xl border border-[#0EA5A9]/35 bg-white/10 p-7 backdrop-blur-md">
+              <div className="rounded-2xl border border-[#0B63F6]/35 bg-white/10 p-7 backdrop-blur-md">
                 <h3 className="font-heading text-lg font-bold text-white">
                   {page.approvedTraffic.allowedTitle}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
                   {page.approvedTraffic.allowed.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-100">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0EA5A9]" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0B63F6]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -201,7 +201,7 @@ export default function PublishersPage() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(6,20,46,0.9) 0%, rgba(27,58,99,0.78) 55%, rgba(14,165,169,0.72) 100%)",
+              "linear-gradient(135deg, rgba(7,22,51,0.9) 0%, rgba(30,58,110,0.78) 55%, rgba(11,99,246,0.72) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -251,7 +251,7 @@ export default function PublishersPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(6,20,46,0.92) 0%, rgba(27,58,99,0.82) 55%, rgba(14,165,169,0.75) 100%)",
+              "linear-gradient(125deg, rgba(7,22,51,0.92) 0%, rgba(30,58,110,0.82) 55%, rgba(11,99,246,0.75) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

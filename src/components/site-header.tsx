@@ -8,7 +8,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SiteContent } from "@/lib/schemas";
-import { cn, hexToRgba } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const VERTICAL_THUMBS: Record<string, string> = {
   "auto-insurance": "/media/vertical-auto-insurance.jpg",
@@ -62,9 +62,9 @@ export function SiteHeader({ site }: { site: SiteContent }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 bg-[#06142E] transition-shadow duration-200",
+        "sticky top-0 z-50 bg-[#071633] transition-shadow duration-200",
         scrolled
-          ? "border-b border-white/10 shadow-[0_10px_30px_-10px_rgba(6,20,46,0.65)]"
+          ? "border-b border-white/10 shadow-[0_10px_30px_-10px_rgba(7,22,51,0.65)]"
           : "border-b border-white/10"
       )}
     >
@@ -102,8 +102,8 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                     aria-expanded={megaOpen}
                     onFocus={() => setMegaOpen(true)}
                     className={cn(
-                      "group relative inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#06B6D4]",
-                      (isActive || megaOpen) && "text-[#06B6D4]"
+                      "group relative inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#60A5FA]",
+                      (isActive || megaOpen) && "text-[#60A5FA]"
                     )}
                   >
                     {item.label}
@@ -117,7 +117,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#0EA5A9] transition-transform duration-200",
+                        "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#0B63F6] transition-transform duration-200",
                         isActive || megaOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       )}
                     />
@@ -125,14 +125,14 @@ export function SiteHeader({ site }: { site: SiteContent }) {
 
                   {megaOpen && (
                     <div className="absolute left-1/2 top-full w-[720px] -translate-x-1/2 pt-3">
-                      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_24px_48px_-16px_rgba(6,20,46,0.35)]">
+                      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_24px_48px_-16px_rgba(7,22,51,0.35)]">
                         <div className="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                           <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#64748B]">
                             All {verticals.length} US Verticals
                           </span>
                           <Link
                             href="/verticals"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A7E82] hover:text-[#08696D]"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B63F6] hover:text-[#0A52CC]"
                           >
                             View all verticals
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                         <div className="grid grid-cols-2 gap-5">
                           {/* Primary Column */}
                           <div>
-                            <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-[#0A7E82]">
+                            <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-[#0B63F6]">
                               Primary
                             </p>
                             <div className="space-y-1.5">
@@ -154,7 +154,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                                     <Link
                                       key={v.slug}
                                       href={`/verticals/${v.slug}`}
-                                      className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#ECFEFF]"
+                                      className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#EEF4FF]"
                                     >
                                       <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0]">
                                         <Image
@@ -166,7 +166,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                                         />
                                       </span>
                                       <span className="min-w-0">
-                                        <span className="block truncate font-heading text-sm font-bold text-[#0B1F3A] group-hover:text-[#0A7E82]">
+                                        <span className="block truncate font-heading text-sm font-bold text-[#0A1F44] group-hover:text-[#0B63F6]">
                                           {v.name}
                                         </span>
                                         <span className="mt-0.5 line-clamp-1 block text-xs leading-snug text-[#64748B]">
@@ -193,7 +193,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                                     <Link
                                       key={v.slug}
                                       href={`/verticals/${v.slug}`}
-                                      className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#F8FAFC]"
+                                      className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#EEF4FF]"
                                     >
                                       <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0]">
                                         <Image
@@ -205,7 +205,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                                         />
                                       </span>
                                       <span className="min-w-0">
-                                        <span className="block truncate font-heading text-sm font-bold text-[#0B1F3A] group-hover:text-[#0A7E82]">
+                                        <span className="block truncate font-heading text-sm font-bold text-[#0A1F44] group-hover:text-[#0B63F6]">
                                           {v.name}
                                         </span>
                                         <span className="mt-0.5 line-clamp-1 block text-xs leading-snug text-[#64748B]">
@@ -230,15 +230,15 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "group relative px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#06B6D4]",
-                  isActive && "text-[#06B6D4]"
+                  "group relative px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#60A5FA]",
+                  isActive && "text-[#60A5FA]"
                 )}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#0EA5A9] transition-transform duration-200",
+                    "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#0B63F6] transition-transform duration-200",
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   )}
                 />
@@ -250,14 +250,14 @@ export function SiteHeader({ site }: { site: SiteContent }) {
         <div className="hidden items-center gap-5 xl:flex">
           <Link
             href={site.nav.secondaryCta.href}
-            className="text-sm font-medium text-white underline-offset-4 transition-colors hover:text-[#06B6D4] hover:underline"
+            className="text-sm font-medium text-white underline-offset-4 transition-colors hover:text-[#60A5FA] hover:underline"
           >
             {site.nav.secondaryCta.label}
           </Link>
           <Button
             asChild
             size="sm"
-            className="rounded-full border-0 bg-[#0A7E82] px-5 text-white hover:bg-[#08696D]"
+            className="rounded-full border-0 bg-[#0B63F6] px-5 text-white hover:bg-[#0A52CC]"
           >
             <Link href={site.nav.primaryCta.href}>
               {site.nav.primaryCta.label}
@@ -271,15 +271,15 @@ export function SiteHeader({ site }: { site: SiteContent }) {
             <button
               type="button"
               aria-label={site.nav.mobileMenuLabel}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 text-white transition-colors hover:border-[#0EA5A9] hover:bg-white/10 xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#0B63F6] hover:bg-[#1E3A6E] xl:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
           </Dialog.Trigger>
 
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-[#06142E]/70 backdrop-blur-sm xl:hidden" />
-            <Dialog.Content className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-sm flex-col bg-[#06142E] p-6 text-white shadow-2xl xl:hidden">
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-[#071633]/75 backdrop-blur-sm xl:hidden" />
+            <Dialog.Content className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-sm flex-col bg-[#071633] p-6 text-white shadow-2xl xl:hidden">
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <Dialog.Title className="flex items-center">
                   <img
@@ -292,7 +292,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                   <button
                     type="button"
                     aria-label={site.nav.mobileMenuCloseLabel}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-white hover:border-[#0EA5A9] hover:bg-white/10"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#0B63F6] hover:bg-[#1E3A6E]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -313,8 +313,8 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                         className={cn(
                           "rounded-xl px-4 py-3 text-base font-semibold transition-colors",
                           isActive
-                            ? "border-l-2 border-[#0EA5A9] bg-white/10 text-[#06B6D4]"
-                            : "text-white hover:bg-white/8 hover:text-[#06B6D4]"
+                            ? "border-l-2 border-[#0B63F6] bg-white/10 text-[#60A5FA]"
+                            : "text-white hover:bg-white/8 hover:text-[#60A5FA]"
                         )}
                       >
                         {item.label}
@@ -333,11 +333,10 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                         <Link
                           key={v.slug}
                           href={`/verticals/${v.slug}`}
-                          className="flex items-center gap-2.5 rounded-lg px-4 py-2 text-sm text-slate-200 hover:bg-white/8 hover:text-[#06B6D4]"
+                          className="flex items-center gap-2.5 rounded-lg px-4 py-2 text-sm text-slate-200 hover:bg-white/8 hover:text-[#60A5FA]"
                         >
                           <span
-                            className="h-2.5 w-2.5 shrink-0 rounded-full"
-                            style={{ backgroundColor: v.color }}
+                            className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0B63F6]"
                             aria-hidden="true"
                           />
                           <span>{v.name}</span>
@@ -352,13 +351,13 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                 <Button
                   asChild
                   size="lg"
-                  className="w-full border-0 bg-[#0A7E82] text-white hover:bg-[#08696D]"
+                  className="w-full rounded-full border-0 bg-[#0B63F6] text-white hover:bg-[#0A52CC]"
                 >
                   <Link href={site.nav.primaryCta.href}>{site.nav.primaryCta.label}</Link>
                 </Button>
                 <Link
                   href={site.nav.secondaryCta.href}
-                  className="py-2 text-center text-sm font-semibold text-white underline-offset-4 transition-colors hover:text-[#06B6D4] hover:underline"
+                  className="py-2 text-center text-sm font-semibold text-white underline-offset-4 transition-colors hover:text-[#60A5FA] hover:underline"
                 >
                   {site.nav.secondaryCta.label}
                 </Link>

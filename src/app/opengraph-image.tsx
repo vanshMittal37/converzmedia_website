@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#06142E",
+          background: "#071633",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
@@ -53,8 +53,8 @@ export default function OpenGraphImage() {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "#0EA5A9",
-              color: "#06142E",
+              background: "#0B63F6",
+              color: "#071633",
               fontSize: "18px",
               fontWeight: 700,
             }}

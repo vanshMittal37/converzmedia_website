@@ -12,15 +12,15 @@ export type PageThemeName =
 
 /**
  * Single unified brand palette across every page & vertical:
- * Navy 950 #06142E | Navy 900 #0B1F3A | Navy 700 #1B3A63
- * Teal 500 #0EA5A9 | Cyan 500 #06B6D4 | Teal 50 #ECFEFF
+ * Navy 950 #071633 | Navy 900 #0A1F44 | Navy 700 #1E3A6E
+ * Blue 600 #0B63F6 | Blue 700 #0A52CC | Blue 100 #DCE9FF | Blue 50 #EEF4FF
  */
 export const UNIFIED_THEME = {
-  from: "#0B1F3A",
-  via: "#1B3A63",
-  to: "#0EA5A9",
-  soft: "#ECFEFF",
-  border: "rgba(14, 165, 169, 0.28)",
+  from: "#0A1F44",
+  via: "#1E3A6E",
+  to: "#0B63F6",
+  soft: "#EEF4FF",
+  border: "#DCE9FF",
 } as const;
 
 export const PAGE_THEMES: Record<PageThemeName, typeof UNIFIED_THEME> = {

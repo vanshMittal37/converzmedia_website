@@ -67,7 +67,7 @@ export function StickyStory({
                 className={cn(
                   "cursor-pointer rounded-3xl border p-7 transition-all duration-300",
                   isActive
-                    ? "theme-soft-bg shadow-[0_18px_40px_-20px_rgba(14,165,169,0.28)]"
+                    ? "theme-soft-bg shadow-[0_18px_40px_-20px_rgba(11,99,246,0.28)]"
                     : "border-[#E2E8F0] bg-white opacity-75 hover:opacity-100"
                 )}
               >
@@ -79,7 +79,7 @@ export function StickyStory({
                 >
                   {step.number}
                 </span>
-                <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0B1F3A]">
+                <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0A1F44]">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[#475569] sm:text-base">
@@ -93,7 +93,7 @@ export function StickyStory({
 
       {/* Right: Pinned cross-fading visual */}
       <div className="hidden lg:col-span-6 lg:block">
-        <div className="sticky top-28 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-[#0B1F3A] shadow-[0_24px_56px_-22px_rgba(6,20,46,0.28)]">
+        <div className="sticky top-28 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-[#0A1F44] shadow-[0_24px_56px_-22px_rgba(7,22,51,0.28)]">
           <div className="relative h-[460px] w-full">
             <AnimatePresence mode="wait">
               {active && (
@@ -116,7 +116,7 @@ export function StickyStory({
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(6,20,46,0.12) 0%, rgba(6,20,46,0.8) 100%)",
+                        "linear-gradient(180deg, rgba(7,22,51,0.12) 0%, rgba(7,22,51,0.8) 100%)",
                     }}
                   />
                   <div className="absolute bottom-7 left-7 right-7">

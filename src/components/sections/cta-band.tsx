@@ -21,9 +21,9 @@ export function CTABand({
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div
-            className="relative overflow-hidden rounded-3xl px-6 py-14 text-center shadow-[0_24px_60px_-24px_rgba(6,20,46,0.35)] sm:px-12 sm:py-18"
+            className="relative overflow-hidden rounded-3xl px-6 py-14 text-center shadow-[0_24px_60px_-24px_rgba(7,22,51,0.35)] sm:px-12 sm:py-18"
             style={{
-              background: "linear-gradient(135deg, #06142E 0%, #1B3A63 100%)",
+              background: "linear-gradient(135deg, #071633 0%, #1E3A6E 100%)",
             }}
           >
             <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />

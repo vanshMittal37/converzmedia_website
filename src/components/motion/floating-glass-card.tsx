@@ -31,11 +31,11 @@ export function FloatingGlassCard({
         ease: "easeInOut",
       }}
       className={cn(
-        "flex items-center gap-3 rounded-2xl border border-white/30 bg-white/15 px-4 py-3 text-white shadow-[0_18px_40px_-14px_rgba(6,20,46,0.45)] backdrop-blur-md",
+        "flex items-center gap-3 rounded-2xl border border-white/30 bg-white/15 px-4 py-3 text-white shadow-[0_18px_40px_-14px_rgba(7,22,51,0.45)] backdrop-blur-md",
         className
       )}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 text-[#67E8F9]">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 text-[#60A5FA]">
         <Icon className="h-4.5 w-4.5" aria-hidden="true" />
       </span>
       <div className="min-w-0">

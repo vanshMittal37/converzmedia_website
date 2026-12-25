@@ -49,7 +49,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
     : false;
 
   return (
-    <footer className="relative overflow-hidden bg-[#0B1F3A] text-slate-300">
+    <footer className="relative overflow-hidden bg-[#071633] text-slate-300">
       <LedDivider />
       <div
         className="footer-glow-primary pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full blur-3xl"
@@ -86,7 +86,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Follow ${site.brandName} on ${item.label}`}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#0EA5A9] hover:bg-[#0EA5A9]/15 hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#0B63F6] hover:bg-[#1E3A6E] hover:text-white"
                   >
                     <SocialIcon platform={item.platform} />
                   </a>
@@ -122,7 +122,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-slate-300 transition-colors hover:text-[#38BDF8]"
+                        className="text-sm text-slate-300 transition-colors hover:text-[#60A5FA]"
                       >
                         {link.label}
                       </Link>
@@ -141,9 +141,9 @@ export function SiteFooter({ site }: { site: SiteContent }) {
             <div className="mt-4 space-y-3">
               <a
                 href={`mailto:${site.contact.email}`}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#38BDF8] hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#0B63F6] hover:bg-[#1E3A6E]"
               >
-                <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
                 {site.contact.email}
               </a>
 
@@ -152,7 +152,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0EA5A9]/30 bg-[#0EA5A9]/10 px-4 py-2.5 text-sm font-semibold text-[#67E8F9] transition-colors hover:bg-[#0EA5A9]/20"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0B63F6]/40 bg-[#0B63F6]/15 px-4 py-2.5 text-sm font-semibold text-[#DCE9FF] transition-colors hover:bg-[#0B63F6]/25"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp Us
@@ -161,12 +161,12 @@ export function SiteFooter({ site }: { site: SiteContent }) {
 
               <div className="space-y-1.5 pt-1 text-xs text-slate-300">
                 <p className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
                   <span>{site.contact.address}</span>
                 </p>
                 {site.contact.operations && (
                   <p className="flex items-center gap-2">
-                    <Globe className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+                    <Globe className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
                     <span>{site.contact.operations}</span>
                   </p>
                 )}

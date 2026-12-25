@@ -19,7 +19,7 @@ export function GET(request: NextRequest) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#06142E",
+          background: "#071633",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
@@ -51,7 +51,7 @@ export function GET(request: NextRequest) {
           >
             {title}
           </div>
-          <div style={{ fontSize: "26px", fontWeight: 600, color: "#06B6D4" }}>
+          <div style={{ fontSize: "26px", fontWeight: 600, color: "#0B63F6" }}>
             Drive Traffic. Generate Results.
           </div>
         </div>
@@ -61,8 +61,8 @@ export function GET(request: NextRequest) {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "#0EA5A9",
-              color: "#06142E",
+              background: "#0B63F6",
+              color: "#071633",
               fontSize: "18px",
               fontWeight: 700,
             }}

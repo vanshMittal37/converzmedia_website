@@ -26,7 +26,7 @@ export function AnimatedQualityChecklist({
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.35, delay: idx * 0.08 + 0.15 }}
-            className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0EA5A9]/25 text-[#0EA5A9]"
+            className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0B63F6]/25 text-[#0B63F6]"
           >
             <CheckCircle2 className="h-4.5 w-4.5" aria-hidden="true" />
           </motion.span>

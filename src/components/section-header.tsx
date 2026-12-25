@@ -26,7 +26,7 @@ export function SectionHeader({
           {eyebrow}
         </Badge>
       )}
-      <h2 className="text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
+      <h2 className="text-3xl font-extrabold tracking-tight text-[#0A1F44] sm:text-4xl">
         {title}
       </h2>
       {subtitle && (

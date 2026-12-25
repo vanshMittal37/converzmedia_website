@@ -33,12 +33,12 @@ export function ContactForm({
     return (
       <div
         role="status"
-        className="rounded-3xl border border-[#CCFBF1] bg-[#ECFEFF] p-8 text-center sm:p-10"
+        className="rounded-3xl border border-[#DCE9FF] bg-[#EEF4FF] p-8 text-center sm:p-10"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0EA5A9]/15 text-[#0A7E82]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0B63F6]/15 text-[#0B63F6]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0B1F3A]">
+        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0A1F44]">
           {content.successTitle}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#334155]">
@@ -59,7 +59,7 @@ export function ContactForm({
 
       <form action={formAction} noValidate className="space-y-6">
         <div>
-          <h2 className="font-heading text-2xl font-bold text-[#0B1F3A]">{content.heading}</h2>
+          <h2 className="font-heading text-2xl font-bold text-[#0A1F44]">{content.heading}</h2>
           <p className="mt-1.5 text-sm text-[#64748B]">{content.subheading}</p>
         </div>
 
@@ -101,9 +101,9 @@ export function ContactForm({
                     "rounded-xl px-3 py-2.5 text-sm font-semibold transition-all",
                     active
                       ? option.value === "advertiser"
-                        ? "bg-[#0A7E82] text-[#0B1F3A] shadow-sm"
-                        : "bg-[#0A7E82] text-white shadow-sm"
-                      : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B1F3A]"
+                        ? "bg-[#0B63F6] text-[#0A1F44] shadow-sm"
+                        : "bg-[#0B63F6] text-white shadow-sm"
+                      : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0A1F44]"
                   )}
                 >
                   {option.label}
@@ -192,7 +192,7 @@ export function ContactForm({
               type="checkbox"
               name="consent"
               required
-              className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#0A7E82] focus:ring-[#0A7E82]"
+              className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#0B63F6] focus:ring-[#0B63F6]"
             />
             <span>{content.fields.consent.label}</span>
           </label>

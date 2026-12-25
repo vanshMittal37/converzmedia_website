@@ -11,7 +11,7 @@ export function isTodoValue(value: string): boolean {
 
 export function hexToRgba(hex: string, alpha: number): string {
   const clean = hex.replace("#", "");
-  if (clean.length !== 6) return `rgba(37, 99, 235, ${alpha})`;
+  if (clean.length !== 6) return `rgba(11,99,246, ${alpha})`;
   const r = Number.parseInt(clean.slice(0, 2), 16);
   const g = Number.parseInt(clean.slice(2, 4), 16);
   const b = Number.parseInt(clean.slice(4, 6), 16);

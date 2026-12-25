@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageTheme } from "@/components/page-theme";
 import { VerticalsFilterGrid } from "@/components/verticals-filter-grid";
-import {
-  FloatingGlassCard,
-  GradientBlobs,
-  ParallaxImage,
-  RevealText,
-} from "@/components/motion/index";
-import { CTABand, FAQAccordion, Section, SectionHeading } from "@/components/sections";
+import { MagneticButton, RevealText } from "@/components/motion/index";
+import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getSiteContent, getVerticalsIndexPageContent } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -29,28 +26,39 @@ export default function VerticalsIndexPage() {
 
   return (
     <PageTheme theme={page.theme ?? "verticals"}>
-      {/* Full-Bleed Hero */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] pb-20 pt-14 sm:pb-24 sm:pt-20">
-        <ParallaxImage
-          src="/media/brand-home-hero.jpg"
-          alt="Converz Media office representing eight US performance marketing verticals"
-          priority
-          className="absolute inset-0"
-          imageClassName="opacity-50"
-        />
-        <div
+      {/* 1. HOME-STYLE LIGHT HERO (white + soft blue-50/100 corner curves) */}
+      <section className="relative overflow-hidden bg-white pb-14 pt-10 sm:pb-20 sm:pt-14 lg:pt-16">
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(6,20,46,0.94) 0%, rgba(14,165,169,0.78) 52%, rgba(6,182,212,0.68) 100%)",
-          }}
-        />
-        <GradientBlobs />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+          viewBox="0 0 1440 560"
+          fill="none"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="vert-wave-tr" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#DCE9FF" stopOpacity="0.85" />
+              <stop offset="65%" stopColor="#EEF4FF" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="vert-wave-bl" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#DCE9FF" stopOpacity="0.72" />
+              <stop offset="60%" stopColor="#EEF4FF" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M940 -20C1080 80 1220 120 1460 100V480C1320 360 1180 240 940 -20Z"
+            fill="url(#vert-wave-tr)"
+          />
+          <path
+            d="M-20 280C120 360 240 460 400 580H-20V280Z"
+            fill="url(#vert-wave-bl)"
+          />
+        </svg>
 
         <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-200 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-300">
+          <div className="mb-6">
             <Breadcrumbs
               items={[
                 { name: site.ui.breadcrumbHome, path: "/" },
@@ -59,51 +67,50 @@ export default function VerticalsIndexPage() {
             />
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#38BDF8]" aria-hidden="true" />
-                {page.hero.eyebrow}
-              </span>
-              <RevealText
-                as="h1"
-                text={page.hero.title}
-                highlightPhrase="One disciplined"
-                className="font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.08]"
-                highlightClassName=" text-[#67E8F9]"
-              />
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg">
-                {page.hero.subtitle}
-              </p>
-            </div>
+          <div className="max-w-3xl">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#DCE9FF] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0A1F44]">
+              <span className="h-2 w-2 rounded-full bg-[#0B63F6]" aria-hidden="true" />
+              {page.hero.eyebrow}
+            </span>
 
-            <div className="space-y-3 lg:col-span-5">
-              <FloatingGlassCard
-                label="6 Primary CPL Verticals"
-                sublabel="Auto, Home, Edu, Loans, Debt, Sweeps"
-                icon="check"
-                delay={0}
-              />
-              <FloatingGlassCard
-                label="Gaming & Mobile Apps (CPI)"
-                sublabel="Secondary acquisition channels"
-                icon="zap"
-                delay={0.9}
-                className="sm:ml-6"
-              />
+            <RevealText
+              as="h1"
+              text={page.hero.title}
+              highlightPhrase="One disciplined"
+              className="font-heading text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0A1F44] sm:text-5xl lg:text-[3.5rem]"
+              highlightClassName="text-[#0B63F6]"
+            />
+
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#475569] sm:text-[1.0625rem] sm:leading-8">
+              {page.hero.subtitle}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <MagneticButton href="/advertisers#inquiry" variant="theme">
+                Get Quality Leads
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </MagneticButton>
+              <Link
+                href="/contact"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#0A1F44] bg-white px-7 text-sm font-bold text-[#0A1F44] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A1F44] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63F6] focus-visible:ring-offset-2 sm:text-base"
+              >
+                Talk to Us
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <Section variant="white">
+      {/* 2. VERTICALS GRID */}
+      <Section variant="tinted">
         <VerticalsFilterGrid
           verticals={verticals}
           exploreLabel={site.ui.exploreVerticalLabel}
         />
       </Section>
 
-      <Section variant="slate">
+      {/* 3. FAQ */}
+      <Section variant="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
@@ -114,12 +121,32 @@ export default function VerticalsIndexPage() {
         </div>
       </Section>
 
-      <CTABand
-        title={page.finalCta.title}
-        subtitle={page.finalCta.subtitle}
-        primaryButton={page.finalCta.primaryButton}
-        secondaryButton={page.finalCta.secondaryButton}
-      />
+      {/* 4. SINGLE NAVY-950 CTA BAND */}
+      <section className="relative overflow-hidden bg-[#071633] py-20 text-center text-white sm:py-24">
+        <div
+          aria-hidden="true"
+          className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40"
+        />
+        <div className="relative mx-auto max-w-2xl px-4">
+          <h2 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            {page.finalCta.title}
+          </h2>
+          <p className="mt-4 text-base leading-7 text-slate-200 sm:text-lg">
+            {page.finalCta.subtitle}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton href={page.finalCta.primaryButton.href} variant="theme">
+              {page.finalCta.primaryButton.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+            {page.finalCta.secondaryButton && (
+              <MagneticButton href={page.finalCta.secondaryButton.href} variant="outline-light">
+                {page.finalCta.secondaryButton.label}
+              </MagneticButton>
+            )}
+          </div>
+        </div>
+      </section>
     </PageTheme>
   );
 }

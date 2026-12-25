@@ -48,12 +48,12 @@ export function PublisherRegistrationForm({
     return (
       <div
         role="status"
-        className="rounded-3xl border border-[#CCFBF1] bg-[#ECFEFF] p-8 text-center sm:p-12"
+        className="rounded-3xl border border-[#DCE9FF] bg-[#EEF4FF] p-8 text-center sm:p-12"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0EA5A9]/15 text-[#0A7E82]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0B63F6]/15 text-[#0B63F6]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0B1F3A]">
+        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0A1F44]">
           {content.successTitle}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#334155]">
@@ -172,8 +172,8 @@ export function PublisherRegistrationForm({
                   className={cn(
                     "rounded-full border px-4 py-2 text-xs font-semibold transition-all",
                     active
-                      ? "border-[#0A7E82] bg-[#ECFEFF] text-[#1B3A63] shadow-sm"
-                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0A7E82]"
+                      ? "border-[#0B63F6] bg-[#EEF4FF] text-[#1E3A6E] shadow-sm"
+                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0B63F6]"
                   )}
                 >
                   {option}
@@ -208,14 +208,14 @@ export function PublisherRegistrationForm({
                     "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all",
                     active
                       ? "shadow-sm"
-                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0A7E82]"
+                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0B63F6]"
                   )}
                   style={
                     active
                       ? {
                           backgroundColor: hexToRgba(v.color, 0.14),
                           borderColor: v.color,
-                          color: "#0B1F3A",
+                          color: "#0A1F44",
                         }
                       : undefined
                   }
@@ -245,7 +245,7 @@ export function PublisherRegistrationForm({
             name="monthlyVolume"
             required
             defaultValue=""
-            className="flex h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-sm text-[#0B1F3A] focus-visible:border-[#0A7E82] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7E82]/20"
+            className="flex h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-sm text-[#0A1F44] focus-visible:border-[#0B63F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63F6]/20"
           >
             <option value="">{content.fields.monthlyVolume.placeholder}</option>
             {content.fields.monthlyVolume.options.map((opt) => (
@@ -278,7 +278,7 @@ export function PublisherRegistrationForm({
               type="checkbox"
               name="agreeTerms"
               required
-              className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#0A7E82] focus:ring-[#0A7E82]"
+              className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#0B63F6] focus:ring-[#0B63F6]"
             />
             <span>{content.fields.agreeTerms.label}</span>
           </label>

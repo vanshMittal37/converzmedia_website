@@ -5,10 +5,10 @@ export function LeadFlowIllustration({
 }: {
   diagram: HomePageContent["hero"]["diagram"];
 }) {
-  const sourceColors = ["#0A7E82", "#38BDF8", "#06B6D4", "#0EA5A9"];
+  const sourceColors = ["#0B63F6", "#60A5FA", "#0B63F6", "#0B63F6"];
 
   return (
-    <div className="relative rounded-3xl border border-[#E2E8F0] bg-white/90 p-3 shadow-[0_24px_60px_-24px_rgba(6,20,46,0.18)] backdrop-blur-sm">
+    <div className="relative rounded-3xl border border-[#E2E8F0] bg-white/90 p-3 shadow-[0_24px_60px_-24px_rgba(7,22,51,0.18)] backdrop-blur-sm">
       <svg
         viewBox="0 0 600 430"
         fill="none"
@@ -19,13 +19,13 @@ export function LeadFlowIllustration({
       >
         <defs>
           <linearGradient id="lf-brand" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#0A7E82" />
-            <stop offset="0.55" stopColor="#06B6D4" />
-            <stop offset="1" stopColor="#38BDF8" />
+            <stop stopColor="#0B63F6" />
+            <stop offset="0.55" stopColor="#0B63F6" />
+            <stop offset="1" stopColor="#60A5FA" />
           </linearGradient>
           <linearGradient id="lf-shield" x1="250" y1="120" x2="360" y2="300" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#0B1F3A" />
-            <stop offset="1" stopColor="#1B3A63" />
+            <stop stopColor="#0A1F44" />
+            <stop offset="1" stopColor="#1E3A6E" />
           </linearGradient>
           <filter id="lf-glow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="4" result="blur" />
@@ -43,8 +43,8 @@ export function LeadFlowIllustration({
         <rect width="600" height="430" fill="url(#lf-grid)" />
 
         {/* Ambient glow orbs */}
-        <circle cx="300" cy="215" r="110" fill="#38BDF8" fillOpacity="0.1" />
-        <circle cx="505" cy="215" r="85" fill="#0A7E82" fillOpacity="0.08" />
+        <circle cx="300" cy="215" r="110" fill="#60A5FA" fillOpacity="0.1" />
+        <circle cx="505" cy="215" r="85" fill="#0B63F6" fillOpacity="0.08" />
 
         {/* Base connecting paths: Sources -> Shield */}
         <path d="M174 96 C215 96, 210 215, 246 215" stroke="#CBD5E1" strokeWidth="2.5" />
@@ -55,7 +55,7 @@ export function LeadFlowIllustration({
         {/* Animated glowing dashes: Sources -> Shield */}
         <path
           d="M174 96 C215 96, 210 215, 246 215"
-          stroke="#0A7E82"
+          stroke="#0B63F6"
           strokeWidth="3"
           strokeLinecap="round"
           filter="url(#lf-glow)"
@@ -63,7 +63,7 @@ export function LeadFlowIllustration({
         />
         <path
           d="M174 176 C210 176, 210 215, 246 215"
-          stroke="#38BDF8"
+          stroke="#60A5FA"
           strokeWidth="3"
           strokeLinecap="round"
           filter="url(#lf-glow)"
@@ -71,7 +71,7 @@ export function LeadFlowIllustration({
         />
         <path
           d="M174 256 C210 256, 210 215, 246 215"
-          stroke="#06B6D4"
+          stroke="#0B63F6"
           strokeWidth="3"
           strokeLinecap="round"
           filter="url(#lf-glow)"
@@ -79,7 +79,7 @@ export function LeadFlowIllustration({
         />
         <path
           d="M174 336 C215 336, 210 215, 246 215"
-          stroke="#0EA5A9"
+          stroke="#0B63F6"
           strokeWidth="3"
           strokeLinecap="round"
           filter="url(#lf-glow)"
@@ -98,7 +98,7 @@ export function LeadFlowIllustration({
         />
         <path
           d="M420 207 L430 215 L420 223"
-          stroke="#06B6D4"
+          stroke="#0B63F6"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -120,7 +120,7 @@ export function LeadFlowIllustration({
         {/* Source Nodes */}
         {diagram.sources.slice(0, 4).map((label, idx) => {
           const y = 66 + idx * 80;
-          const color = sourceColors[idx] ?? "#0A7E82";
+          const color = sourceColors[idx] ?? "#0B63F6";
           return (
             <g key={label}>
               <rect
@@ -138,7 +138,7 @@ export function LeadFlowIllustration({
               <text
                 x="78"
                 y={y + 34}
-                fill="#0B1F3A"
+                fill="#0A1F44"
                 fontFamily="system-ui, sans-serif"
                 fontSize="12.5"
                 fontWeight="700"
@@ -158,15 +158,15 @@ export function LeadFlowIllustration({
             height="178"
             rx="22"
             fill="url(#lf-shield)"
-            stroke="#38BDF8"
+            stroke="#60A5FA"
             strokeOpacity="0.4"
             strokeWidth="1.5"
           />
           <path
             d="M302 156 L326 166 V185 C326 202 315 215 302 221 C289 215 278 202 278 185 V166 L302 156 Z"
-            fill="#0A7E82"
+            fill="#0B63F6"
             fillOpacity="0.28"
-            stroke="#38BDF8"
+            stroke="#60A5FA"
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
@@ -210,26 +210,26 @@ export function LeadFlowIllustration({
             height="178"
             rx="22"
             fill="#FFFFFF"
-            stroke="#CCFBF1"
+            stroke="#DCE9FF"
             strokeWidth="2"
           />
-          <rect x="448" y="148" width="106" height="30" rx="8" fill="#ECFEFF" />
-          <circle cx="464" cy="163" r="4.5" fill="#0EA5A9" />
+          <rect x="448" y="148" width="106" height="30" rx="8" fill="#EEF4FF" />
+          <circle cx="464" cy="163" r="4.5" fill="#0B63F6" />
           <rect x="476" y="160" width="60" height="6" rx="3" fill="#93C5FD" />
 
           <rect x="448" y="188" width="106" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
           <rect x="458" y="196" width="52" height="5" rx="2.5" fill="#CBD5E1" />
-          <rect x="520" y="196" width="24" height="5" rx="2.5" fill="#0EA5A9" />
+          <rect x="520" y="196" width="24" height="5" rx="2.5" fill="#0B63F6" />
 
           <rect x="448" y="218" width="106" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
           <rect x="458" y="226" width="64" height="5" rx="2.5" fill="#CBD5E1" />
-          <rect x="528" y="226" width="16" height="5" rx="2.5" fill="#0A7E82" />
+          <rect x="528" y="226" width="16" height="5" rx="2.5" fill="#0B63F6" />
 
           <text
             x="501"
             y="264"
             textAnchor="middle"
-            fill="#0B1F3A"
+            fill="#0A1F44"
             fontFamily="system-ui, sans-serif"
             fontSize="12"
             fontWeight="800"
@@ -240,7 +240,7 @@ export function LeadFlowIllustration({
             x="501"
             y="282"
             textAnchor="middle"
-            fill="#0A7E82"
+            fill="#0B63F6"
             fontFamily="system-ui, sans-serif"
             fontSize="10"
             fontWeight="600"
@@ -250,12 +250,12 @@ export function LeadFlowIllustration({
         </g>
 
         {/* Bottom Caption Bar */}
-        <rect x="28" y="388" width="544" height="26" rx="13" fill="#ECFEFF" />
+        <rect x="28" y="388" width="544" height="26" rx="13" fill="#EEF4FF" />
         <text
           x="300"
           y="405"
           textAnchor="middle"
-          fill="#1B3A63"
+          fill="#1E3A6E"
           fontFamily="system-ui, sans-serif"
           fontSize="10.5"
           fontWeight="600"

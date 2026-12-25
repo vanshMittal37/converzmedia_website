@@ -6,9 +6,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Consistent MagneticButton mapped to the single navy/teal button system:
- * - Primary ("amber" / "theme" legacy props): solid teal #0A7E82 with crisp white text (WCAG AA)
- * - Secondary ("outline-light"): white outline on dark navy surfaces
+ * Consistent MagneticButton mapped to the single Navy + Electric Blue pill button system:
+ * - Primary ("amber" / "theme"): solid electric blue #0B63F6, white text, hover #0A52CC + lift
+ * - Secondary ("outline-light"): white outline on dark navy, hover fills navy-700
  */
 export function MagneticButton({
   href,
@@ -40,10 +40,10 @@ export function MagneticButton({
   }
 
   const innerClasses = cn(
-    "group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl px-7 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5A9] focus-visible:ring-offset-2 sm:text-base",
+    "group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-7 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63F6] focus-visible:ring-offset-2 sm:text-base",
     variant === "outline-light"
-      ? "border border-white/60 bg-transparent text-white hover:border-white hover:bg-white/10"
-      : "bg-[#0A7E82] text-white shadow-sm hover:bg-[#08696D]",
+      ? "border border-white/80 bg-transparent text-white hover:border-white hover:bg-[#1E3A6E] hover:-translate-y-0.5"
+      : "bg-[#0B63F6] text-white shadow-[0_8px_20px_-8px_rgba(11,99,246,0.55)] hover:bg-[#0A52CC] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(11,99,246,0.65)]",
     className
   );
 

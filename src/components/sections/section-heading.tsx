@@ -33,8 +33,8 @@ export function SectionHeading({
           className={cn(
             "mb-4",
             isNavy
-              ? "border-white/25 bg-white/10 text-[#67E8F9] backdrop-blur-sm"
-              : "border-[#0EA5A9]/30 bg-[#ECFEFF] text-[#0A7E82]"
+              ? "border-white/25 bg-white/10 text-[#DCE9FF] backdrop-blur-sm"
+              : "border-[#DCE9FF] bg-[#DCE9FF] text-[#0A1F44]"
           )}
         >
           {eyebrow}
@@ -43,7 +43,7 @@ export function SectionHeading({
       <h2
         className={cn(
           "font-heading text-3xl font-extrabold tracking-tight sm:text-4xl",
-          isNavy ? "text-white" : "text-[#0B1F3A]"
+          isNavy ? "text-white" : "text-[#0A1F44]"
         )}
       >
         {title}

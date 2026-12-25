@@ -34,16 +34,16 @@ export const metadata: Metadata = {
 };
 
 const BRAND_COLORS = [
-  { name: "Navy 900", token: "--color-navy-900", hex: "#0B1F3A", text: "text-white" },
-  { name: "Navy 700", token: "--color-navy-700", hex: "#1B3A63", text: "text-white" },
-  { name: "Primary Blue", token: "--color-brand-blue", hex: "#0A7E82", text: "text-white" },
-  { name: "Sky", token: "--color-brand-sky", hex: "#38BDF8", text: "text-[#0B1F3A]" },
-  { name: "Cyan", token: "--color-brand-cyan", hex: "#06B6D4", text: "text-white" },
-  { name: "Primary Teal CTA", token: "--color-teal-700", hex: "#0A7E82", text: "text-white" },
+  { name: "Navy 950", token: "--color-navy-950", hex: "#071633", text: "text-white" },
+  { name: "Navy 900", token: "--color-navy-900", hex: "#0A1F44", text: "text-white" },
+  { name: "Navy 700", token: "--color-navy-700", hex: "#1E3A6E", text: "text-white" },
+  { name: "Electric Blue 600", token: "--color-blue-600", hex: "#0B63F6", text: "text-white" },
+  { name: "Blue 700 (Hover)", token: "--color-blue-700", hex: "#0A52CC", text: "text-white" },
+  { name: "Blue 100", token: "--color-blue-100", hex: "#DCE9FF", text: "text-[#0A1F44]" },
+  { name: "Blue 50", token: "--color-blue-50", hex: "#EEF4FF", text: "text-[#0A1F44]" },
+  { name: "Surface White", token: "--color-surface-white", hex: "#FFFFFF", text: "text-[#0A1F44]" },
   { name: "Body Text", token: "--color-body-text", hex: "#475569", text: "text-white" },
-  { name: "Surface White", token: "--color-surface-white", hex: "#FFFFFF", text: "text-[#0B1F3A]" },
-  { name: "Surface Alt", token: "--color-surface-alt", hex: "#F8FAFC", text: "text-[#0B1F3A]" },
-  { name: "Surface Tint", token: "--color-surface-tint", hex: "#ECFEFF", text: "text-[#0B1F3A]" },
+  { name: "Card Border", token: "--color-border-subtle", hex: "#E2E8F0", text: "text-[#0A1F44]" },
 ];
 
 const SAMPLE_FAQS = [
@@ -69,7 +69,7 @@ export default function StyleguidePage() {
         <Badge variant="default" className="mb-4">
           Internal Review • noindex
         </Badge>
-        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0A1F44] sm:text-5xl">
           ConverzMedia <span className="text-brand-gradient">Design System</span>
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-[#475569]">
@@ -99,7 +99,7 @@ export default function StyleguidePage() {
                   {color.hex}
                 </div>
                 <div className="p-3">
-                  <p className="font-heading text-sm font-bold text-[#0B1F3A]">{color.name}</p>
+                  <p className="font-heading text-sm font-bold text-[#0A1F44]">{color.name}</p>
                   <p className="mt-0.5 font-mono text-[11px] text-[#64748B]">{color.token}</p>
                 </div>
               </div>
@@ -111,7 +111,7 @@ export default function StyleguidePage() {
               Reusable Brand Gradient (.bg-brand-gradient)
             </p>
             <p className="mt-1 text-sm text-white/90">
-              blue-600 (#0A7E82) → cyan-500 (#06B6D4) → sky-400 (#38BDF8)
+              blue-600 (#0B63F6) → blue-600 (#0B63F6) → sky-400 (#60A5FA)
             </p>
           </div>
         </Reveal>
@@ -152,13 +152,13 @@ export default function StyleguidePage() {
                 subtext="Loaded via next/font/google with CSS variables."
               />
               <div className="mt-8 space-y-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
-                <p className="font-heading text-4xl font-extrabold text-[#0B1F3A]">
+                <p className="font-heading text-4xl font-extrabold text-[#0A1F44]">
                   H1 Display Heading
                 </p>
-                <p className="font-heading text-2xl font-bold text-[#0B1F3A]">
+                <p className="font-heading text-2xl font-bold text-[#0A1F44]">
                   H2 Section Heading
                 </p>
-                <p className="font-heading text-lg font-semibold text-[#1B3A63]">
+                <p className="font-heading text-lg font-semibold text-[#1E3A6E]">
                   H3 Card Title
                 </p>
                 <p className="text-base leading-7 text-[#475569]">
@@ -172,7 +172,7 @@ export default function StyleguidePage() {
               <SectionHeading
                 eyebrow="Buttons"
                 title="Action variants"
-                subtext="Primary teal button reserved for key conversion CTAs (WCAG AA with white text)."
+                subtext="Primary electric blue button reserved for key conversion CTAs (WCAG AA with white text)."
               />
               <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
                 <Button variant="primary" size="lg">
@@ -195,7 +195,7 @@ export default function StyleguidePage() {
               <div className="mt-5 flex flex-wrap gap-2">
                 <Badge variant="default">Eyebrow Pill</Badge>
                 <Badge variant="primary">Primary CPL</Badge>
-                <Badge variant="cyan">Secondary CPI</Badge>
+                <Badge variant="blue">Secondary CPI</Badge>
                 <Badge variant="subtle">Subtle Tag</Badge>
               </div>
             </div>
@@ -209,7 +209,7 @@ export default function StyleguidePage() {
           <SectionHeading
             eyebrow="Cards"
             title="FeatureCard & StepCard"
-            subtext="Shown here inside Section variant='tinted' (#ECFEFF)."
+            subtext="Shown here inside Section variant='tinted' (#EEF4FF)."
           />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <FeatureCard
@@ -221,13 +221,13 @@ export default function StyleguidePage() {
               icon="Filter"
               title="Automated Hygiene"
               description="Deduplication, required-field enforcement, and US geo-matching prior to real-time delivery."
-              accentColor="#0EA5A9"
+              accentColor="#0B63F6"
             />
             <FeatureCard
               icon="Eye"
               title="Sub-ID Transparency"
               description="Source-level tagging lets buyers evaluate performance and throttle segments cleanly."
-              accentColor="#06B6D4"
+              accentColor="#0B63F6"
             />
           </div>
 
@@ -274,7 +274,7 @@ export default function StyleguidePage() {
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <div className="relative overflow-hidden rounded-3xl bg-[#0B1F3A] p-8 text-white">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0A1F44] p-8 text-white">
             <GradientBlobs />
             <div className="relative z-10 space-y-5">
               <RevealText
@@ -293,7 +293,7 @@ export default function StyleguidePage() {
 
           <TiltCard className="flex flex-col justify-between rounded-3xl border border-[#CBD5E1] bg-[#F8FAFC] p-8 shadow-sm">
             <div>
-              <h3 className="font-heading text-xl font-bold text-[#0B1F3A]">
+              <h3 className="font-heading text-xl font-bold text-[#0A1F44]">
                 TiltCard (3D cursor tilt + glow)
               </h3>
               <p className="mt-2 text-sm text-[#475569]">
@@ -376,7 +376,7 @@ export default function StyleguidePage() {
                 />
               </div>
               <figcaption className="p-4">
-                <p className="font-mono text-xs font-bold text-[#0B1F3A]">{item.label}</p>
+                <p className="font-mono text-xs font-bold text-[#0A1F44]">{item.label}</p>
                 <p className="mt-1 text-xs text-[#64748B]">{item.usage}</p>
               </figcaption>
             </figure>

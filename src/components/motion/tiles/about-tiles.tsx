@@ -76,7 +76,7 @@ export function PillarMicroIcon({ index, className }: { index: number; className
           cx="24"
           cy="6"
           r="2.2"
-          fill="#67E8F9"
+          fill="#60A5FA"
           animate={active ? { scale: [0.7, 1.25, 0.7] } : undefined}
           transition={{ duration: 3, repeat: Infinity }}
         />
@@ -95,7 +95,7 @@ export function PillarMicroIcon({ index, className }: { index: number; className
       />
       <motion.path
         d="M21 3l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"
-        fill="#67E8F9"
+        fill="#60A5FA"
         animate={active ? { opacity: [0.2, 1, 0.2], scale: [0.7, 1.2, 0.7] } : { opacity: 1 }}
         transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
         style={{ originX: "21px", originY: "5.8px" }}
@@ -216,14 +216,14 @@ export function AboutHorizontalTimeline({
       <div className="relative mb-8 hidden px-6 lg:block">
         <div className="relative h-1 w-full rounded-full bg-[#CBD5E1]">
           <motion.div
-            className="absolute inset-y-0 left-0 origin-left rounded-full bg-gradient-to-r from-[#1B3A63] via-[#0EA5A9] to-[#0EA5A9]"
+            className="absolute inset-y-0 left-0 origin-left rounded-full bg-gradient-to-r from-[#1E3A6E] via-[#0B63F6] to-[#0B63F6]"
             style={{ scaleX: prefersReduced ? 1 : lineScaleX, width: "100%" }}
           />
           {!prefersReduced && (
             <motion.span
               aria-hidden="true"
               style={{ left: dotLeft }}
-              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0EA5A9] shadow-[0_0_18px_4px_rgba(14,165,169,0.65)]"
+              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0B63F6] shadow-[0_0_18px_4px_rgba(11,99,246,0.65)]"
             />
           )}
         </div>
@@ -239,13 +239,13 @@ export function AboutHorizontalTimeline({
               variant="E9"
               index={idx}
               stagger={0.14}
-              accentColor={lit ? "#0EA5A9" : "#1B3A63"}
+              accentColor={lit ? "#0B63F6" : "#1E3A6E"}
             >
               <div
                 className={cn(
                   "flex h-full flex-col rounded-[22px] border bg-white p-7 transition-all duration-500",
                   lit
-                    ? "border-[#0EA5A9]/50 shadow-[0_18px_40px_-20px_rgba(14,165,169,0.35)]"
+                    ? "border-[#0B63F6]/50 shadow-[0_18px_40px_-20px_rgba(11,99,246,0.35)]"
                     : "border-[#E2E8F0] shadow-sm"
                 )}
               >
@@ -254,8 +254,8 @@ export function AboutHorizontalTimeline({
                     className={cn(
                       "inline-flex h-10 w-10 items-center justify-center rounded-xl font-mono text-sm font-extrabold transition-colors duration-500",
                       lit
-                        ? "bg-gradient-to-br from-[#1B3A63] to-[#0EA5A9] text-white shadow-md"
-                        : "bg-[#ECFEFF] text-[#1B3A63]"
+                        ? "bg-gradient-to-br from-[#1E3A6E] to-[#0B63F6] text-white shadow-md"
+                        : "bg-[#EEF4FF] text-[#1E3A6E]"
                     )}
                   >
                     {step.number}
@@ -263,12 +263,12 @@ export function AboutHorizontalTimeline({
                   <span
                     className={cn(
                       "h-2.5 w-2.5 rounded-full transition-all duration-500",
-                      lit ? "bg-[#0EA5A9] shadow-[0_0_10px_#0EA5A9]" : "bg-[#CBD5E1]"
+                      lit ? "bg-[#0B63F6] shadow-[0_0_10px_#0B63F6]" : "bg-[#CBD5E1]"
                     )}
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="font-heading text-xl font-extrabold text-[#0B1F3A]">{step.title}</h3>
+                <h3 className="font-heading text-xl font-extrabold text-[#0A1F44]">{step.title}</h3>
                 <p className="mt-2.5 text-sm leading-6 text-[#475569]">{step.description}</p>
               </div>
             </TileEntrance>

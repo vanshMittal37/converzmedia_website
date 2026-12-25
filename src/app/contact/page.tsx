@@ -122,7 +122,7 @@ export default async function ContactPage({
                 <div className="theme-gradient-bg flex h-11 w-11 items-center justify-center rounded-xl text-white">
                   <ContactEnvelopeIcon />
                 </div>
-                <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1F3A]">
+                <h2 className="mt-5 font-heading text-xl font-bold text-[#0A1F44]">
                   {page.cards.emailTitle}
                 </h2>
                 <p className="mt-2 flex-1 text-sm text-[#475569]">{page.directInfo.responseNote}</p>
@@ -136,11 +136,11 @@ export default async function ContactPage({
 
             {whatsappConfigured && (
               <TileEntrance variant="E5" index={1} stagger={0.12}>
-                <TiltCard className="flex h-full flex-col rounded-2xl border border-[#CCFBF1] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(14,165,169,0.24)]">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0EA5A9] text-white">
+                <TiltCard className="flex h-full flex-col rounded-2xl border border-[#DCE9FF] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(11,99,246,0.24)]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B63F6] text-white">
                     <ContactTypingBubbleIcon />
                   </div>
-                  <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1F3A]">
+                  <h2 className="mt-5 font-heading text-xl font-bold text-[#0A1F44]">
                     {page.cards.whatsappTitle}
                   </h2>
                   <p className="mt-2 flex-1 text-sm text-[#475569]">{site.contact.whatsapp}</p>
@@ -149,7 +149,7 @@ export default async function ContactPage({
                       asChild
                       variant="outline"
                       size="sm"
-                      className="w-full border-[#0EA5A9] text-[#0A7E82] hover:bg-[#ECFEFF]"
+                      className="w-full border-[#0B63F6] text-[#0B63F6] hover:bg-[#EEF4FF]"
                     >
                       <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                         {page.cards.whatsappButton}
@@ -161,11 +161,11 @@ export default async function ContactPage({
             )}
 
             <TileEntrance variant="E5" index={whatsappConfigured ? 2 : 1} stagger={0.12}>
-              <TiltCard className="flex h-full flex-col rounded-2xl border border-[#CCFBF1] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(14,165,169,0.24)]">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0EA5A9] text-white">
+              <TiltCard className="flex h-full flex-col rounded-2xl border border-[#DCE9FF] bg-white p-7 shadow-[0_24px_48px_-18px_rgba(11,99,246,0.24)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B63F6] text-white">
                   <ContactTypingBubbleIcon />
                 </div>
-                <h2 className="mt-5 font-heading text-xl font-bold text-[#0B1F3A]">
+                <h2 className="mt-5 font-heading text-xl font-bold text-[#0A1F44]">
                   {page.cards.socialsTitle}
                 </h2>
                 <p className="mt-2 flex-1 text-sm text-[#475569]">{page.cards.socialsSubtitle}</p>
@@ -177,7 +177,7 @@ export default async function ContactPage({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Follow ${site.brandName} on ${s.label}`}
-                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0B1F3A] transition-colors hover:border-[#0EA5A9] hover:text-[#0A7E82]"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs font-semibold text-[#0A1F44] transition-colors hover:border-[#0B63F6] hover:text-[#0B63F6]"
                       >
                         <SocialGlyph platform={s.platform} />
                         <span>{s.label}</span>
@@ -206,7 +206,7 @@ export default async function ContactPage({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(6,20,46,0.9) 0%, rgba(14,165,233,0.72) 55%, rgba(14,165,169,0.76) 100%)",
+              "linear-gradient(135deg, rgba(7,22,51,0.9) 0%, rgba(14,165,233,0.72) 55%, rgba(11,99,246,0.76) 100%)",
           }}
         />
 

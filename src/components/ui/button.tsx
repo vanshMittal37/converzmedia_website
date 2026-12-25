@@ -5,35 +5,36 @@ import { cn } from "@/lib/utils";
 
 /**
  * One consistent button system across the entire site:
- * - Primary (default / primary / amber): solid teal (#0A7E82, WCAG AA w/ white text)
- * - Secondary (secondary / outline): navy outline
- * - White: light outline / surface button on dark navy bands
+ * - Primary (default / primary / amber): solid electric blue (#0B63F6, white text, WCAG AA)
+ * - Secondary (secondary / outline): navy outline on white; hover fills navy
+ * - White: white outline on dark navy surfaces; hover fills white/10 or navy-700
+ * - Fully rounded pill radius matching the client reference
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5A9] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63F6] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-[#0A7E82] text-white shadow-sm hover:bg-[#08696D] hover:-translate-y-0.5",
+          "bg-[#0B63F6] text-white shadow-sm hover:bg-[#0A52CC] hover:-translate-y-0.5",
         primary:
-          "bg-[#0A7E82] text-white shadow-sm hover:bg-[#08696D] hover:-translate-y-0.5",
+          "bg-[#0B63F6] text-white shadow-sm hover:bg-[#0A52CC] hover:-translate-y-0.5",
         amber:
-          "bg-[#0A7E82] text-white shadow-sm hover:bg-[#08696D] hover:-translate-y-0.5",
+          "bg-[#0B63F6] text-white shadow-sm hover:bg-[#0A52CC] hover:-translate-y-0.5",
         secondary:
-          "bg-white text-[#0B1F3A] border border-[#0B1F3A] hover:bg-[#ECFEFF] hover:border-[#0EA5A9] hover:text-[#0A7E82]",
+          "bg-white text-[#0A1F44] border border-[#0A1F44] hover:bg-[#0A1F44] hover:text-white hover:-translate-y-0.5",
         outline:
-          "bg-white text-[#0B1F3A] border border-[#0B1F3A] hover:bg-[#ECFEFF] hover:border-[#0EA5A9] hover:text-[#0A7E82]",
+          "bg-white text-[#0A1F44] border border-[#0A1F44] hover:bg-[#0A1F44] hover:text-white hover:-translate-y-0.5",
         ghost:
-          "text-[#0B1F3A] hover:bg-[#ECFEFF] hover:text-[#0A7E82]",
+          "text-[#0A1F44] hover:bg-[#DCE9FF] hover:text-[#0A1F44]",
         white:
-          "bg-transparent text-white border border-white/60 hover:bg-white/10 hover:border-white hover:-translate-y-0.5",
+          "bg-transparent text-white border border-white/75 hover:bg-[#1E3A6E] hover:border-white hover:-translate-y-0.5",
       },
       size: {
-        default: "h-11 px-6 py-2.5",
-        sm: "h-10 rounded-xl px-4 text-xs",
-        lg: "h-12 rounded-xl px-7 text-base",
-        icon: "h-10 w-10",
+        default: "h-12 px-7 py-2.5 text-sm sm:text-base",
+        sm: "h-10 rounded-full px-5 text-sm",
+        lg: "h-12 rounded-full px-7 text-base",
+        icon: "h-10 w-10 rounded-full",
       },
     },
     defaultVariants: {
