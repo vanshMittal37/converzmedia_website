@@ -271,7 +271,7 @@ export default function ServicesPage() {
                     className="tile-h5-overlay absolute inset-0 transition-all duration-500"
                     style={{
                       background:
-                        "linear-gradient(135deg, rgba(7,22,51,0.9) 0%, rgba(11,99,246,0.75) 100%)",
+                        "linear-gradient(135deg, rgba(7,22,51,0.66) 0%, rgba(7,22,51,0.48) 100%)",
                     }}
                   />
                   <div className="relative z-10 flex h-14 w-fit items-center justify-center rounded-2xl border border-white/25 bg-white/15 px-3 text-white backdrop-blur-md">
@@ -416,7 +416,7 @@ export default function ServicesPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(11,99,246,0.75) 0%, rgba(7,22,51,0.72) 100%)",
+                    "linear-gradient(135deg, rgba(7,22,51,0.62) 0%, rgba(7,22,51,0.45) 100%)",
                 }}
               />
               <div className="relative z-10 flex h-full flex-col justify-between p-7 text-white">
@@ -484,7 +484,7 @@ export default function ServicesPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(7,22,51,0.92) 0%, rgba(11,99,246,0.82) 55%, rgba(11,99,246,0.75) 100%)",
+              "linear-gradient(125deg, rgba(7,22,51,0.72) 0%, rgba(7,22,51,0.56) 55%, rgba(7,22,51,0.68) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

@@ -206,7 +206,7 @@ export default async function ContactPage({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(7,22,51,0.9) 0%, rgba(14,165,233,0.72) 55%, rgba(11,99,246,0.76) 100%)",
+              "linear-gradient(135deg, rgba(7,22,51,0.72) 0%, rgba(7,22,51,0.56) 55%, rgba(7,22,51,0.68) 100%)",
           }}
         />
 

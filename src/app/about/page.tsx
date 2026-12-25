@@ -296,7 +296,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(7,22,51,0.92) 0%, rgba(30,58,110,0.82) 55%, rgba(11,99,246,0.72) 100%)",
+              "linear-gradient(125deg, rgba(7,22,51,0.72) 0%, rgba(7,22,51,0.56) 55%, rgba(7,22,51,0.68) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

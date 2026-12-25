@@ -379,10 +379,10 @@ export default function HomePage() {
                     ? "md:col-span-5 min-h-[250px]"
                     : "md:col-span-7 min-h-[250px]";
             const overlays = [
-              "rgba(7,22,51,0.68)",
-              "rgba(7,22,51,0.70)",
-              "rgba(7,22,51,0.66)",
-              "rgba(7,22,51,0.72)",
+              "rgba(7,22,51,0.54)",
+              "rgba(7,22,51,0.56)",
+              "rgba(7,22,51,0.52)",
+              "rgba(7,22,51,0.58)",
             ];
             const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
             const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
@@ -757,7 +757,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(7,22,51,0.75) 0%, rgba(7,22,51,0.68) 55%, rgba(7,22,51,0.75) 100%)",
+              "linear-gradient(125deg, rgba(7,22,51,0.68) 0%, rgba(7,22,51,0.56) 55%, rgba(7,22,51,0.68) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

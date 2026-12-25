@@ -291,7 +291,7 @@ export default async function AdvertisersPage({
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(7,22,51,0.45) 0%, rgba(11,99,246,0.35) 100%)",
+                    "linear-gradient(135deg, rgba(7,22,51,0.34) 0%, rgba(7,22,51,0.18) 100%)",
                 }}
               />
             </div>
@@ -361,7 +361,7 @@ export default async function AdvertisersPage({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(7,22,51,0.88) 0%, rgba(30,58,110,0.82) 55%, rgba(11,99,246,0.78) 100%)",
+              "linear-gradient(135deg, rgba(7,22,51,0.7) 0%, rgba(7,22,51,0.54) 55%, rgba(7,22,51,0.68) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -412,7 +412,7 @@ export default async function AdvertisersPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(7,22,51,0.94) 0%, rgba(30,58,110,0.84) 60%, rgba(11,99,246,0.78) 100%)",
+              "linear-gradient(125deg, rgba(7,22,51,0.72) 0%, rgba(7,22,51,0.56) 60%, rgba(7,22,51,0.68) 100%)",
           }}
         />
         <div className="relative mx-auto max-w-2xl px-4">

@@ -83,7 +83,7 @@ export function BlueCursorRipple({
           className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
           style={{
             opacity: pos.active ? 1 : 0,
-            background: `radial-gradient(240px circle at ${pos.x}% ${pos.y}%, rgba(96,165,250,0.42), rgba(11,99,246,0.12) 45%, transparent 72%)`,
+            background: `radial-gradient(220px circle at ${pos.x}% ${pos.y}%, rgba(96,165,250,0.18), rgba(11,99,246,0.06) 45%, transparent 72%)`,
           }}
         />
       )}
