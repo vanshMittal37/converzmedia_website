@@ -185,6 +185,9 @@
     scroll-behavior: smooth;
     background-color: #fbf6f0;
     color: #5b5650;
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
@@ -194,6 +197,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1,

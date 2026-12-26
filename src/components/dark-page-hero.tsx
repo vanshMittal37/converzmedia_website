@@ -86,7 +86,7 @@ export function DarkPageHero({
               text={title}
               highlightPhrase={highlightPhrase}
               className="font-heading text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.35rem]"
-              highlightClassName="orange-gradient-text italic"
+              highlightClassName="orange-gradient-text italic pr-1.5"
             />
 
             <p className="mt-5 max-w-lg text-base leading-7 text-[#B9B3AC] sm:text-[1.05rem] sm:leading-8">

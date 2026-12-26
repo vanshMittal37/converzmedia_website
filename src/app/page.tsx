@@ -135,7 +135,7 @@ export default function HomePage() {
                 text={page.hero.title}
                 highlightPhrase="Verified Customers"
                 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.6rem]"
-                highlightClassName="orange-gradient-text italic"
+                highlightClassName="orange-gradient-text italic pr-1.5"
               />
 
               <p className="mt-5 max-w-lg text-base leading-7 text-[#B9B3AC] sm:text-[1.05rem] sm:leading-8">
@@ -261,8 +261,8 @@ export default function HomePage() {
       {/* 3. TRAFFIC CHANNELS (left heading + right 4 tall dark image tiles; swipe row on mobile) */}
       <section className="relative overflow-hidden border-y border-[#EFE4D8] bg-[#F5ECE1] py-16 sm:py-20">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-3">
+          <div className="grid min-w-0 items-center gap-10 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-3">
               <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#DB6410]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F07A1A]" aria-hidden="true" />
                 {page.trafficSources.eyebrow}
@@ -275,7 +275,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex gap-4 overflow-x-auto pb-2 lg:col-span-9 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+            <div className="flex min-w-0 max-w-full gap-4 overflow-x-auto pb-2 lg:col-span-9 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
               {page.trafficSources.items.map((item, idx) => {
                 const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
                 const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
