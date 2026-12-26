@@ -161,12 +161,12 @@ export function DeliveryFlowGrid({
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {methods.map((method, idx) => (
           <TileEntrance key={method.title} variant="E5" index={idx} stagger={0.12}>
-            <div className="relative flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <div className="relative flex h-full flex-col rounded-2xl border border-[#E7DDD1] bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
               <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
                 <DeliveryMicroIcon index={idx} />
               </div>
-              <h4 className="font-heading text-base font-bold text-[#0A1F44]">{method.title}</h4>
-              <p className="mt-1.5 text-sm leading-6 text-[#475569]">{method.description}</p>
+              <h4 className="font-heading text-base font-bold text-[#17171A]">{method.title}</h4>
+              <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{method.description}</p>
             </div>
           </TileEntrance>
         ))}
@@ -184,14 +184,14 @@ export function DeliveryFlowGrid({
             <g key={x}>
               <path
                 d={`M${x} 0 C${x} 32, 400 24, 400 54`}
-                stroke="#DCE9FF"
+                stroke="#FDE6D0"
                 strokeWidth="2"
                 strokeDasharray="5 5"
               />
               {active && (
                 <motion.circle
                   r="4"
-                  fill="#0B63F6"
+                  fill="#F07A1A"
                   initial={{ opacity: 0 }}
                   animate={{
                     cx: [x, x, 400, 400],
@@ -210,12 +210,12 @@ export function DeliveryFlowGrid({
           ))}
         </svg>
 
-        <div className="inline-flex items-center gap-3 rounded-2xl border border-[#0B63F6]/40 bg-[#0A1F44] px-6 py-3 text-white shadow-lg">
+        <div className="inline-flex items-center gap-3 rounded-2xl border border-[#F07A1A]/40 bg-[#17171A] px-6 py-3 text-white shadow-lg">
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0B63F6] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0B63F6]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F07A1A] opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#F07A1A]" />
           </span>
-          <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-[#60A5FA]">
+          <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-[#F7A23B]">
             Advertiser CRM
           </span>
           <span className="text-xs text-slate-300">Live validated routing</span>
@@ -413,9 +413,9 @@ export function CampaignStickyCounter({
     <div ref={ref} className="grid items-start gap-12 lg:grid-cols-12">
       <div className="relative pl-8 lg:col-span-6">
         {/* Progress line */}
-        <div className="absolute bottom-2 left-2.5 top-2 w-1 rounded-full bg-[#E2E8F0]">
+        <div className="absolute bottom-2 left-2.5 top-2 w-1 rounded-full bg-[#E7DDD1]">
           <motion.div
-            className="w-full rounded-full bg-gradient-to-b from-[#0B63F6] via-[#0B63F6] to-[#0B63F6]"
+            className="w-full rounded-full bg-gradient-to-b from-[#F07A1A] via-[#F07A1A] to-[#F07A1A]"
             style={{ height: prefersReduced ? "100%" : progressHeight }}
           />
         </div>
@@ -431,10 +431,10 @@ export function CampaignStickyCounter({
                 className={cn(
                   "relative cursor-pointer rounded-2xl border p-6 transition-all duration-300",
                   isActive
-                    ? "border-[#0B63F6] bg-white shadow-[0_18px_40px_-20px_rgba(11,99,246,0.35)]"
+                    ? "border-[#F07A1A] bg-white shadow-[0_18px_40px_-20px_rgba(240,122,26,0.35)]"
                     : passed
-                      ? "border-[#DCE9FF] bg-[#EEF4FF]/50"
-                      : "border-[#E2E8F0] bg-[#F8FAFC] opacity-75"
+                      ? "border-[#FDE6D0] bg-[#F5ECE1]/50"
+                      : "border-[#E7DDD1] bg-[#FBF6F0] opacity-75"
                 )}
               >
                 <span
@@ -442,21 +442,21 @@ export function CampaignStickyCounter({
                   className={cn(
                     "absolute -left-[29px] top-7 h-3.5 w-3.5 rounded-full border-2 border-white transition-colors",
                     isActive
-                      ? "bg-[#0B63F6] shadow-[0_0_12px_rgba(11,99,246,0.7)]"
+                      ? "bg-[#F07A1A] shadow-[0_0_12px_rgba(240,122,26,0.7)]"
                       : passed
-                        ? "bg-[#0B63F6]"
-                        : "bg-[#CBD5E1]"
+                        ? "bg-[#F07A1A]"
+                        : "bg-[#D8CCC0]"
                   )}
                 />
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-lg font-extrabold text-[#0B63F6]">
+                  <span className="font-mono text-lg font-extrabold text-[#F07A1A]">
                     <CounterRoll value={step.number} delay={idx * 0.08} />
                   </span>
-                  <h3 className="font-heading text-xl font-extrabold text-[#0A1F44]">
+                  <h3 className="font-heading text-xl font-extrabold text-[#17171A]">
                     {step.title}
                   </h3>
                 </div>
-                <p className="mt-2 text-sm leading-6 text-[#475569]">{step.description}</p>
+                <p className="mt-2 text-sm leading-6 text-[#5B5650]">{step.description}</p>
               </div>
             );
           })}
@@ -465,7 +465,7 @@ export function CampaignStickyCounter({
 
       {/* Pinned Visual */}
       <div className="sticky top-28 hidden lg:col-span-6 lg:block">
-        <div className="relative h-[460px] overflow-hidden rounded-3xl border border-[#DCE9FF] bg-[#0A1F44] shadow-2xl">
+        <div className="relative h-[460px] overflow-hidden rounded-3xl border border-[#FDE6D0] bg-[#17171A] shadow-2xl">
           {steps.map((step, idx) => (
             <motion.div
               key={step.number}
@@ -486,11 +486,11 @@ export function CampaignStickyCounter({
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(7,22,51,0.18) 0%, rgba(7,22,51,0.88) 100%)",
+                    "linear-gradient(180deg, rgba(14,14,16,0.18) 0%, rgba(14,14,16,0.88) 100%)",
                 }}
               />
               <div className="absolute bottom-7 left-7 right-7">
-                <span className="inline-flex rounded-full bg-[#0B63F6] px-3 py-1 font-mono text-xs font-bold text-white">
+                <span className="inline-flex rounded-full bg-[#F07A1A] px-3 py-1 font-mono text-xs font-bold text-white">
                   Step {step.number}
                 </span>
                 <h4 className="mt-2 font-heading text-2xl font-extrabold text-white">

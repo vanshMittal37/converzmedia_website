@@ -123,7 +123,7 @@ export function MetaSocialBurstIcon({ className }: { className?: string }) {
           </motion.span>
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-1 top-3 text-[10px] text-[#7DD3FC]"
+            className="pointer-events-none absolute -left-1 top-3 text-[10px] text-[#F7A23B]"
             animate={{ y: [4, -16], opacity: [0, 1, 0], scale: [0.7, 1.1, 0.85] }}
             transition={{ duration: 2.9, repeat: Infinity, delay: 0.9, ease: "easeOut" }}
           >
@@ -131,7 +131,7 @@ export function MetaSocialBurstIcon({ className }: { className?: string }) {
           </motion.span>
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute right-2 -top-1 text-[10px] text-[#BAE6FD]"
+            className="pointer-events-none absolute right-2 -top-1 text-[10px] text-[#FDE6D0]"
             animate={{ y: [6, -12], opacity: [0, 1, 0], scale: [0.8, 1.05, 0.8] }}
             transition={{ duration: 3.1, repeat: Infinity, delay: 1.6, ease: "easeOut" }}
           >
@@ -154,8 +154,8 @@ export function PaidSocialMegaphoneIcon({ className }: { className?: string }) {
         className="pointer-events-none absolute inset-0 h-14 w-14 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         aria-hidden="true"
       >
-        <circle cx="28" cy="28" r="24" stroke="#DCE9FF" strokeWidth="1.5" strokeDasharray="6 4" />
-        <path d="M28 0v8M28 48v8M0 28h8M48 28h8" stroke="#DCE9FF" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="28" cy="28" r="24" stroke="#FDE6D0" strokeWidth="1.5" strokeDasharray="6 4" />
+        <path d="M28 0v8M28 48v8M0 28h8M48 28h8" stroke="#FDE6D0" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
       <svg viewBox="0 0 40 40" fill="none" className="h-10 w-10 text-white" aria-hidden="true">
         <motion.path
@@ -203,7 +203,7 @@ export function EmailFlyIcon({ className }: { className?: string }) {
           animate={active ? { x: [0, 10, 0], y: [0, -6, 0] } : undefined}
           transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
         >
-          <rect x="8" y="18" width="24" height="16" rx="2.5" stroke="currentColor" strokeWidth="2" fill="rgba(11,99,246,0.2)" />
+          <rect x="8" y="18" width="24" height="16" rx="2.5" stroke="currentColor" strokeWidth="2" fill="rgba(240,122,26,0.2)" />
           <motion.path
             d="M8 19l12 9 12-9"
             stroke="currentColor"
@@ -219,7 +219,7 @@ export function EmailFlyIcon({ className }: { className?: string }) {
           transition={{ duration: 2.8, repeat: Infinity, times: [0, 0.55, 0.78, 1] }}
           style={{ originX: "62px", originY: "24px" }}
         >
-          <circle cx="62" cy="24" r="8" fill="#0B63F6" />
+          <circle cx="62" cy="24" r="8" fill="#F07A1A" />
           <path d="M58.5 24l2.3 2.3 4.8-4.8" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </motion.g>
       </svg>
@@ -242,7 +242,7 @@ export function NetworkNodesIcon({ className }: { className?: string }) {
         stroke="currentColor"
         strokeWidth="1.6"
         strokeOpacity="0.65"
-        className="transition-all duration-300 group-hover:stroke-opacity-100 group-hover:[stroke:#60A5FA]"
+        className="transition-all duration-300 group-hover:stroke-opacity-100 group-hover:[stroke:#F7A23B]"
         animate={active ? { pathLength: [0.3, 1, 0.3] } : { pathLength: 1 }}
         transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -252,7 +252,7 @@ export function NetworkNodesIcon({ className }: { className?: string }) {
           cx={n.cx}
           cy={n.cy}
           r="3.8"
-          fill="#60A5FA"
+          fill="#F7A23B"
           stroke="#ffffff"
           strokeWidth="1.4"
           animate={active ? { scale: [1, 1.35, 1] } : undefined}
@@ -353,7 +353,7 @@ export function VerticalMicroIcon({ slug, className }: { slug: string; className
           />
           <motion.path
             d="M13 6v3M13 17v3"
-            stroke="#60A5FA"
+            stroke="#F7A23B"
             strokeWidth="2"
             strokeLinecap="round"
             animate={active ? { opacity: [0, 1, 0] } : { opacity: 1 }}
@@ -384,7 +384,7 @@ export function VerticalMicroIcon({ slug, className }: { slug: string; className
             cx="17.5"
             cy="13"
             r="1.2"
-            fill="#60A5FA"
+            fill="#F7A23B"
             animate={active ? { opacity: [0.3, 1, 0.3] } : { opacity: 1 }}
             transition={{ duration: 1.1, repeat: Infinity }}
           />
@@ -392,7 +392,7 @@ export function VerticalMicroIcon({ slug, className }: { slug: string; className
             cx="19.5"
             cy="15"
             r="1.2"
-            fill="#60A5FA"
+            fill="#F7A23B"
             animate={active ? { opacity: [1, 0.25, 1] } : { opacity: 1 }}
             transition={{ duration: 1.1, repeat: Infinity }}
           />

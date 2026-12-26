@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export interface SectionHeadingProps {
@@ -18,7 +17,7 @@ export function SectionHeading({
   tone = "light",
   className,
 }: SectionHeadingProps) {
-  const isNavy = tone === "navy";
+  const isDark = tone === "navy";
 
   return (
     <div
@@ -28,22 +27,24 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <Badge
-          variant="default"
+        <p
           className={cn(
-            "mb-4",
-            isNavy
-              ? "border-white/25 bg-white/10 text-[#DCE9FF] backdrop-blur-sm"
-              : "border-[#DCE9FF] bg-[#DCE9FF] text-[#0A1F44]"
+            "mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em]",
+            isDark ? "text-[#F7A23B]" : "text-[#DB6410]",
+            align === "center" && "justify-center"
           )}
         >
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-[#F07A1A]"
+            aria-hidden="true"
+          />
           {eyebrow}
-        </Badge>
+        </p>
       )}
       <h2
         className={cn(
           "font-heading text-3xl font-extrabold tracking-tight sm:text-4xl",
-          isNavy ? "text-white" : "text-[#0A1F44]"
+          isDark ? "text-white" : "text-[#17171A]"
         )}
       >
         {title}
@@ -52,7 +53,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-4 text-base leading-7 sm:text-lg",
-            isNavy ? "text-slate-200" : "text-[#475569]"
+            isDark ? "text-[#B9B3AC]" : "text-[#5B5650]"
           )}
         >
           {subtext}

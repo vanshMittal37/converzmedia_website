@@ -17,8 +17,8 @@ export function Marquee({
       className={cn(
         "marquee-wrapper relative overflow-hidden",
         isNavy
-          ? "bg-[#071633] py-3.5 text-white"
-          : "border-y border-[#E2E8F0] bg-white py-5",
+          ? "bg-[#0E0E10] py-3.5 text-white"
+          : "border-y border-[#E7DDD1] bg-white py-5",
         className
       )}
     >
@@ -27,7 +27,7 @@ export function Marquee({
         className={cn(
           "pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-12 sm:w-16",
           isNavy
-            ? "bg-gradient-to-r from-[#071633] to-transparent"
+            ? "bg-gradient-to-r from-[#0E0E10] to-transparent"
             : "bg-gradient-to-r from-white to-transparent"
         )}
       />
@@ -36,7 +36,7 @@ export function Marquee({
         className={cn(
           "pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-12 sm:w-16",
           isNavy
-            ? "bg-gradient-to-l from-[#071633] to-transparent"
+            ? "bg-gradient-to-l from-[#0E0E10] to-transparent"
             : "bg-gradient-to-l from-white to-transparent"
         )}
       />
@@ -46,14 +46,14 @@ export function Marquee({
             <span
               className={cn(
                 "font-heading text-xs font-bold uppercase tracking-wider sm:text-sm",
-                isNavy ? "text-white" : "font-extrabold tracking-widest text-[#0A1F44] sm:text-base"
+                isNavy ? "text-white" : "font-extrabold tracking-widest text-[#17171A] sm:text-base"
               )}
             >
               {label}
             </span>
             <span
               className={cn(
-                "rounded-full bg-[#0B63F6]",
+                "rounded-full bg-[#F07A1A]",
                 isNavy ? "h-1.5 w-1.5" : "h-2 w-2"
               )}
               aria-hidden="true"

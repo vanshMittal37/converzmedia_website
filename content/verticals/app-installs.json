@@ -5,12 +5,12 @@
     "name":  "Mobile App Installs",
     "shortName":  "App Installs",
     "model":  "CPI",
-    "color":  "#0B63F6",
+    "color":  "#F07A1A",
     "icon":  "Smartphone",
     "cardSummary":  "Our secondary CPI offering helping US mobile apps grow clean iOS and Android installs with MMP attribution.",
     "image":  {
-                  "src":  "/media/vertical-app-installs.jpg",
-                  "alt":  "Smiling young adult tapping a smartphone displaying abstract cyan and blue app icon tiles"
+                  "src":  "/media/vertical-app-installs.webp",
+                  "alt":  "Matte black smartphone on a dark desk displaying a glowing warm orange app download icon"
               },
     "seo":  {
                 "title":  "Mobile App Installs (CPI) â€” Secondary Service",

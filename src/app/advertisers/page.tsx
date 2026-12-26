@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { GeometricHero } from "@/components/geometric-hero";
+import { ArrowRight, Check, CheckCircle2, ShieldCheck } from "lucide-react";
+import { DarkPageHero } from "@/components/dark-page-hero";
 import { PageTheme } from "@/components/page-theme";
 import { AdvertiserInquiryForm } from "@/components/advertiser-inquiry-form";
 import { AnimatedReportingChart } from "@/components/home/animated-reporting-chart";
-import {
-  FloatingGlassCard,
-  GradientBlobs,
-  MagneticButton,
-  ParallaxImage,
-  RevealText,
-} from "@/components/motion/index";
 import {
   AdvertiserBenefitIcon,
   AnimatedFaqList,
@@ -23,11 +15,10 @@ import {
   TileHoverCard,
   VerticalMicroIcon,
 } from "@/components/motion/tiles";
-import { Section, SectionHeading } from "@/components/sections";
+import { CTABand, Section, SectionHeading } from "@/components/sections";
 import { getAdvertisersPageContent, getAllVerticals, getSiteContent } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
 import { buildPageMetadata } from "@/lib/seo";
-import { hexToRgba } from "@/lib/utils";
 
 export function generateMetadata(): Metadata {
   const page = getAdvertisersPageContent();
@@ -38,13 +29,6 @@ export function generateMetadata(): Metadata {
     ogImage: page.seo.ogImage,
   });
 }
-
-const ONBOARD_IMAGES = [
-  "/media/brand-team.jpg",
-  "/media/brand-media-buying.jpg",
-  "/media/brand-home-hero.jpg",
-  "/media/brand-meeting.jpg",
-];
 
 export default async function AdvertisersPage({
   searchParams,
@@ -62,11 +46,9 @@ export default async function AdvertisersPage({
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || undefined;
 
   return (
-    <PageTheme theme={page.theme ?? "advertisers"}>
-      {/* 1. SCULPTED NAVY-LEFT + ANGLED TILTED PHOTO HERO (Zero color blur) */}
-      <GeometricHero
-        variant="angled"
-        darkLeft
+    <PageTheme theme="advertisers">
+      {/* 1. HOME-STYLE INK-950 HERO */}
+      <DarkPageHero
         breadcrumbs={[
           { name: site.ui.breadcrumbHome, path: "/" },
           { name: page.hero.eyebrow, path: "/advertisers" },
@@ -75,20 +57,16 @@ export default async function AdvertisersPage({
         title={page.hero.title}
         highlightPhrase="Verified, High-Intent"
         subtitle={page.hero.subtitle}
-        imageSrc="/media/brand-meeting.jpg"
-        imageAlt="Strategy meeting reviewing US CPL campaign goals"
+        imageSrc="/media/meeting.webp"
+        imageAlt="Strategy meeting in a glass conference room with orange Converz Media logo"
         primaryButton={page.hero.primaryButton}
         secondaryButton={page.hero.secondaryButton}
-        chips={[
-          { label: "Verified US CPL Leads", sublabel: "Filtered to spec" },
-          { label: "Sub-ID Transparency", sublabel: "Source-level clarity" },
-        ]}
       />
 
-      {/* 2. WHITE: Why Advertisers Choose (6 cards): E6 diagonal cascade + H3 rotating border + micro-icons */}
+      {/* 2. CREAM-50: Why Advertisers Choose (6 cards: E6 + H3) */}
       <Section variant="white">
         <SectionHeading eyebrow={page.benefits.eyebrow} title={page.benefits.title} />
-        <div className="mt-12 grid gap-5 md:grid-cols-12">
+        <div className="mt-10 grid gap-5 md:grid-cols-12">
           {page.benefits.items.map((item, idx) => {
             const gridSpan =
               idx === 0
@@ -103,30 +81,18 @@ export default async function AdvertisersPage({
                 key={item.title}
                 variant="E6"
                 index={idx}
-                stagger={0.1}
+                stagger={0.08}
                 className={gridSpan}
               >
-                <TileHoverCard
-                  hover="H3"
-                  accentColor={idx === 0 ? "#0B63F6" : "#0B63F6"}
-                  className="h-full rounded-3xl shadow-sm"
-                >
-                  <div
-                    className={`flex h-full flex-col rounded-[22px] p-7 ${
-                      idx === 0 ? "bg-[#EEF4FF]" : "bg-[#F8FAFC]"
-                    }`}
-                  >
-                    <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-                        idx === 0 ? "bg-[#0B63F6] text-[#0A1F44]" : "theme-icon-chip"
-                      }`}
-                    >
+                <TileHoverCard hover="H3" accentColor="#F07A1A" className="h-full rounded-[22px]">
+                  <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:border-[#F07A1A]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                       <AdvertiserBenefitIcon index={idx} />
                     </div>
-                    <h3 className="mt-5 font-heading text-lg font-bold text-[#0A1F44]">
+                    <h3 className="mt-5 font-heading text-lg font-bold text-[#17171A]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-[#475569]">{item.description}</p>
+                    <p className="mt-2 text-sm leading-6 text-[#5B5650]">{item.description}</p>
                   </div>
                 </TileHoverCard>
               </TileEntrance>
@@ -135,244 +101,223 @@ export default async function AdvertisersPage({
         </div>
       </Section>
 
-      {/* 3. SOFT TINTED: Primary 4 larger + Additional 4 compact row */}
-      <section className="border-y border-[#0B63F6]/15 bg-[#EEF4FF] py-20">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow={page.whatYouCanBuy.eyebrow}
-            title={page.whatYouCanBuy.title}
-            subtext={page.whatYouCanBuy.subtitle}
-          />
+      {/* 3. CREAM-100: What You Can Buy (4 Core Flip Cards + 4 Additional Compact Cards) */}
+      <Section variant="slate">
+        <SectionHeading
+          eyebrow={page.whatYouCanBuy.eyebrow}
+          title={page.whatYouCanBuy.title}
+          subtext={page.whatYouCanBuy.subtitle}
+        />
 
-          {/* Primary 4 Verticals — Large 2x2 Flip Cards */}
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {page.whatYouCanBuy.items
+            .filter((item) => verticalMap.get(item.verticalSlug)?.tier === "primary")
+            .map((item, idx) => {
+              const v = verticalMap.get(item.verticalSlug);
+              return (
+                <TileEntrance key={item.verticalSlug} variant="E2" index={idx} stagger={0.08}>
+                  <TileHoverCard
+                    hover="H6"
+                    accentColor="#F07A1A"
+                    className="h-[250px] rounded-[22px]"
+                    backContent={
+                      <div className="flex h-full flex-col items-center justify-center text-left">
+                        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#F7A23B]">
+                          {v?.name ?? item.verticalSlug} Filters
+                        </p>
+                        <ul className="space-y-1.5 text-sm font-medium text-white">
+                          {item.filters.map((f) => (
+                            <li key={f} className="flex items-center gap-2">
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F07A1A]" aria-hidden="true" />
+                              {f}
+                            </li>
+                          ))}
+                        </ul>
+                        <Link
+                          href={`/verticals/${item.verticalSlug}`}
+                          className="mt-5 inline-flex items-center gap-1 rounded-[10px] bg-[#F07A1A] px-4 py-2 text-xs font-bold text-white hover:bg-[#DB6410]"
+                        >
+                          Get {v?.shortName ?? item.verticalSlug} leads{" "}
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    }
+                  >
+                    <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                          <VerticalMicroIcon slug={item.verticalSlug} />
+                        </span>
+                        <span className="rounded-full bg-[#0E0E10] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F7A23B]">
+                          Core • {v?.shortName ?? item.verticalSlug}
+                        </span>
+                      </div>
+                      <div>
+                        <h3 className="font-heading text-2xl font-extrabold text-[#17171A]">
+                          {v?.name ?? item.leadType}
+                        </h3>
+                        <p className="mt-1 text-sm text-[#5B5650]">
+                          {item.leadType} — {item.filters.length} qualifying filters
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#DB6410]">
+                        Hover to see filters →
+                      </span>
+                    </div>
+                  </TileHoverCard>
+                </TileEntrance>
+              );
+            })}
+        </div>
+
+        <div className="mt-10">
+          <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#5B5650]">
+            Additional verticals
+          </h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {page.whatYouCanBuy.items
-              .filter((item) => verticalMap.get(item.verticalSlug)?.tier === "primary")
+              .filter((item) => verticalMap.get(item.verticalSlug)?.tier !== "primary")
               .map((item, idx) => {
                 const v = verticalMap.get(item.verticalSlug);
                 return (
-                  <TileEntrance key={item.verticalSlug} variant="E2" index={idx} stagger={0.08}>
-                    <TileHoverCard
-                      hover="H6"
-                      accentColor="#0B63F6"
-                      className="h-[260px]"
-                      backContent={
-                        <div className="flex h-full flex-col items-center justify-center text-left">
-                          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#60A5FA]">
-                            {v?.name ?? item.verticalSlug} Filters
-                          </p>
-                          <ul className="space-y-1.5 text-sm font-medium text-white">
-                            {item.filters.map((f) => (
-                              <li key={f} className="flex items-center gap-2">
-                                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0B63F6]" aria-hidden="true" />
-                                {f}
-                              </li>
-                            ))}
-                          </ul>
-                          <Link
-                            href={`/verticals/${item.verticalSlug}`}
-                            className="mt-5 inline-flex items-center gap-1 rounded-xl bg-[#0B63F6] px-4 py-2 text-xs font-bold text-white"
-                          >
-                            Get {v?.shortName ?? item.verticalSlug} leads <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </Link>
-                        </div>
-                      }
+                  <TileEntrance key={item.verticalSlug} variant="E2" index={idx} stagger={0.07}>
+                    <Link
+                      href={`/verticals/${item.verticalSlug}`}
+                      className="group flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A]"
                     >
-                      <div className="flex h-full flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0B63F6]">
-                            <VerticalMicroIcon slug={item.verticalSlug} />
-                          </span>
-                          <span className="rounded-full bg-[#071633] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">
-                            Primary • {v?.shortName ?? item.verticalSlug}
-                          </span>
-                        </div>
-                        <div>
-                          <h3 className="font-heading text-2xl font-extrabold text-[#0A1F44]">
-                            {v?.name ?? item.leadType}
-                          </h3>
-                          <p className="mt-1 text-sm text-[#475569]">
-                            {item.leadType} — {item.filters.length} qualifying filters
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0B63F6]">
-                          Hover to see filters →
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                          <VerticalMicroIcon slug={item.verticalSlug} />
+                        </span>
+                        <span className="text-[11px] font-semibold text-[#756E66]">
+                          {v?.model ?? "CPL"}
                         </span>
                       </div>
-                    </TileHoverCard>
+                      <h4 className="mt-4 font-heading text-base font-bold text-[#17171A] group-hover:text-[#DB6410]">
+                        {v?.name ?? item.verticalSlug}
+                      </h4>
+                      <p className="mt-1 text-xs text-[#5B5650]">{item.leadType}</p>
+                    </Link>
                   </TileEntrance>
                 );
               })}
           </div>
-
-          {/* Additional 4 Verticals — Compact Row */}
-          <div className="mt-10">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#475569]">
-              Additional verticals
-            </h3>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {page.whatYouCanBuy.items
-                .filter((item) => verticalMap.get(item.verticalSlug)?.tier !== "primary")
-                .map((item, idx) => {
-                  const v = verticalMap.get(item.verticalSlug);
-                  return (
-                    <TileEntrance key={item.verticalSlug} variant="E2" index={idx} stagger={0.07}>
-                      <Link
-                        href={`/verticals/${item.verticalSlug}`}
-                        className="group flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0B63F6]"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0B63F6]">
-                            <VerticalMicroIcon slug={item.verticalSlug} />
-                          </span>
-                          <span className="text-[11px] font-semibold text-[#64748B]">
-                            {v?.model ?? "CPL"}
-                          </span>
-                        </div>
-                        <h4 className="mt-4 font-heading text-base font-bold text-[#0A1F44] group-hover:text-[#0B63F6]">
-                          {v?.name ?? item.verticalSlug}
-                        </h4>
-                        <p className="mt-1 text-xs text-[#64748B]">{item.leadType}</p>
-                      </Link>
-                    </TileEntrance>
-                  );
-                })}
-            </div>
-          </div>
         </div>
-      </section>
+      </Section>
 
-      {/* 4. WHITE: Onboarding in 4 Steps — E13 curtain + drawing path + moving dot + rolling numbers */}
+      {/* 4. CREAM-50: Onboarding in 4 Steps */}
       <Section variant="white">
         <SectionHeading
           eyebrow={page.onboarding.eyebrow}
           title={page.onboarding.title}
-          className="mb-14"
+          className="mb-12"
         />
         <OnboardingCurtainPath steps={page.onboarding.steps} />
       </Section>
 
-      {/* 5. Split Guarantee Photo Band */}
-      <Section variant="slate" size="sm">
-        <div className="overflow-hidden rounded-3xl border border-[#DCE9FF] bg-white shadow-xl">
-          <div className="grid items-stretch lg:grid-cols-12">
-            <div className="p-8 sm:p-10 lg:col-span-7">
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B63F6] text-[#0A1F44]">
+      {/* 5. CREAM-100: Dark Guarantee Feature Card + Crisp Image */}
+      <Section variant="slate">
+        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+          <div className="relative overflow-hidden rounded-[24px] border border-[#232326] bg-[#17171A] p-8 text-white shadow-xl sm:p-10 lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full opacity-35 blur-[85px]"
+              style={{ background: "radial-gradient(circle, #F07A1A 0%, transparent 70%)" }}
+            />
+            <div className="relative">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0B63F6]">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F7A23B]">
                 {page.guarantee.eyebrow}
               </p>
-              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0A1F44] sm:text-3xl">
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-white sm:text-3xl">
                 {page.guarantee.title}
               </h2>
-              <p className="mt-3 text-base leading-7 text-[#475569]">
+              <p className="mt-3 text-base leading-7 text-[#B9B3AC]">
                 {page.guarantee.description}
               </p>
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-6 space-y-3">
                 {page.guarantee.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5 text-sm font-medium text-[#0A1F44]">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0B63F6]" aria-hidden="true" />
+                  <li key={pt} className="flex items-start gap-3 text-sm font-medium text-white">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F07A1A] text-white">
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="relative min-h-[260px] lg:col-span-5">
-              <Image
-                src="/media/brand-call-center.jpg"
-                alt="Lead quality validation and returns protection"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(7,22,51,0.34) 0%, rgba(7,22,51,0.18) 100%)",
-                }}
-              />
-            </div>
+          </div>
+
+          <div className="relative min-h-[300px] overflow-hidden rounded-[24px] border border-[#232326] shadow-xl lg:col-span-5">
+            <Image
+              src="/media/publisher-call.webp"
+              alt="Lead quality validation and returns protection"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/50 via-transparent to-transparent"
+            />
           </div>
         </div>
       </Section>
 
-      {/* 6. DARK NAVY BAND: Tracking & Reporting with AnimatedReportingChart */}
-      <section className="relative overflow-hidden bg-[#0A1F44] py-20 text-white">
-        <GradientBlobs className="opacity-65" />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <SectionHeading
-                eyebrow={page.reporting.eyebrow}
-                title={page.reporting.title}
-                subtext={page.reporting.subtitle}
-                tone="navy"
-              />
-              <div className="mt-8 space-y-4">
-                {page.reporting.bullets.map((bullet, idx) => {
-                  const Icon = getIcon(bullet.icon);
-                  return (
-                    <TileEntrance key={bullet.title} variant="E1" index={idx} stagger={0.12}>
-                      <TileHoverCard hover="H4" accentColor="#0B63F6" className="rounded-2xl">
-                        <div className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B63F6]/20 text-[#60A5FA]">
-                            <Icon className="h-5 w-5" aria-hidden="true" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="font-heading text-base font-bold text-white">
-                              {bullet.title}
-                            </h3>
-                            <p className="mt-1 text-sm leading-6 text-slate-200">
-                              {bullet.description}
-                            </p>
-                            <MiniSparkline variant={idx} />
-                          </div>
+      {/* 6. CREAM-50: Tracking & Reporting */}
+      <Section variant="white">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <SectionHeading
+              eyebrow={page.reporting.eyebrow}
+              title={page.reporting.title}
+              subtext={page.reporting.subtitle}
+            />
+            <div className="mt-8 space-y-4">
+              {page.reporting.bullets.map((bullet, idx) => {
+                const Icon = getIcon(bullet.icon);
+                return (
+                  <TileEntrance key={bullet.title} variant="E1" index={idx} stagger={0.1}>
+                    <TileHoverCard hover="H4" accentColor="#F07A1A" className="rounded-[20px]">
+                      <div className="flex items-start gap-4 rounded-[20px] border border-[#EFE4D8] bg-white p-5 shadow-sm">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
-                      </TileHoverCard>
-                    </TileEntrance>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <AnimatedReportingChart mockup={page.reporting.mockup} />
+                        <div className="flex-1">
+                          <h3 className="font-heading text-base font-bold text-[#17171A]">
+                            {bullet.title}
+                          </h3>
+                          <p className="mt-1 text-sm leading-6 text-[#5B5650]">
+                            {bullet.description}
+                          </p>
+                          <MiniSparkline variant={idx} />
+                        </div>
+                      </div>
+                    </TileHoverCard>
+                  </TileEntrance>
+                );
+              })}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 7. GLASS FORM CARD OVER BLURRED BACKGROUND PHOTO (#inquiry) */}
-      <section id="inquiry" className="relative scroll-mt-24 overflow-hidden py-20">
-        <Image
-          src="/media/brand-meeting.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover scale-105"
-          aria-hidden="true"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(7,22,51,0.7) 0%, rgba(7,22,51,0.54) 55%, rgba(7,22,51,0.68) 100%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="lg:col-span-6">
+            <AnimatedReportingChart mockup={page.reporting.mockup} />
+          </div>
+        </div>
+      </Section>
+
+      {/* 7. CREAM-100: White Rounded Advertiser Inquiry Form (#inquiry) */}
+      <Section id="inquiry" variant="slate" className="scroll-mt-24">
+        <div className="mx-auto max-w-3xl">
           <SectionHeading
             eyebrow={page.inquiryForm.eyebrow}
             title={page.inquiryForm.title}
             subtext={page.inquiryForm.subtitle}
-            tone="navy"
             align="center"
           />
-          <div className="mt-10 rounded-3xl border border-white/25 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+          <div className="mt-10 rounded-[24px] border border-[#EFE4D8] bg-white p-6 shadow-[0_20px_48px_-20px_rgba(14,14,16,0.12)] sm:p-10">
             <AdvertiserInquiryForm
               content={page.inquiryForm}
               verticals={verticals.map((v) => ({
@@ -385,9 +330,9 @@ export default async function AdvertisersPage({
             />
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* 8. FAQ */}
+      {/* 8. CREAM-50: FAQ */}
       <Section variant="white">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
@@ -399,44 +344,14 @@ export default async function AdvertisersPage({
         </div>
       </Section>
 
-      {/* 9. FULL-WIDTH PARALLAX CTA BAND */}
-      <section className="relative overflow-hidden py-24 text-center text-white">
-        <ParallaxImage
-          src="/media/brand-meeting.jpg"
-          alt="Launch a US CPL campaign"
-          className="absolute inset-0"
-          imageClassName="opacity-45"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(7,22,51,0.72) 0%, rgba(7,22,51,0.56) 60%, rgba(7,22,51,0.68) 100%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-2xl px-4">
-          <RevealText
-            as="h2"
-            text={page.finalCta.title}
-            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
-          />
-          <p className="mt-4 text-base leading-7 text-slate-100 sm:text-lg">
-            {page.finalCta.subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton href={page.finalCta.primaryButton.href} variant="amber">
-              {page.finalCta.primaryButton.label}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </MagneticButton>
-            {page.finalCta.secondaryButton && (
-              <MagneticButton href={page.finalCta.secondaryButton.href} variant="outline-light">
-                {page.finalCta.secondaryButton.label}
-              </MagneticButton>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* 9. DARK INK-950 CTA BAND */}
+      <CTABand
+        title={page.finalCta.title}
+        highlight="CPL"
+        subtitle={page.finalCta.subtitle}
+        primaryButton={page.finalCta.primaryButton}
+        secondaryButton={page.finalCta.secondaryButton}
+      />
     </PageTheme>
   );
 }

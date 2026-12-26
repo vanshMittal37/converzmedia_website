@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://converzmedia.com").replace(/\/$/, "");
-  const logoUrl = `${siteUrl}/media/logo-full.png`;
+  const logoUrl = `${siteUrl}/media/logo-full-orange.png`;
 
   return new ImageResponse(
     (
@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#071633",
+          background: "#0E0E10",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
@@ -39,11 +39,15 @@ export default function OpenGraphImage() {
               fontWeight: 800,
               lineHeight: 1.08,
               color: "#FFFFFF",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "16px",
             }}
           >
-            Drive Traffic. Generate Results.
+            <span>Drive Traffic.</span>
+            <span style={{ color: "#F07A1A" }}>Generate Results.</span>
           </div>
-          <div style={{ fontSize: "28px", fontWeight: 500, color: "#CBD5E1" }}>
+          <div style={{ fontSize: "28px", fontWeight: 500, color: "#B9B3AC" }}>
             US-Focused CPL Lead Generation &amp; Performance Marketing
           </div>
         </div>
@@ -53,8 +57,8 @@ export default function OpenGraphImage() {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "#0B63F6",
-              color: "#071633",
+              background: "linear-gradient(135deg, #F7A23B 0%, #E8661A 100%)",
+              color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: 700,
             }}
@@ -65,9 +69,9 @@ export default function OpenGraphImage() {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "rgba(255,255,255,0.08)",
-              border: "1px solid rgba(255,255,255,0.22)",
-              color: "#E2E8F0",
+              background: "#17171A",
+              border: "1px solid #232326",
+              color: "#FDE6D0",
               fontSize: "18px",
               fontWeight: 600,
             }}

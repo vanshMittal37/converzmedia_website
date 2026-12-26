@@ -26,11 +26,11 @@ export function SectionHeader({
           {eyebrow}
         </Badge>
       )}
-      <h2 className="text-3xl font-extrabold tracking-tight text-[#0A1F44] sm:text-4xl">
+      <h2 className="text-3xl font-extrabold tracking-tight text-[#17171A] sm:text-4xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base leading-7 text-[#475569] sm:text-lg">
+        <p className="mt-4 text-base leading-7 text-[#5B5650] sm:text-lg">
           {subtitle}
         </p>
       )}

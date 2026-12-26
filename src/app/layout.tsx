@@ -82,13 +82,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
-      <body className="flex min-h-screen flex-col bg-white text-[#475569] antialiased">
+      <body className="flex min-h-screen flex-col bg-[#FBF6F0] text-[#5B5650] antialiased">
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildWebsiteJsonLd()} />
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0A1F44] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[#0E0E10] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           {site.ui.skipToContent}
         </a>

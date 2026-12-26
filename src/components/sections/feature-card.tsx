@@ -1,5 +1,5 @@
 import { getIcon } from "@/lib/icons";
-import { cn, hexToRgba } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export interface FeatureCardProps {
   icon: string;
@@ -14,7 +14,6 @@ export function FeatureCard({
   icon,
   title,
   description,
-  accentColor,
   surface = "white",
   className,
 }: FeatureCardProps) {
@@ -23,29 +22,16 @@ export function FeatureCard({
   return (
     <div
       className={cn(
-        "led-border-card card-tilt gradient-border-card flex h-full flex-col rounded-2xl p-6 shadow-[0_1px_2px_rgba(7,22,51,0.04),0_8px_24px_-12px_rgba(7,22,51,0.08)]",
-        surface === "tinted" && "theme-soft-bg border",
+        "group flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-[0_1px_2px_rgba(14,14,16,0.04),0_10px_28px_-14px_rgba(14,14,16,0.08)] transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_18px_36px_-16px_rgba(240,122,26,0.22)]",
+        surface === "tinted" && "bg-[#F5ECE1]",
         className
       )}
     >
-      <div
-        className={cn(
-          "flex h-11 w-11 items-center justify-center rounded-xl",
-          !accentColor && "theme-icon-chip"
-        )}
-        style={
-          accentColor
-            ? {
-                backgroundColor: hexToRgba(accentColor, 0.14),
-                color: accentColor,
-              }
-            : undefined
-        }
-      >
+      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410] transition-transform duration-200 group-hover:scale-105">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h3 className="mt-5 font-heading text-lg font-bold text-[#0A1F44]">{title}</h3>
-      <p className="mt-2.5 flex-1 text-sm leading-6 text-[#475569]">{description}</p>
+      <h3 className="mt-5 font-heading text-lg font-bold text-[#17171A]">{title}</h3>
+      <p className="mt-2 flex-1 text-sm leading-6 text-[#5B5650]">{description}</p>
     </div>
   );
 }

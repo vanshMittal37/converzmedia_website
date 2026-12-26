@@ -7,18 +7,19 @@ import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getIcon } from "@/lib/icons";
 import type { SiteContent } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 
 const VERTICAL_THUMBS: Record<string, string> = {
-  "auto-insurance": "/media/vertical-auto-insurance.jpg",
-  "home-insurance": "/media/vertical-home-insurance.jpg",
-  education: "/media/vertical-education.jpg",
-  loans: "/media/vertical-loans.jpg",
-  "debt-relief": "/media/vertical-debt-relief.jpg",
-  sweepstakes: "/media/brand-dashboard.jpg",
-  gaming: "/media/vertical-gaming.jpg",
-  "app-installs": "/media/vertical-app-installs.jpg",
+  "auto-insurance": "/media/vertical-auto-insurance.webp",
+  "home-insurance": "/media/vertical-home-insurance.webp",
+  education: "/media/vertical-education.webp",
+  loans: "/media/vertical-loans.webp",
+  "debt-relief": "/media/vertical-debt-relief.webp",
+  sweepstakes: "/media/vertical-sweepstakes.webp",
+  gaming: "/media/vertical-gaming.webp",
+  "app-installs": "/media/vertical-app-installs.webp",
 };
 
 export function SiteHeader({ site }: { site: SiteContent }) {
@@ -62,10 +63,10 @@ export function SiteHeader({ site }: { site: SiteContent }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 bg-[#071633] transition-shadow duration-200",
+        "sticky top-0 z-50 bg-[#0E0E10] transition-shadow duration-200",
         scrolled
-          ? "border-b border-white/10 shadow-[0_10px_30px_-10px_rgba(7,22,51,0.65)]"
-          : "border-b border-white/10"
+          ? "border-b border-[#232326] shadow-[0_12px_32px_-12px_rgba(14,14,16,0.85)]"
+          : "border-b border-[#232326]"
       )}
     >
       <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -75,7 +76,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
           aria-label={site.brandName}
         >
           <img
-            src={site.logo}
+            src="/media/logo-full-orange.png"
             alt={site.logoAlt}
             className="logo-fade-in h-8 w-auto object-contain md:h-10"
           />
@@ -102,8 +103,8 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                     aria-expanded={megaOpen}
                     onFocus={() => setMegaOpen(true)}
                     className={cn(
-                      "group relative inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#60A5FA]",
-                      (isActive || megaOpen) && "text-[#60A5FA]"
+                      "group relative inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#F7A23B]",
+                      (isActive || megaOpen) && "text-[#F7A23B]"
                     )}
                   >
                     {item.label}
@@ -117,59 +118,52 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#0B63F6] transition-transform duration-200",
+                        "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#F07A1A] transition-transform duration-200",
                         isActive || megaOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       )}
                     />
                   </Link>
 
                   {megaOpen && (
-                    <div className="absolute left-1/2 top-full w-[720px] -translate-x-1/2 pt-3">
-                      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_24px_48px_-16px_rgba(7,22,51,0.35)]">
-                        <div className="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-                          <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    <div className="absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-3">
+                      <div className="rounded-3xl border border-[#232326] bg-[#17171A] p-6 text-white shadow-[0_28px_64px_-16px_rgba(0,0,0,0.65)]">
+                        <div className="mb-4 flex items-center justify-between border-b border-[#232326] pb-3">
+                          <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#B9B3AC]">
                             All {verticals.length} US Verticals
                           </span>
                           <Link
                             href="/verticals"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B63F6] hover:text-[#0A52CC]"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#F7A23B] hover:text-[#F07A1A]"
                           >
                             View all verticals
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-5">
-                          {/* Primary Column */}
+                        <div className="grid grid-cols-2 gap-6">
                           <div>
-                            <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-[#0B63F6]">
-                              Primary
+                            <p className="mb-2.5 px-2 text-[11px] font-bold uppercase tracking-wider text-[#F7A23B]">
+                              Core Verticals
                             </p>
-                            <div className="space-y-1.5">
+                            <div className="space-y-1">
                               {verticals
                                 .filter((v) => v.tier === "primary")
                                 .map((v) => {
-                                  const thumb = VERTICAL_THUMBS[v.slug] ?? "/media/brand-home-hero.jpg";
+                                  const Icon = getIcon(v.icon);
                                   return (
                                     <Link
                                       key={v.slug}
                                       href={`/verticals/${v.slug}`}
-                                      className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#EEF4FF]"
+                                      className="group flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#232326]"
                                     >
-                                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0]">
-                                        <Image
-                                          src={thumb}
-                                          alt={v.name}
-                                          fill
-                                          sizes="44px"
-                                          className="object-cover transition-transform duration-300 group-hover:scale-110"
-                                        />
+                                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B] transition-transform duration-200 group-hover:scale-105">
+                                        <Icon className="h-5 w-5" aria-hidden="true" />
                                       </span>
                                       <span className="min-w-0">
-                                        <span className="block truncate font-heading text-sm font-bold text-[#0A1F44] group-hover:text-[#0B63F6]">
+                                        <span className="block truncate font-heading text-sm font-bold text-white group-hover:text-[#F7A23B]">
                                           {v.name}
                                         </span>
-                                        <span className="mt-0.5 line-clamp-1 block text-xs leading-snug text-[#64748B]">
+                                        <span className="mt-0.5 line-clamp-1 block text-xs leading-snug text-[#B9B3AC]">
                                           {v.shortDescription}
                                         </span>
                                       </span>
@@ -179,36 +173,29 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                             </div>
                           </div>
 
-                          {/* Additional Column */}
-                          <div className="border-l border-[#E2E8F0] pl-5">
-                            <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                              Additional
+                          <div className="border-l border-[#232326] pl-6">
+                            <p className="mb-2.5 px-2 text-[11px] font-bold uppercase tracking-wider text-[#B9B3AC]">
+                              Additional Verticals
                             </p>
-                            <div className="space-y-1.5">
+                            <div className="space-y-1">
                               {verticals
                                 .filter((v) => v.tier !== "primary")
                                 .map((v) => {
-                                  const thumb = VERTICAL_THUMBS[v.slug] ?? "/media/brand-home-hero.jpg";
+                                  const Icon = getIcon(v.icon);
                                   return (
                                     <Link
                                       key={v.slug}
                                       href={`/verticals/${v.slug}`}
-                                      className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-[#EEF4FF]"
+                                      className="group flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#232326]"
                                     >
-                                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0]">
-                                        <Image
-                                          src={thumb}
-                                          alt={v.name}
-                                          fill
-                                          sizes="44px"
-                                          className="object-cover transition-transform duration-300 group-hover:scale-110"
-                                        />
+                                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B] transition-transform duration-200 group-hover:scale-105">
+                                        <Icon className="h-5 w-5" aria-hidden="true" />
                                       </span>
                                       <span className="min-w-0">
-                                        <span className="block truncate font-heading text-sm font-bold text-[#0A1F44] group-hover:text-[#0B63F6]">
+                                        <span className="block truncate font-heading text-sm font-bold text-white group-hover:text-[#F7A23B]">
                                           {v.name}
                                         </span>
-                                        <span className="mt-0.5 line-clamp-1 block text-xs leading-snug text-[#64748B]">
+                                        <span className="mt-0.5 line-clamp-1 block text-xs leading-snug text-[#B9B3AC]">
                                           {v.shortDescription}
                                         </span>
                                       </span>
@@ -230,15 +217,15 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "group relative px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#60A5FA]",
-                  isActive && "text-[#60A5FA]"
+                  "group relative px-3 py-2 text-sm font-medium text-white transition-colors hover:text-[#F7A23B]",
+                  isActive && "text-[#F7A23B]"
                 )}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#0B63F6] transition-transform duration-200",
+                    "absolute inset-x-3 bottom-0 h-[2px] origin-left rounded-full bg-[#F07A1A] transition-transform duration-200",
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   )}
                 />
@@ -250,15 +237,11 @@ export function SiteHeader({ site }: { site: SiteContent }) {
         <div className="hidden items-center gap-5 xl:flex">
           <Link
             href={site.nav.secondaryCta.href}
-            className="text-sm font-medium text-white underline-offset-4 transition-colors hover:text-[#60A5FA] hover:underline"
+            className="text-sm font-medium text-[#B9B3AC] underline-offset-4 transition-colors hover:text-[#F7A23B] hover:underline"
           >
             {site.nav.secondaryCta.label}
           </Link>
-          <Button
-            asChild
-            size="sm"
-            className="rounded-full border-0 bg-[#0B63F6] px-5 text-white hover:bg-[#0A52CC]"
-          >
+          <Button asChild size="sm">
             <Link href={site.nav.primaryCta.href}>
               {site.nav.primaryCta.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -271,19 +254,19 @@ export function SiteHeader({ site }: { site: SiteContent }) {
             <button
               type="button"
               aria-label={site.nav.mobileMenuLabel}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#0B63F6] hover:bg-[#1E3A6E] xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#232326] text-white transition-colors hover:border-[#F07A1A] hover:bg-[#17171A] xl:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
           </Dialog.Trigger>
 
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-[#071633]/75 backdrop-blur-sm xl:hidden" />
-            <Dialog.Content className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-sm flex-col bg-[#071633] p-6 text-white shadow-2xl xl:hidden">
-              <div className="flex items-center justify-between border-b border-white/15 pb-4">
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0E0E10]/80 backdrop-blur-sm xl:hidden" />
+            <Dialog.Content className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-sm flex-col bg-[#0E0E10] p-6 text-white shadow-2xl xl:hidden">
+              <div className="flex items-center justify-between border-b border-[#232326] pb-4">
                 <Dialog.Title className="flex items-center">
                   <img
-                    src={site.logo}
+                    src="/media/logo-full-orange.png"
                     alt={site.logoAlt}
                     className="logo-fade-in h-8 w-auto object-contain"
                   />
@@ -292,7 +275,7 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                   <button
                     type="button"
                     aria-label={site.nav.mobileMenuCloseLabel}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#0B63F6] hover:bg-[#1E3A6E]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#232326] text-white hover:border-[#F07A1A] hover:bg-[#17171A]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -313,8 +296,8 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                         className={cn(
                           "rounded-xl px-4 py-3 text-base font-semibold transition-colors",
                           isActive
-                            ? "border-l-2 border-[#0B63F6] bg-white/10 text-[#60A5FA]"
-                            : "text-white hover:bg-white/8 hover:text-[#60A5FA]"
+                            ? "border-l-2 border-[#F07A1A] bg-[#17171A] text-[#F7A23B]"
+                            : "text-white hover:bg-[#17171A] hover:text-[#F7A23B]"
                         )}
                       >
                         {item.label}
@@ -324,8 +307,8 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                 </nav>
 
                 {verticals.length > 0 && (
-                  <div className="mt-5 border-t border-white/15 pt-4">
-                    <p className="px-4 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <div className="mt-5 border-t border-[#232326] pt-4">
+                    <p className="px-4 text-xs font-bold uppercase tracking-wider text-[#B9B3AC]">
                       Verticals
                     </p>
                     <div className="mt-2 grid grid-cols-1 gap-1">
@@ -333,10 +316,10 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                         <Link
                           key={v.slug}
                           href={`/verticals/${v.slug}`}
-                          className="flex items-center gap-2.5 rounded-lg px-4 py-2 text-sm text-slate-200 hover:bg-white/8 hover:text-[#60A5FA]"
+                          className="flex items-center gap-2.5 rounded-lg px-4 py-2 text-sm text-[#B9B3AC] hover:bg-[#17171A] hover:text-[#F7A23B]"
                         >
                           <span
-                            className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0B63F6]"
+                            className="h-2 w-2 shrink-0 rounded-full bg-[#F07A1A]"
                             aria-hidden="true"
                           />
                           <span>{v.name}</span>
@@ -347,17 +330,13 @@ export function SiteHeader({ site }: { site: SiteContent }) {
                 )}
               </div>
 
-              <div className="mt-4 flex flex-col gap-3 border-t border-white/15 pt-4">
-                <Button
-                  asChild
-                  size="lg"
-                  className="w-full rounded-full border-0 bg-[#0B63F6] text-white hover:bg-[#0A52CC]"
-                >
+              <div className="mt-4 flex flex-col gap-3 border-t border-[#232326] pt-4">
+                <Button asChild size="lg" className="w-full">
                   <Link href={site.nav.primaryCta.href}>{site.nav.primaryCta.label}</Link>
                 </Button>
                 <Link
                   href={site.nav.secondaryCta.href}
-                  className="py-2 text-center text-sm font-semibold text-white underline-offset-4 transition-colors hover:text-[#60A5FA] hover:underline"
+                  className="py-2 text-center text-sm font-semibold text-white underline-offset-4 transition-colors hover:text-[#F7A23B] hover:underline"
                 >
                   {site.nav.secondaryCta.label}
                 </Link>

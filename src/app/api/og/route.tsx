@@ -7,7 +7,7 @@ export function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const rawTitle = searchParams.get("title")?.trim() || "US CPL Lead Generation & Performance Marketing";
   const title = rawTitle.length > 72 ? `${rawTitle.slice(0, 69)}...` : rawTitle;
-  const logoUrl = `${origin}/media/logo-full.png`;
+  const logoUrl = `${origin}/media/logo-full-orange.png`;
 
   return new ImageResponse(
     (
@@ -19,7 +19,7 @@ export function GET(request: NextRequest) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#071633",
+          background: "#0E0E10",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
@@ -51,7 +51,7 @@ export function GET(request: NextRequest) {
           >
             {title}
           </div>
-          <div style={{ fontSize: "26px", fontWeight: 600, color: "#0B63F6" }}>
+          <div style={{ fontSize: "26px", fontWeight: 700, color: "#F07A1A" }}>
             Drive Traffic. Generate Results.
           </div>
         </div>
@@ -61,8 +61,8 @@ export function GET(request: NextRequest) {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "#0B63F6",
-              color: "#071633",
+              background: "linear-gradient(135deg, #F7A23B 0%, #E8661A 100%)",
+              color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: 700,
             }}
@@ -73,9 +73,9 @@ export function GET(request: NextRequest) {
             style={{
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "rgba(255,255,255,0.08)",
-              border: "1px solid rgba(255,255,255,0.22)",
-              color: "#E2E8F0",
+              background: "#17171A",
+              border: "1px solid #232326",
+              color: "#FDE6D0",
               fontSize: "18px",
               fontWeight: 600,
             }}

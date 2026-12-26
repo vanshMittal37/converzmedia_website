@@ -64,7 +64,7 @@ export function LegalLayout({
   const toc = extractTocHeadings(cleanMarkdown);
 
   return (
-    <section className="border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
+    <section className="border-b border-[#E7DDD1] bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -74,17 +74,17 @@ export function LegalLayout({
         />
 
         {/* Header */}
-        <header className="mb-12 max-w-[70ch] border-b border-[#E2E8F0] pb-8">
+        <header className="mb-12 max-w-[70ch] border-b border-[#E7DDD1] pb-8">
           <Badge variant="default" className="mb-4">
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             Legal Document
           </Badge>
-          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0A1F44] sm:text-5xl">
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#17171A] sm:text-5xl">
             {title}
           </h1>
           {lastUpdated && (
-            <p className="mt-4 inline-flex items-center gap-2 text-sm text-[#64748B]">
-              <Calendar className="h-4 w-4 text-[#0B63F6]" aria-hidden="true" />
+            <p className="mt-4 inline-flex items-center gap-2 text-sm text-[#756E66]">
+              <Calendar className="h-4 w-4 text-[#F07A1A]" aria-hidden="true" />
               <span>Last Updated: {lastUpdated}</span>
             </p>
           )}
@@ -96,9 +96,9 @@ export function LegalLayout({
             <aside className="hidden lg:col-span-4 lg:block">
               <nav
                 aria-label="Table of contents"
-                className="sticky top-28 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6"
+                className="sticky top-28 rounded-2xl border border-[#E7DDD1] bg-[#FBF6F0] p-6"
               >
-                <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#0A1F44]">
+                <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#17171A]">
                   On This Page
                 </h2>
                 <ul className="mt-4 space-y-2.5 text-sm">
@@ -106,7 +106,7 @@ export function LegalLayout({
                     <li key={item.id}>
                       <a
                         href={`#${item.id}`}
-                        className="block leading-snug text-[#475569] transition-colors hover:text-[#0B63F6]"
+                        className="block leading-snug text-[#5B5650] transition-colors hover:text-[#F07A1A]"
                       >
                         {item.text}
                       </a>
@@ -137,22 +137,22 @@ export function LegalLayout({
                   );
                 },
                 table: ({ children }) => (
-                  <div className="my-6 overflow-x-auto rounded-2xl border border-[#E2E8F0]">
+                  <div className="my-6 overflow-x-auto rounded-2xl border border-[#E7DDD1]">
                     <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                       {children}
                     </table>
                   </div>
                 ),
                 thead: ({ children }) => (
-                  <thead className="bg-[#F8FAFC] font-heading text-xs uppercase tracking-wider text-[#0A1F44]">
+                  <thead className="bg-[#FBF6F0] font-heading text-xs uppercase tracking-wider text-[#17171A]">
                     {children}
                   </thead>
                 ),
                 th: ({ children }) => (
-                  <th className="border-b border-[#E2E8F0] px-4 py-3 font-bold">{children}</th>
+                  <th className="border-b border-[#E7DDD1] px-4 py-3 font-bold">{children}</th>
                 ),
                 td: ({ children }) => (
-                  <td className="border-b border-[#F1F5F9] px-4 py-3 align-top text-[#475569]">
+                  <td className="border-b border-[#F5ECE1] px-4 py-3 align-top text-[#5B5650]">
                     {children}
                   </td>
                 ),

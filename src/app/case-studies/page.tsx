@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { DarkPageHero } from "@/components/dark-page-hero";
 import { Badge } from "@/components/ui/badge";
+import { PageTheme } from "@/components/page-theme";
 import { CTABand, Section, SectionHeading } from "@/components/sections";
 import { getCaseStudiesPageContent, getSiteContent } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
@@ -31,63 +32,46 @@ export default function CaseStudiesPage() {
   const hasRealStudies = page.published && page.caseStudies.length > 0;
 
   return (
-    <div className="bg-white text-[#475569]">
-      {/* Dark Navy Hero */}
-      <section className="relative overflow-hidden bg-[#071633] py-16 text-white sm:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "linear-gradient(135deg, #071633 0%, #1E3A6E 100%)" }}
-        />
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 [&_a]:text-slate-300 [&_a:hover]:text-white [&_li>span]:text-white [&_svg]:text-slate-400">
-            <Breadcrumbs
-              items={[
-                { name: site.ui.breadcrumbHome, path: "/" },
-                { name: page.hero.title, path: "/case-studies" },
-              ]}
-            />
-          </div>
+    <PageTheme theme="home">
+      {/* 1. HOME-STYLE INK-950 HERO */}
+      <DarkPageHero
+        breadcrumbs={[
+          { name: site.ui.breadcrumbHome, path: "/" },
+          { name: page.hero.title, path: "/case-studies" },
+        ]}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        highlightPhrase="Case Studies"
+        subtitle={page.hero.subtitle}
+        imageSrc="/media/dashboard.webp"
+        imageAlt="Warm orange analytics dashboard showing campaign performance"
+      />
 
-          <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#60A5FA]">
-            {page.hero.eyebrow}
-          </span>
-          <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            {page.hero.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">
-            {page.hero.subtitle}
-          </p>
-        </div>
-      </section>
-
-      {/* Cards Section */}
-      <Section variant="slate">
+      {/* 2. CREAM-50: Case Study Cards or Upcoming Placeholders */}
+      <Section variant="white">
         {hasRealStudies ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {page.caseStudies.map((study) => (
               <article
                 key={`${study.vertical}-${study.title}`}
-                className="flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-[#0B63F6]"
+                className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_18px_36px_-16px_rgba(240,122,26,0.22)]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <Badge className="border-[#0B63F6]/30 bg-[#EEF4FF] text-[#0B63F6]">
-                    {study.vertical}
-                  </Badge>
-                  <span className="text-xs text-[#64748B]">{study.date}</span>
+                  <Badge variant="orange">{study.vertical}</Badge>
+                  <span className="text-xs font-medium text-[#756E66]">{study.date}</span>
                 </div>
-                <h2 className="mt-4 font-heading text-xl font-bold text-[#0A1F44]">
+                <h2 className="mt-4 font-heading text-xl font-bold text-[#17171A]">
                   {study.title}
                 </h2>
-                <div className="mt-4 space-y-3 text-sm leading-6 text-[#475569]">
+                <div className="mt-4 space-y-3 text-sm leading-6 text-[#5B5650]">
                   <p>
-                    <strong className="text-[#0A1F44]">Challenge:</strong> {study.challenge}
+                    <strong className="text-[#17171A]">Challenge:</strong> {study.challenge}
                   </p>
                   <p>
-                    <strong className="text-[#0A1F44]">Approach:</strong> {study.approach}
+                    <strong className="text-[#17171A]">Approach:</strong> {study.approach}
                   </p>
                   <p>
-                    <strong className="text-[#0A1F44]">Results:</strong> {study.results}
+                    <strong className="text-[#17171A]">Results:</strong> {study.results}
                   </p>
                 </div>
               </article>
@@ -107,20 +91,20 @@ export default function CaseStudiesPage() {
                 return (
                   <div
                     key={item.vertical}
-                    className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-[#0B63F6]"
+                    className="flex h-full flex-col justify-between rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_18px_36px_-16px_rgba(240,122,26,0.22)]"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0B63F6]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-semibold text-[#475569]">
+                      <span className="rounded-full bg-[#F5ECE1] px-3 py-1 text-xs font-semibold text-[#17171A]">
                         {item.status}
                       </span>
                     </div>
-                    <h2 className="mt-6 font-heading text-2xl font-bold text-[#0A1F44]">
+                    <h2 className="mt-6 font-heading text-2xl font-bold text-[#17171A]">
                       {item.vertical}
                     </h2>
-                    <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B63F6]">
+                    <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#DB6410]">
                       Verified write-up pending
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </p>
@@ -132,12 +116,14 @@ export default function CaseStudiesPage() {
         )}
       </Section>
 
+      {/* 3. DARK INK-950 CTA BAND */}
       <CTABand
         title={page.finalCta.title}
+        highlight="CPL"
         subtitle={page.finalCta.subtitle}
         primaryButton={page.finalCta.primaryButton}
         secondaryButton={page.finalCta.secondaryButton}
       />
-    </div>
+    </PageTheme>
   );
 }

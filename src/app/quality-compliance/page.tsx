@@ -1,25 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { GeometricHero } from "@/components/geometric-hero";
+import { Check, ShieldCheck } from "lucide-react";
+import { DarkPageHero } from "@/components/dark-page-hero";
 import { PageTheme } from "@/components/page-theme";
 import {
-  GradientBlobs,
-  MagneticButton,
-  ParallaxImage,
-  RevealText,
-  TiltCard,
-} from "@/components/motion/index";
-import {
-  DrawCheckIcon,
   PublisherStandardIcon,
   QualityVerticalPipeline,
   TileEntrance,
   TileHoverCard,
   ZeroBlackBoxTile,
 } from "@/components/motion/tiles";
-import { Section, SectionHeading } from "@/components/sections";
+import { CTABand, Section, SectionHeading } from "@/components/sections";
 import { getQualityPageContent, getSiteContent } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -33,24 +23,15 @@ export function generateMetadata(): Metadata {
   });
 }
 
-const PIPELINE_IMAGES = [
-  "/media/brand-quality.jpg",
-  "/media/brand-media-buying.jpg",
-  "/media/brand-team.jpg",
-  "/media/brand-call-center.jpg",
-  "/media/brand-dashboard.jpg",
-];
-
 export default function QualityCompliancePage() {
   const site = getSiteContent();
   const page = getQualityPageContent();
   const confirmedCommitments = page.commitments.items.filter((item) => item.confirmed);
 
   return (
-    <PageTheme theme={page.theme ?? "quality"}>
-      {/* 1. CLEAN SQUARE-OFFSET GEOMETRIC HERO (Zero color blur) */}
-      <GeometricHero
-        variant="square-offset"
+    <PageTheme theme="quality">
+      {/* 1. HOME-STYLE INK-950 HERO */}
+      <DarkPageHero
         breadcrumbs={[
           { name: site.ui.breadcrumbHome, path: "/" },
           { name: page.hero.eyebrow, path: "/quality-compliance" },
@@ -59,91 +40,92 @@ export default function QualityCompliancePage() {
         title={page.hero.title}
         highlightPhrase="Every Step"
         subtitle={page.hero.subtitle}
-        imageSrc="/media/brand-quality.jpg"
-        imageAlt="Analyst reviewing lead validation shield and checks"
+        imageSrc="/media/quality.webp"
+        imageAlt="Analyst reviewing lead validation shield and orange checkmarks"
         primaryButton={page.hero.primaryButton}
         secondaryButton={page.hero.secondaryButton}
-        chips={[
-          { label: "Consent Captured", sublabel: "Affirmative disclosures" },
-          { label: "Dedupe & Geo Match", sublabel: "Pre-delivery gates" },
-        ]}
       />
 
-      {/* 2. WHITE: Vertical 5-Stage Validation Pipeline w/ Glowing Lead Dot & Red Bot Block */}
+      {/* 2. CREAM-50: Vertical 5-Stage Validation Pipeline */}
       <Section variant="white">
         <SectionHeading
           eyebrow={page.pipeline.eyebrow}
           title={page.pipeline.title}
           subtext={page.pipeline.subtitle}
           align="center"
-          className="mb-14"
+          className="mb-12"
         />
         <QualityVerticalPipeline steps={page.pipeline.steps} />
       </Section>
 
-      {/* 3. DARK NAVY BAND: Compliance Commitments (confirmed: true gate preserved) */}
-      <section className="relative overflow-hidden bg-[#0A1F44] py-20 text-white">
-        <GradientBlobs className="opacity-70" />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow={page.commitments.eyebrow}
-            title={page.commitments.title}
-            subtext={page.commitments.subtitle}
-            tone="navy"
+      {/* 3. CREAM-100: Dark Compliance Commitments Card (preserves confirmed gate) */}
+      <Section variant="slate">
+        <div className="relative overflow-hidden rounded-[24px] border border-[#232326] bg-[#17171A] p-8 text-white shadow-xl sm:p-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full opacity-35 blur-[90px]"
+            style={{ background: "radial-gradient(circle, #F07A1A 0%, transparent 70%)" }}
           />
+          <div className="relative">
+            <SectionHeading
+              eyebrow={page.commitments.eyebrow}
+              title={page.commitments.title}
+              subtext={page.commitments.subtitle}
+              tone="navy"
+            />
 
-          {confirmedCommitments.length > 0 ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {confirmedCommitments.map((item) => (
-                <TiltCard
-                  key={item.key}
-                  className="rounded-2xl border border-white/20 bg-white/10 p-7 backdrop-blur-md"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B63F6]/25 text-[#60A5FA]">
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            {confirmedCommitments.length > 0 ? (
+              <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {confirmedCommitments.map((item) => (
+                  <div
+                    key={item.key}
+                    className="rounded-[20px] border border-[#232326] bg-[#0E0E10]/70 p-6 transition-colors hover:border-[#F07A1A]/50"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B]">
+                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-4 font-heading text-lg font-bold text-white">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[#B9B3AC]">{item.description}</p>
                   </div>
-                  <h3 className="mt-4 font-heading text-lg font-bold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-200">{item.description}</p>
-                </TiltCard>
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 flex items-start gap-4 rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-md">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0B63F6]/25 text-[#60A5FA]">
-                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                ))}
               </div>
-              <p className="text-sm leading-7 text-slate-100 sm:text-base">
-                {page.commitments.fallbackMessage}
-              </p>
-            </div>
-          )}
+            ) : (
+              <div className="mt-10 flex items-start gap-4 rounded-2xl border border-[#232326] bg-[#0E0E10]/70 p-6 sm:p-8">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B]">
+                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <p className="text-sm leading-7 text-[#F5ECE1] sm:text-base">
+                  {page.commitments.fallbackMessage}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
-      </section>
+      </Section>
 
-      {/* 4. SOFT TINTED: Publisher Traffic Standards Bento */}
-      <Section variant="tinted">
+      {/* 4. CREAM-50: Publisher Traffic Standards */}
+      <Section variant="white">
         <SectionHeading
           eyebrow={page.publisherStandards.eyebrow}
           title={page.publisherStandards.title}
           subtext={page.publisherStandards.subtitle}
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {page.publisherStandards.items.map((item, idx) => (
             <TileEntrance
               key={item.title}
               variant="E12"
               index={idx}
               direction={idx % 2 === 0 ? "left" : "right"}
-              stagger={0.12}
+              stagger={0.1}
             >
-              <TileHoverCard hover="H2" accentColor="#0B63F6" className="h-full rounded-3xl">
-                <div className="flex h-full flex-col rounded-3xl border border-[#DCE9FF] bg-white p-7 shadow-sm">
-                  <div className="theme-icon-chip flex h-11 w-11 items-center justify-center rounded-xl">
+              <TileHoverCard hover="H2" accentColor="#F07A1A" className="h-full rounded-[20px]">
+                <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-sm">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                     <PublisherStandardIcon index={idx} />
                   </div>
-                  <h3 className="mt-5 font-heading text-lg font-bold text-[#0A1F44]">{item.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-[#475569]">{item.description}</p>
+                  <h3 className="mt-5 font-heading text-lg font-bold text-[#17171A]">{item.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-[#5B5650]">{item.description}</p>
                 </div>
               </TileHoverCard>
             </TileEntrance>
@@ -151,8 +133,8 @@ export default function QualityCompliancePage() {
         </div>
       </Section>
 
-      {/* 5. WHITE: Split Photo + Zero Black Boxes (E7 zoom-out + opening box spilling light) */}
-      <Section variant="white">
+      {/* 5. CREAM-100: Split Checklist + Zero Black Box Visual */}
+      <Section variant="slate">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHeading
@@ -160,13 +142,15 @@ export default function QualityCompliancePage() {
               title={page.reportingTransparency.title}
               subtext={page.reportingTransparency.subtitle}
             />
-            <ul className="mt-8 space-y-3.5">
+            <ul className="mt-8 space-y-3">
               {page.reportingTransparency.items.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-sm font-medium text-[#0A1F44]"
+                  className="flex items-start gap-3 rounded-2xl border border-[#EFE4D8] bg-white p-4 text-sm font-medium text-[#17171A] shadow-sm"
                 >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0B63F6]" aria-hidden="true" />
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F07A1A] text-white">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -175,51 +159,21 @@ export default function QualityCompliancePage() {
 
           <div className="lg:col-span-6">
             <ZeroBlackBoxTile
-              imageSrc="/media/brand-team.jpg"
-              imageAlt="Transparent campaign reporting review"
+              imageSrc="/media/dashboard.webp"
+              imageAlt="Transparent campaign reporting analytics dashboard"
             />
           </div>
         </div>
       </Section>
 
-      {/* 6. FULL-WIDTH PARALLAX CTA BAND */}
-      <section className="relative overflow-hidden py-24 text-center text-white">
-        <ParallaxImage
-          src="/media/brand-quality.jpg"
-          alt="Discuss US CPL compliance"
-          className="absolute inset-0"
-          imageClassName="opacity-45"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(7,22,51,0.72) 0%, rgba(7,22,51,0.56) 55%, rgba(7,22,51,0.68) 100%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-2xl px-4">
-          <RevealText
-            as="h2"
-            text={page.finalCta.title}
-            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
-          />
-          <p className="mt-4 text-base leading-7 text-slate-100 sm:text-lg">
-            {page.finalCta.subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton href={page.finalCta.primaryButton.href} variant="amber">
-              {page.finalCta.primaryButton.label}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </MagneticButton>
-            {page.finalCta.secondaryButton && (
-              <MagneticButton href={page.finalCta.secondaryButton.href} variant="outline-light">
-                {page.finalCta.secondaryButton.label}
-              </MagneticButton>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* 6. DARK INK-950 CTA BAND */}
+      <CTABand
+        title={page.finalCta.title}
+        highlight="compliance"
+        subtitle={page.finalCta.subtitle}
+        primaryButton={page.finalCta.primaryButton}
+        secondaryButton={page.finalCta.secondaryButton}
+      />
     </PageTheme>
   );
 }

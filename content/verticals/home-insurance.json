@@ -5,11 +5,11 @@
     "name":  "Home Insurance",
     "shortName":  "Home",
     "model":  "CPL",
-    "color":  "#0B63F6",
+    "color":  "#F07A1A",
     "icon":  "Home",
     "cardSummary":  "US homeowner demand for property coverage, roofing, solar, HVAC, windows, and remodeling quotes.",
     "image":  {
-                  "src":  "/media/vertical-home-insurance.jpg",
+                  "src":  "/media/vertical-home-insurance.webp",
                   "alt":  "Happy family standing in front of a modern white suburban house"
               },
     "seo":  {

@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 export type SectionVariant = "white" | "slate" | "tinted" | "navy";
 
 const VARIANT_CLASSES: Record<SectionVariant, string> = {
-  white: "bg-white text-[#475569]",
-  slate: "bg-[#EEF4FF]/60 border-y border-[#E2E8F0] text-[#475569]",
-  tinted: "bg-[#EEF4FF] border-y border-[#DCE9FF] text-[#475569]",
-  navy: "bg-[#071633] text-slate-200",
+  white: "bg-[#FBF6F0] text-[#5B5650]",
+  slate: "bg-[#F5ECE1] border-y border-[#E7DDD1] text-[#5B5650]",
+  tinted: "bg-[#F5ECE1] border-y border-[#FDE6D0] text-[#5B5650]",
+  navy: "bg-[#0E0E10] text-[#B9B3AC]",
 };
 
 export interface SectionProps extends React.HTMLAttributes<HTMLElement> {

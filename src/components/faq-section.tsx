@@ -25,8 +25,8 @@ export function FaqSection({
     <section
       className={
         surface === "alt"
-          ? "border-t border-[#E2E8F0] bg-[#F8FAFC] py-20"
-          : "border-t border-[#E2E8F0] bg-white py-20"
+          ? "border-t border-[#E7DDD1] bg-[#FBF6F0] py-20"
+          : "border-t border-[#E7DDD1] bg-white py-20"
       }
     >
       <JsonLd data={buildFaqJsonLd(items)} />

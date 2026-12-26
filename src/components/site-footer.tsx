@@ -49,7 +49,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
     : false;
 
   return (
-    <footer className="relative overflow-hidden bg-[#071633] text-slate-300">
+    <footer className="relative overflow-hidden bg-[#0E0E10] text-[#B9B3AC]">
       <LedDivider />
       <div
         className="footer-glow-primary pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full blur-3xl"
@@ -60,22 +60,22 @@ export function SiteFooter({ site }: { site: SiteContent }) {
         aria-hidden="true"
       />
       <div
-        className="footer-grid-moving pointer-events-none absolute inset-0 opacity-75"
+        className="footer-grid-moving pointer-events-none absolute inset-0 opacity-60"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: Brand + One-line description + Socials + Instagram QR */}
+          {/* Column 1: Brand + tagline + socials + QR */}
           <div className="lg:col-span-3">
             <Link href="/" className="inline-flex items-center">
               <img
-                src={site.logoLight}
+                src="/media/logo-full-orange.png"
                 alt={site.logoAlt}
-                className="logo-fade-in h-12 w-auto object-contain"
+                className="logo-fade-in h-11 w-auto object-contain"
               />
             </Link>
-            <p className="mt-3 text-sm leading-6 text-slate-300">{site.tagline}</p>
+            <p className="mt-3 text-sm leading-6 text-[#B9B3AC]">{site.tagline}</p>
 
             {validSocials.length > 0 && (
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -86,7 +86,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Follow ${site.brandName} on ${item.label}`}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#0B63F6] hover:bg-[#1E3A6E] hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/55 bg-transparent text-white transition-colors hover:border-[#F07A1A] hover:bg-[#F07A1A] hover:text-white"
                   >
                     <SocialIcon platform={item.platform} />
                   </a>
@@ -95,7 +95,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
             )}
 
             {site.instagramQr && qrExists && (
-              <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-2.5 backdrop-blur-sm">
+              <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-[#232326] bg-[#17171A] p-2.5">
                 <Image
                   src={site.instagramQr.src}
                   alt={site.instagramQr.alt}
@@ -103,15 +103,15 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                   height={56}
                   className="h-14 w-14 rounded-lg bg-white object-cover p-0.5"
                 />
-                <p className="max-w-[120px] text-xs font-medium leading-snug text-slate-200">
+                <p className="max-w-[120px] text-xs font-medium leading-snug text-[#B9B3AC]">
                   {site.instagramQr.caption}
                 </p>
               </div>
             )}
           </div>
 
-          {/* Columns 2, 3, 4: Company, Verticals, Partners */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6">
+          {/* Columns 2-5: Company, Solutions, Verticals, More Verticals */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-9">
             {site.footer.columns.map((column) => (
               <div key={column.heading}>
                 <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-white">
@@ -122,7 +122,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-slate-300 transition-colors hover:text-[#60A5FA]"
+                        className="text-sm text-[#B9B3AC] transition-colors hover:text-[#F7A23B]"
                       >
                         {link.label}
                       </Link>
@@ -133,66 +133,61 @@ export function SiteFooter({ site }: { site: SiteContent }) {
             ))}
           </div>
 
-          {/* Column 5: Contact, Location, Socials & Instagram QR */}
-          <div className="lg:col-span-3">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-white">
-              Contact
-            </h3>
-            <div className="mt-4 space-y-3">
+          {/* Contact bar */}
+          <div className="lg:col-span-12 flex flex-wrap items-center gap-4 border-t border-[#232326] pt-6">
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="inline-flex items-center gap-2 rounded-full border border-[#232326] bg-[#17171A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-[#F07A1A] hover:bg-[#232326]"
+            >
+              <Mail className="h-4 w-4 text-[#F07A1A]" aria-hidden="true" />
+              {site.contact.email}
+            </a>
+
+            {whatsappConfigured && (
               <a
-                href={`mailto:${site.contact.email}`}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#0B63F6] hover:bg-[#1E3A6E]"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F07A1A]/40 bg-[#F07A1A]/15 px-4 py-2 text-sm font-semibold text-[#FDE6D0] transition-colors hover:bg-[#F07A1A]/25"
               >
-                <Mail className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
-                {site.contact.email}
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                WhatsApp Us
               </a>
+            )}
 
-              {whatsappConfigured && (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0B63F6]/40 bg-[#0B63F6]/15 px-4 py-2.5 text-sm font-semibold text-[#DCE9FF] transition-colors hover:bg-[#0B63F6]/25"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp Us
-                </a>
-              )}
-
-              <div className="space-y-1.5 pt-1 text-xs text-slate-300">
-                <p className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
-                  <span>{site.contact.address}</span>
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#B9B3AC] sm:ml-auto">
+              <p className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F07A1A]" aria-hidden="true" />
+                <span>{site.contact.address}</span>
+              </p>
+              {site.contact.operations && (
+                <p className="flex items-center gap-1.5">
+                  <Globe className="h-3.5 w-3.5 shrink-0 text-[#F07A1A]" aria-hidden="true" />
+                  <span>{site.contact.operations}</span>
                 </p>
-                {site.contact.operations && (
-                  <p className="flex items-center gap-2">
-                    <Globe className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" aria-hidden="true" />
-                    <span>{site.contact.operations}</span>
-                  </p>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </div>
 
         <FooterWordmark text={site.brandName} />
 
-        <div className="mt-8 border-t border-white/10 pt-8">
+        <div className="mt-8 border-t border-[#232326] pt-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="text-xs text-slate-400">{copyright}</p>
+            <p className="text-xs text-[#B9B3AC]">{copyright}</p>
             <div className="flex flex-wrap gap-5">
               {site.footer.legalLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-xs text-slate-300 transition-colors hover:text-white"
+                  className="text-xs text-[#B9B3AC] transition-colors hover:text-[#F7A23B]"
                 >
                   {link.label}
                 </Link>
               ))}
             </div>
           </div>
-          <p className="mt-4 text-xs text-slate-400">{site.footer.complianceNote}</p>
+          <p className="mt-4 text-xs text-[#8A837C]">{site.footer.complianceNote}</p>
         </div>
       </div>
     </footer>

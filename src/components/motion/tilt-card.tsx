@@ -59,7 +59,7 @@ export function TiltCard({
           className="pointer-events-none absolute inset-0 z-10 opacity-70 transition-opacity duration-200"
           style={{
             background: `radial-gradient(280px circle at ${tilt.gx}% ${tilt.gy}%, ${
-              glowColor ?? "color-mix(in srgb, var(--theme-to, #0B63F6) 22%, transparent)"
+              glowColor ?? "color-mix(in srgb, var(--theme-to, #F07A1A) 22%, transparent)"
             }, transparent 65%)`,
           }}
         />

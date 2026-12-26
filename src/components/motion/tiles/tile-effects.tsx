@@ -11,7 +11,7 @@ export function TrustPillsStrip({ items }: { items: { label: string }[] }) {
   return (
     <div className="relative bg-transparent px-4 pb-8 pt-2 sm:px-6 sm:pb-10 lg:px-8">
       <div className="mx-auto max-w-[980px]">
-        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_12px_32px_-16px_rgba(7,22,51,0.14)] md:grid-cols-4 md:rounded-full">
+        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#E7DDD1] bg-white shadow-[0_12px_32px_-16px_rgba(14,14,16,0.14)] md:grid-cols-4 md:rounded-full">
           {items.map((item, idx) => (
             <TileEntrance
               key={item.label}
@@ -19,7 +19,7 @@ export function TrustPillsStrip({ items }: { items: { label: string }[] }) {
               index={idx}
               stagger={0.08}
               className={cn(
-                "flex items-center justify-center border-[#E2E8F0] px-4 py-3.5 sm:px-5 sm:py-4",
+                "flex items-center justify-center border-[#E7DDD1] px-4 py-3.5 sm:px-5 sm:py-4",
                 // Mobile 2x2 dividers
                 idx < 2 && "border-b md:border-b-0",
                 idx % 2 === 0 && "border-r",
@@ -27,8 +27,8 @@ export function TrustPillsStrip({ items }: { items: { label: string }[] }) {
                 idx < items.length - 1 ? "md:border-r" : "md:border-r-0"
               )}
             >
-              <span className="inline-flex items-center justify-center gap-2.5 text-center text-xs font-semibold text-[#0A1F44] sm:text-[13px] md:whitespace-nowrap">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0B63F6] text-white">
+              <span className="inline-flex items-center justify-center gap-2.5 text-center text-xs font-semibold text-[#17171A] sm:text-[13px] md:whitespace-nowrap">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F07A1A] text-white">
                   <svg viewBox="0 0 14 14" fill="none" className="h-3 w-3" aria-hidden="true">
                     <path
                       d="M3 7.2L5.7 9.9L11 4.4"
@@ -83,7 +83,7 @@ export function BlueCursorRipple({
           className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
           style={{
             opacity: pos.active ? 1 : 0,
-            background: `radial-gradient(220px circle at ${pos.x}% ${pos.y}%, rgba(96,165,250,0.18), rgba(11,99,246,0.06) 45%, transparent 72%)`,
+            background: `radial-gradient(220px circle at ${pos.x}% ${pos.y}%, rgba(247,162,59,0.18), rgba(240,122,26,0.06) 45%, transparent 72%)`,
           }}
         />
       )}
@@ -144,7 +144,7 @@ export function ProcessTimeline({
         preserveAspectRatio="none"
         className="pointer-events-none absolute left-[10%] right-[10%] top-[44px] hidden h-2 w-[80%] lg:block"
       >
-        <line x1="0" y1="4" x2="1000" y2="4" stroke="#CBD5E1" strokeWidth="3" strokeDasharray="6 6" />
+        <line x1="0" y1="4" x2="1000" y2="4" stroke="#D8CCC0" strokeWidth="3" strokeDasharray="6 6" />
         <motion.line
           x1="0"
           y1="4"
@@ -160,9 +160,9 @@ export function ProcessTimeline({
         />
         <defs>
           <linearGradient id="process-line-grad" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#0B63F6" />
-            <stop offset="50%" stopColor="#1E3A6E" />
-            <stop offset="100%" stopColor="#0B63F6" />
+            <stop offset="0%" stopColor="#F07A1A" />
+            <stop offset="50%" stopColor="#232326" />
+            <stop offset="100%" stopColor="#F07A1A" />
           </linearGradient>
         </defs>
       </svg>
@@ -170,17 +170,17 @@ export function ProcessTimeline({
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, idx) => (
           <TileEntrance key={step.number} variant="E13" index={idx} stagger={0.14}>
-            <div className="relative flex h-full flex-col rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(11,99,246,0.28)]">
+            <div className="relative flex h-full flex-col rounded-3xl border border-[#E7DDD1] bg-white p-7 shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(240,122,26,0.28)]">
               <div className="mb-5 flex items-center justify-between">
                 <span className="theme-icon-chip flex h-12 w-12 items-center justify-center rounded-2xl">
                   <ProcessMicroIcon index={idx} />
                 </span>
-                <span className="text-2xl font-extrabold text-[#0B63F6]">
+                <span className="text-2xl font-extrabold text-[#F07A1A]">
                   <CounterRoll value={step.number} delay={idx * 0.14} />
                 </span>
               </div>
-              <h3 className="font-heading text-xl font-extrabold text-[#0A1F44]">{step.title}</h3>
-              <p className="mt-2.5 text-sm leading-6 text-[#475569]">{step.description}</p>
+              <h3 className="font-heading text-xl font-extrabold text-[#17171A]">{step.title}</h3>
+              <p className="mt-2.5 text-sm leading-6 text-[#5B5650]">{step.description}</p>
             </div>
           </TileEntrance>
         ))}
@@ -207,7 +207,7 @@ export function AnimatedChecklistDraw({
           transition={{ duration: 0.45, delay: idx * 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="flex items-start gap-3.5 rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur-sm"
         >
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#0B63F6]/60 bg-[#0B63F6]/20 text-[#0B63F6]">
+          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#F07A1A]/60 bg-[#F07A1A]/20 text-[#F07A1A]">
             <svg viewBox="0 0 18 18" fill="none" className="h-4 w-4" aria-hidden="true">
               <motion.path
                 d="M4 9.5l3.2 3.2L14 5.5"
@@ -247,7 +247,7 @@ export function ValidationScanner({
       {!prefersReduced && (
         <div
           aria-hidden="true"
-          className="validation-scan-bar pointer-events-none absolute inset-x-0 top-0 z-20 h-20 bg-gradient-to-b from-transparent via-[#60A5FA]/22 to-transparent"
+          className="validation-scan-bar pointer-events-none absolute inset-x-0 top-0 z-20 h-20 bg-gradient-to-b from-transparent via-[#F7A23B]/22 to-transparent"
         />
       )}
     </div>

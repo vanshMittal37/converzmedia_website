@@ -24,11 +24,11 @@ export function PageHero({
 }) {
   return (
     <section
-      className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20"
+      className="relative overflow-hidden border-b border-[#E7DDD1] bg-[#FBF6F0] py-16 sm:py-20"
       style={
         accentColor
           ? {
-              backgroundImage: `radial-gradient(circle at 88% 15%, ${accentColor}16 0%, transparent 45%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)`,
+              backgroundImage: `radial-gradient(circle at 88% 15%, ${accentColor}16 0%, transparent 45%), linear-gradient(180deg, #FFFFFF 0%, #FBF6F0 100%)`,
             }
           : undefined
       }
@@ -58,10 +58,10 @@ export function PageHero({
               {eyebrow}
             </Badge>
           )}
-          <h1 className="text-4xl font-extrabold tracking-tight text-[#0A1F44] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+          <h1 className="text-4xl font-extrabold tracking-tight text-[#17171A] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-[#475569]">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-[#5B5650]">
             {subtitle}
           </p>
           {(primaryButton || secondaryButton) && (

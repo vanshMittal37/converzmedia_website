@@ -72,7 +72,7 @@ export function buildOrganizationJsonLd() {
     name: site.brandName,
     description: site.seo.defaultDescription,
     url: baseUrl,
-    logo: `${baseUrl}${site.logoIcon ?? "/media/logo-icon.png"}`,
+    logo: `${baseUrl}${site.logoIcon ?? "/media/logo-icon-orange.png"}`,
     email: site.contact.email,
     slogan: site.tagline,
     knowsAbout: [

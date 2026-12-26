@@ -176,12 +176,12 @@ export function PublisherBenefitIcon({ index, className }: { index: number; clas
 
 /* ---------------- 3. How It Works: Horizontal Path (E11) + Traveling Coin + Confetti Burst ---------------- */
 const CONFETTI = [
-  { x: -24, y: -22, c: "#0B63F6" },
-  { x: 22, y: -24, c: "#1E3A6E" },
-  { x: -30, y: 4, c: "#0B63F6" },
-  { x: 28, y: 2, c: "#60A5FA" },
-  { x: 0, y: -30, c: "#0B63F6" },
-  { x: -14, y: -16, c: "#0B63F6" },
+  { x: -24, y: -22, c: "#F07A1A" },
+  { x: 22, y: -24, c: "#232326" },
+  { x: -30, y: 4, c: "#F07A1A" },
+  { x: 28, y: 2, c: "#F7A23B" },
+  { x: 0, y: -30, c: "#F07A1A" },
+  { x: -14, y: -16, c: "#F07A1A" },
 ];
 
 export function PublisherCoinPath({
@@ -194,13 +194,13 @@ export function PublisherCoinPath({
     <div className="relative">
       {/* Horizontal Track + Traveling Coin */}
       <div className="relative mb-10 hidden px-[12%] lg:block">
-        <div className="relative h-1.5 w-full rounded-full bg-[#DCE9FF]">
-          <div className="h-full w-full rounded-full bg-gradient-to-r from-[#0B63F6] via-[#1E3A6E] to-[#0B63F6]" />
+        <div className="relative h-1.5 w-full rounded-full bg-[#FDE6D0]">
+          <div className="h-full w-full rounded-full bg-gradient-to-r from-[#F07A1A] via-[#232326] to-[#F07A1A]" />
           {active && (
             <>
               <motion.span
                 aria-hidden="true"
-                className="absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#0B63F6] text-xs font-extrabold text-[#0A1F44] shadow-[0_0_16px_rgba(11,99,246,0.65)]"
+                className="absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#F07A1A] text-xs font-extrabold text-[#17171A] shadow-[0_0_16px_rgba(240,122,26,0.65)]"
                 animate={{
                   left: ["0%", "33%", "66%", "100%", "100%"],
                   scale: [1, 1, 1, 1.15, 0.4],
@@ -255,22 +255,22 @@ export function PublisherCoinPath({
               className={cn(
                 "flex h-full flex-col rounded-3xl border bg-white p-7 shadow-sm transition-shadow hover:shadow-lg",
                 idx === steps.length - 1
-                  ? "border-[#0B63F6]/50 ring-1 ring-[#0B63F6]/20"
-                  : "border-[#DCE9FF]"
+                  ? "border-[#F07A1A]/50 ring-1 ring-[#F07A1A]/20"
+                  : "border-[#FDE6D0]"
               )}
             >
               <span
                 className={cn(
                   "mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl font-mono text-sm font-extrabold text-white shadow-md",
                   idx === steps.length - 1
-                    ? "bg-gradient-to-br from-[#1E3A6E] to-[#0B63F6]"
-                    : "bg-gradient-to-br from-[#0B63F6] to-[#1E3A6E]"
+                    ? "bg-gradient-to-br from-[#232326] to-[#F07A1A]"
+                    : "bg-gradient-to-br from-[#F07A1A] to-[#232326]"
                 )}
               >
                 {step.number}
               </span>
-              <h3 className="font-heading text-xl font-extrabold text-[#0A1F44]">{step.title}</h3>
-              <p className="mt-2.5 text-sm leading-6 text-[#475569]">{step.description}</p>
+              <h3 className="font-heading text-xl font-extrabold text-[#17171A]">{step.title}</h3>
+              <p className="mt-2.5 text-sm leading-6 text-[#5B5650]">{step.description}</p>
             </div>
           </TileEntrance>
         ))}

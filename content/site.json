@@ -2,9 +2,9 @@
   "brandName": "Converz Media",
   "tagline": "Drive Traffic. Generate Results.",
   "secondaryTagline": "Connect. Convert. Grow.",
-  "logo": "/media/logo-full.png",
-  "logoLight": "/media/logo-full.png",
-  "logoIcon": "/media/logo-icon.png",
+  "logo": "/media/logo-full-orange.png",
+  "logoLight": "/media/logo-full-orange.png",
+  "logoIcon": "/media/logo-icon-orange.png",
   "favicon": "/media/favicon.ico",
   "icon512": "/media/icon-512.png",
   "appleTouchIcon": "/media/apple-touch-icon.png",
@@ -50,7 +50,7 @@
       "slug": "auto-insurance",
       "tier": "primary",
       "name": "Auto Insurance",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "Car",
       "shortDescription": "State-filtered US drivers comparing auto coverage quotes."
     },
@@ -58,7 +58,7 @@
       "slug": "home-insurance",
       "tier": "primary",
       "name": "Home Insurance",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "Home",
       "shortDescription": "Homeowner demand for property coverage and home services."
     },
@@ -66,7 +66,7 @@
       "slug": "loans",
       "tier": "primary",
       "name": "Loans & Lending",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "Landmark",
       "shortDescription": "US borrowers evaluating personal loans and lending options."
     },
@@ -74,7 +74,7 @@
       "slug": "debt-relief",
       "tier": "primary",
       "name": "Debt Relief",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "WalletCards",
       "shortDescription": "Consumers reviewing structured unsecured debt relief programs."
     },
@@ -82,7 +82,7 @@
       "slug": "education",
       "tier": "additional",
       "name": "Education",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "GraduationCap",
       "shortDescription": "Prospective US students exploring degrees and trade programs."
     },
@@ -90,7 +90,7 @@
       "slug": "sweepstakes",
       "tier": "additional",
       "name": "Sweepstakes",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "Gift",
       "shortDescription": "Transparent US promotional opt-in and sweepstakes campaigns."
     },
@@ -98,7 +98,7 @@
       "slug": "gaming",
       "tier": "additional",
       "name": "Gaming",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "Gamepad2",
       "shortDescription": "Player acquisition via CPL registrations and CPI installs."
     },
@@ -106,7 +106,7 @@
       "slug": "app-installs",
       "tier": "additional",
       "name": "Mobile App Installs",
-      "color": "#0B63F6",
+      "color": "#F07A1A",
       "icon": "Smartphone",
       "shortDescription": "Secondary CPI service for clean iOS and Android installs."
     }
@@ -139,16 +139,16 @@
         "heading": "Company",
         "links": [
           { "label": "About Us", "href": "/about" },
-          { "label": "Services", "href": "/services" },
           { "label": "Case Studies", "href": "/case-studies" },
-          { "label": "Contact", "href": "/contact" }
+          { "label": "Contact Us", "href": "/contact" }
         ]
       },
       {
-        "heading": "Partners",
+        "heading": "Solutions",
         "links": [
-          { "label": "Advertisers", "href": "/advertisers" },
-          { "label": "Publishers", "href": "/publishers" },
+          { "label": "Lead Generation", "href": "/services" },
+          { "label": "Advertiser Solutions", "href": "/advertisers" },
+          { "label": "Publisher Program", "href": "/publishers" },
           { "label": "Quality & Compliance", "href": "/quality-compliance" }
         ]
       },
@@ -158,17 +158,25 @@
           { "label": "Auto Insurance", "href": "/verticals/auto-insurance" },
           { "label": "Home Insurance", "href": "/verticals/home-insurance" },
           { "label": "Loans & Lending", "href": "/verticals/loans" },
-          { "label": "Debt Relief", "href": "/verticals/debt-relief" },
-          { "label": "View all verticals", "href": "/verticals" }
+          { "label": "Debt Relief", "href": "/verticals/debt-relief" }
+        ]
+      },
+      {
+        "heading": "More Verticals",
+        "links": [
+          { "label": "Education", "href": "/verticals/education" },
+          { "label": "Sweepstakes", "href": "/verticals/sweepstakes" },
+          { "label": "Gaming", "href": "/verticals/gaming" },
+          { "label": "Mobile App Installs", "href": "/verticals/app-installs" }
         ]
       }
     ],
     "legalLinks": [
       { "label": "Privacy Policy", "href": "/privacy-policy" },
-      { "label": "Terms & Conditions", "href": "/terms-and-conditions" },
+      { "label": "Terms of Service", "href": "/terms-and-conditions" },
       { "label": "Cookie Policy", "href": "/cookie-policy" }
     ],
-    "copyrightTemplate": "© {year} Converz Media. All rights reserved.",
+    "copyrightTemplate": "© {year} Converz Media. All Rights Reserved.",
     "complianceNote": "Based in Delhi NCR, India, operating across India & International Markets with CPL lead generation for US advertisers as our primary focus and CPI as a secondary service."
   },
   "cookieBanner": {

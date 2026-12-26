@@ -5,12 +5,12 @@
     "name":  "Gaming",
     "shortName":  "Gaming",
     "model":  "CPL / CPI",
-    "color":  "#0B63F6",
+    "color":  "#F07A1A",
     "icon":  "Gamepad2",
     "cardSummary":  "Player acquisition for US browser, social, and mobile games via CPL sign-ups and secondary CPI installs.",
     "image":  {
-                  "src":  "/media/vertical-gaming.jpg",
-                  "alt":  "Smiling young gamer holding an unbranded wireless controller in a bright modern setup"
+                  "src":  "/media/vertical-gaming.webp",
+                  "alt":  "Matte black wireless game controller on a dark desk with warm glowing orange LED light strip"
               },
     "seo":  {
                 "title":  "Gaming User Acquisition â€” CPL \u0026 CPI",

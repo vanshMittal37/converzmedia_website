@@ -141,7 +141,7 @@ export function OnboardingCurtainPath({
         preserveAspectRatio="none"
         className="pointer-events-none absolute left-[8%] right-[8%] top-[44px] hidden h-5 w-[84%] lg:block"
       >
-        <path d="M0 9 H1000" stroke="#CBD5E1" strokeWidth="2.5" strokeDasharray="6 6" fill="none" />
+        <path d="M0 9 H1000" stroke="#D8CCC0" strokeWidth="2.5" strokeDasharray="6 6" fill="none" />
         <motion.path
           d="M0 9 H1000"
           stroke="url(#onboard-grad)"
@@ -156,7 +156,7 @@ export function OnboardingCurtainPath({
           <motion.circle
             cy="9"
             r="6"
-            fill="#0B63F6"
+            fill="#F07A1A"
             stroke="#FFFFFF"
             strokeWidth="2"
             animate={{ cx: [0, 1000] }}
@@ -165,9 +165,9 @@ export function OnboardingCurtainPath({
         )}
         <defs>
           <linearGradient id="onboard-grad" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#0A1F44" />
-            <stop offset="50%" stopColor="#0B63F6" />
-            <stop offset="100%" stopColor="#0B63F6" />
+            <stop offset="0%" stopColor="#17171A" />
+            <stop offset="50%" stopColor="#F07A1A" />
+            <stop offset="100%" stopColor="#F07A1A" />
           </linearGradient>
         </defs>
       </svg>
@@ -175,12 +175,12 @@ export function OnboardingCurtainPath({
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, idx) => (
           <TileEntrance key={step.number} variant="E13" index={idx} stagger={0.14}>
-            <div className="relative flex h-full flex-col rounded-3xl border border-[#DCE9FF] bg-white p-7 shadow-sm transition-shadow hover:shadow-lg">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0A1F44] to-[#0B63F6] text-lg font-extrabold text-white shadow-md">
+            <div className="relative flex h-full flex-col rounded-3xl border border-[#FDE6D0] bg-white p-7 shadow-sm transition-shadow hover:shadow-lg">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#17171A] to-[#F07A1A] text-lg font-extrabold text-white shadow-md">
                 <CounterRoll value={step.number} delay={idx * 0.14} />
               </div>
-              <h3 className="font-heading text-xl font-extrabold text-[#0A1F44]">{step.title}</h3>
-              <p className="mt-2.5 text-sm leading-6 text-[#475569]">{step.description}</p>
+              <h3 className="font-heading text-xl font-extrabold text-[#17171A]">{step.title}</h3>
+              <p className="mt-2.5 text-sm leading-6 text-[#5B5650]">{step.description}</p>
             </div>
           </TileEntrance>
         ))}
@@ -199,7 +199,7 @@ export function MiniSparkline({ variant = 0 }: { variant?: number }) {
   ];
   const d = paths[variant % paths.length] ?? paths[0]!;
   return (
-    <svg viewBox="0 0 100 26" className="mt-3 h-6 w-28 text-[#60A5FA]" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 100 26" className="mt-3 h-6 w-28 text-[#F7A23B]" fill="none" aria-hidden="true">
       <motion.path
         d={d}
         stroke="currentColor"
@@ -257,7 +257,7 @@ export function AnimatedFaqList({
               <div
                 className={cn(
                   "overflow-hidden rounded-2xl border bg-white transition-colors",
-                  isOpen ? "border-[#0B63F6]/40 shadow-sm" : "border-[#E2E8F0]"
+                  isOpen ? "border-[#F07A1A]/40 shadow-sm" : "border-[#E7DDD1]"
                 )}
               >
                 <button
@@ -266,14 +266,14 @@ export function AnimatedFaqList({
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <span className="font-heading text-base font-bold text-[#0A1F44]">
+                  <span className="font-heading text-base font-bold text-[#17171A]">
                     {item.question}
                   </span>
                   <motion.span
                     aria-hidden="true"
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: prefersReduced ? 0 : 0.25, ease: "easeOut" }}
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-lg font-bold text-[#0B63F6]"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5ECE1] text-lg font-bold text-[#F07A1A]"
                   >
                     +
                   </motion.span>
@@ -287,7 +287,7 @@ export function AnimatedFaqList({
                       transition={{ duration: prefersReduced ? 0.15 : 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-5 text-sm leading-7 text-[#475569]">
+                      <div className="px-6 pb-5 text-sm leading-7 text-[#5B5650]">
                         {item.answer}
                       </div>
                     </motion.div>

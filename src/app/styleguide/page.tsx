@@ -34,16 +34,16 @@ export const metadata: Metadata = {
 };
 
 const BRAND_COLORS = [
-  { name: "Navy 950", token: "--color-navy-950", hex: "#071633", text: "text-white" },
-  { name: "Navy 900", token: "--color-navy-900", hex: "#0A1F44", text: "text-white" },
-  { name: "Navy 700", token: "--color-navy-700", hex: "#1E3A6E", text: "text-white" },
-  { name: "Electric Blue 600", token: "--color-blue-600", hex: "#0B63F6", text: "text-white" },
-  { name: "Blue 700 (Hover)", token: "--color-blue-700", hex: "#0A52CC", text: "text-white" },
-  { name: "Blue 100", token: "--color-blue-100", hex: "#DCE9FF", text: "text-[#0A1F44]" },
-  { name: "Blue 50", token: "--color-blue-50", hex: "#EEF4FF", text: "text-[#0A1F44]" },
-  { name: "Surface White", token: "--color-surface-white", hex: "#FFFFFF", text: "text-[#0A1F44]" },
-  { name: "Body Text", token: "--color-body-text", hex: "#475569", text: "text-white" },
-  { name: "Card Border", token: "--color-border-subtle", hex: "#E2E8F0", text: "text-[#0A1F44]" },
+  { name: "Ink 950", token: "--color-ink-950", hex: "#0E0E10", text: "text-white" },
+  { name: "Ink 900", token: "--color-ink-900", hex: "#17171A", text: "text-white" },
+  { name: "Ink 800", token: "--color-ink-800", hex: "#232326", text: "text-white" },
+  { name: "Orange 500", token: "--color-orange-500", hex: "#F07A1A", text: "text-white" },
+  { name: "Orange 600 (Hover)", token: "--color-orange-600", hex: "#DB6410", text: "text-white" },
+  { name: "Orange 100", token: "--color-orange-100", hex: "#FDE6D0", text: "text-[#17171A]" },
+  { name: "Cream 50 (Page BG)", token: "--color-cream-50", hex: "#FBF6F0", text: "text-[#17171A]" },
+  { name: "Cream 100 (Alt)", token: "--color-cream-100", hex: "#F5ECE1", text: "text-[#17171A]" },
+  { name: "Surface White", token: "--color-surface-white", hex: "#FFFFFF", text: "text-[#17171A]" },
+  { name: "Body Text", token: "--color-body-text", hex: "#5B5650", text: "text-white" },
 ];
 
 const SAMPLE_FAQS = [
@@ -69,10 +69,10 @@ export default function StyleguidePage() {
         <Badge variant="default" className="mb-4">
           Internal Review • noindex
         </Badge>
-        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0A1F44] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#17171A] sm:text-5xl">
           ConverzMedia <span className="text-brand-gradient">Design System</span>
         </h1>
-        <p className="mt-4 max-w-2xl text-lg text-[#475569]">
+        <p className="mt-4 max-w-2xl text-lg text-[#5B5650]">
           Preview of all Tailwind v4 tokens, typography, vertical color accents, buttons,
           section surfaces, cards, accordions, and motion primitives.
         </p>
@@ -90,7 +90,7 @@ export default function StyleguidePage() {
             {BRAND_COLORS.map((color) => (
               <div
                 key={color.name}
-                className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm"
+                className="overflow-hidden rounded-2xl border border-[#E7DDD1] bg-white shadow-sm"
               >
                 <div
                   className={`flex h-20 items-end p-3 font-mono text-xs font-semibold ${color.text}`}
@@ -99,8 +99,8 @@ export default function StyleguidePage() {
                   {color.hex}
                 </div>
                 <div className="p-3">
-                  <p className="font-heading text-sm font-bold text-[#0A1F44]">{color.name}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-[#64748B]">{color.token}</p>
+                  <p className="font-heading text-sm font-bold text-[#17171A]">{color.name}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-[#756E66]">{color.token}</p>
                 </div>
               </div>
             ))}
@@ -111,7 +111,7 @@ export default function StyleguidePage() {
               Reusable Brand Gradient (.bg-brand-gradient)
             </p>
             <p className="mt-1 text-sm text-white/90">
-              blue-600 (#0B63F6) → blue-600 (#0B63F6) → sky-400 (#60A5FA)
+              orange-500 (#F07A1A) → orange-500 (#F07A1A) → orange-500 (#F7A23B)
             </p>
           </div>
         </Reveal>
@@ -151,18 +151,18 @@ export default function StyleguidePage() {
                 title="Plus Jakarta Sans + Inter"
                 subtext="Loaded via next/font/google with CSS variables."
               />
-              <div className="mt-8 space-y-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
-                <p className="font-heading text-4xl font-extrabold text-[#0A1F44]">
+              <div className="mt-8 space-y-4 rounded-2xl border border-[#E7DDD1] bg-[#FBF6F0] p-6">
+                <p className="font-heading text-4xl font-extrabold text-[#17171A]">
                   H1 Display Heading
                 </p>
-                <p className="font-heading text-2xl font-bold text-[#0A1F44]">
+                <p className="font-heading text-2xl font-bold text-[#17171A]">
                   H2 Section Heading
                 </p>
-                <p className="font-heading text-lg font-semibold text-[#1E3A6E]">
+                <p className="font-heading text-lg font-semibold text-[#232326]">
                   H3 Card Title
                 </p>
-                <p className="text-base leading-7 text-[#475569]">
-                  Body copy uses Inter in #475569 for comfortable reading contrast against white
+                <p className="text-base leading-7 text-[#5B5650]">
+                  Body copy uses Inter in #5B5650 for comfortable reading contrast against white
                   and slate surfaces.
                 </p>
               </div>
@@ -172,9 +172,9 @@ export default function StyleguidePage() {
               <SectionHeading
                 eyebrow="Buttons"
                 title="Action variants"
-                subtext="Primary electric blue button reserved for key conversion CTAs (WCAG AA with white text)."
+                subtext="Warm orange gradient button reserved for key conversion CTAs (hover #DB6410)."
               />
-              <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+              <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-[#E7DDD1] bg-[#FBF6F0] p-6">
                 <Button variant="primary" size="lg">
                   Primary Button
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ export default function StyleguidePage() {
               <div className="mt-5 flex flex-wrap gap-2">
                 <Badge variant="default">Eyebrow Pill</Badge>
                 <Badge variant="primary">Primary CPL</Badge>
-                <Badge variant="blue">Secondary CPI</Badge>
+                <Badge variant="orange">Secondary CPI</Badge>
                 <Badge variant="subtle">Subtle Tag</Badge>
               </div>
             </div>
@@ -209,7 +209,7 @@ export default function StyleguidePage() {
           <SectionHeading
             eyebrow="Cards"
             title="FeatureCard & StepCard"
-            subtext="Shown here inside Section variant='tinted' (#EEF4FF)."
+            subtext="Shown here inside Section variant='tinted' (#F5ECE1)."
           />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <FeatureCard
@@ -221,13 +221,13 @@ export default function StyleguidePage() {
               icon="Filter"
               title="Automated Hygiene"
               description="Deduplication, required-field enforcement, and US geo-matching prior to real-time delivery."
-              accentColor="#0B63F6"
+              accentColor="#F07A1A"
             />
             <FeatureCard
               icon="Eye"
               title="Sub-ID Transparency"
               description="Source-level tagging lets buyers evaluate performance and throttle segments cleanly."
-              accentColor="#0B63F6"
+              accentColor="#F07A1A"
             />
           </div>
 
@@ -274,7 +274,7 @@ export default function StyleguidePage() {
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <div className="relative overflow-hidden rounded-3xl bg-[#0A1F44] p-8 text-white">
+          <div className="relative overflow-hidden rounded-3xl bg-[#17171A] p-8 text-white">
             <GradientBlobs />
             <div className="relative z-10 space-y-5">
               <RevealText
@@ -291,12 +291,12 @@ export default function StyleguidePage() {
             </div>
           </div>
 
-          <TiltCard className="flex flex-col justify-between rounded-3xl border border-[#CBD5E1] bg-[#F8FAFC] p-8 shadow-sm">
+          <TiltCard className="flex flex-col justify-between rounded-3xl border border-[#D8CCC0] bg-[#FBF6F0] p-8 shadow-sm">
             <div>
-              <h3 className="font-heading text-xl font-bold text-[#0A1F44]">
+              <h3 className="font-heading text-xl font-bold text-[#17171A]">
                 TiltCard (3D cursor tilt + glow)
               </h3>
-              <p className="mt-2 text-sm text-[#475569]">
+              <p className="mt-2 text-sm text-[#5B5650]">
                 Move your cursor across this card on desktop to feel the subtle 3D tilt and ambient radial glow.
               </p>
             </div>
@@ -304,7 +304,7 @@ export default function StyleguidePage() {
               <div className="h-24 w-6">
                 <DrawLine className="h-full w-full" />
               </div>
-              <p className="text-xs font-semibold text-[#475569]">
+              <p className="text-xs font-semibold text-[#5B5650]">
                 DrawLine SVG path animates smoothly as you scroll through the page.
               </p>
             </div>
@@ -313,7 +313,7 @@ export default function StyleguidePage() {
 
         <div className="mt-8 overflow-hidden rounded-3xl">
           <ParallaxImage
-            src="/media/brand-home-hero.jpg"
+            src="/media/home-hero.webp"
             alt="ParallaxImage demo"
             className="h-60 w-full rounded-3xl"
           />
@@ -346,28 +346,33 @@ export default function StyleguidePage() {
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { src: "/media/brand-home-hero.jpg", label: "brand-home-hero.jpg", usage: "Home hero, Final CTA, Verticals index" },
-            { src: "/media/brand-reception.jpg", label: "brand-reception.jpg", usage: "About hero, Contact hero" },
-            { src: "/media/brand-team.jpg", label: "brand-team.jpg", usage: "Home & About team / story" },
-            { src: "/media/brand-dashboard.jpg", label: "brand-dashboard.jpg", usage: "Home & Services reporting" },
-            { src: "/media/brand-media-buying.jpg", label: "brand-media-buying.jpg", usage: "Services hero & Media Buying" },
-            { src: "/media/brand-meeting.jpg", label: "brand-meeting.jpg", usage: "Advertisers hero & partnerships" },
-            { src: "/media/brand-publishers.jpg", label: "brand-publishers.jpg", usage: "Publishers hero" },
-            { src: "/media/brand-quality.jpg", label: "brand-quality.jpg", usage: "Quality & Compliance hero" },
-            { src: "/media/brand-call-center.jpg", label: "brand-call-center.jpg", usage: "Advertisers validation & guarantee" },
-            { src: "/media/vertical-auto-insurance.jpg", label: "vertical-auto-insurance.jpg", usage: "Auto Insurance vertical" },
-            { src: "/media/vertical-home-insurance.jpg", label: "vertical-home-insurance.jpg", usage: "Home Insurance vertical" },
-            { src: "/media/vertical-education.jpg", label: "vertical-education.jpg", usage: "Education vertical" },
-            { src: "/media/vertical-loans.jpg", label: "vertical-loans.jpg", usage: "Loans & Lending vertical" },
-            { src: "/media/vertical-debt-relief.jpg", label: "vertical-debt-relief.jpg", usage: "Debt Relief vertical" },
-            { src: "/media/vertical-gaming.jpg", label: "vertical-gaming.jpg", usage: "Gaming vertical" },
-            { src: "/media/vertical-app-installs.jpg", label: "vertical-app-installs.jpg", usage: "Mobile App Installs vertical" },
+            { src: "/media/home-hero.webp", label: "brand-home-hero.jpg", usage: "Home hero, Final CTA, Verticals index" },
+            { src: "/media/home-hero.webp", label: "home-hero.webp", usage: "Home hero (97.5 KB)" },
+            { src: "/media/about-hero.webp", label: "about-hero.webp", usage: "About & Contact hero (76.1 KB)" },
+            { src: "/media/team-work.webp", label: "team-work.webp", usage: "About team & Publishers (79.7 KB)" },
+            { src: "/media/dashboard.webp", label: "dashboard.webp", usage: "Tracking & reporting (54.6 KB)" },
+            { src: "/media/media-buying.webp", label: "media-buying.webp", usage: "Services hero & Media Buying (73.3 KB)" },
+            { src: "/media/meeting.webp", label: "meeting.webp", usage: "Advertisers hero & strategy meeting (101.6 KB)" },
+            { src: "/media/publisher-call.webp", label: "publisher-call.webp", usage: "Publishers hero (56.8 KB)" },
+            { src: "/media/quality.webp", label: "quality.webp", usage: "Quality & Compliance hero (64.9 KB)" },
+            { src: "/media/channel-social.webp", label: "channel-social.webp", usage: "Social channel tile (44.0 KB)" },
+            { src: "/media/channel-paid.webp", label: "channel-paid.webp", usage: "Paid social channel tile (45.6 KB)" },
+            { src: "/media/channel-email.webp", label: "channel-email.webp", usage: "Email channel tile (37.4 KB)" },
+            { src: "/media/channel-publisher.webp", label: "channel-publisher.webp", usage: "Publisher network tile (65.6 KB)" },
+            { src: "/media/vertical-auto-insurance.webp", label: "vertical-auto-insurance.webp", usage: "Auto Insurance vertical (99.7 KB)" },
+            { src: "/media/vertical-home-insurance.webp", label: "vertical-home-insurance.webp", usage: "Home Insurance vertical (109.1 KB)" },
+            { src: "/media/vertical-loans.webp", label: "vertical-loans.webp", usage: "Loans & Lending vertical (89.7 KB)" },
+            { src: "/media/vertical-debt-relief.webp", label: "vertical-debt-relief.webp", usage: "Debt Relief vertical (75.3 KB)" },
+            { src: "/media/vertical-education.webp", label: "vertical-education.webp", usage: "Education vertical (84.1 KB)" },
+            { src: "/media/vertical-sweepstakes.webp", label: "vertical-sweepstakes.webp", usage: "Sweepstakes vertical (73.8 KB)" },
+            { src: "/media/vertical-gaming.webp", label: "vertical-gaming.webp", usage: "Gaming vertical (58.2 KB)" },
+            { src: "/media/vertical-app-installs.webp", label: "vertical-app-installs.webp", usage: "Mobile App Installs vertical (40.6 KB)" },
           ].map((item) => (
             <figure
-              key={item.src}
-              className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm"
+              key={item.label}
+              className="overflow-hidden rounded-2xl border border-[#E7DDD1] bg-white shadow-sm"
             >
-              <div className="relative aspect-video w-full bg-slate-100">
+              <div className="relative aspect-video w-full bg-[#17171A]">
                 <img
                   src={item.src}
                   alt={item.label}
@@ -376,8 +381,8 @@ export default function StyleguidePage() {
                 />
               </div>
               <figcaption className="p-4">
-                <p className="font-mono text-xs font-bold text-[#0A1F44]">{item.label}</p>
-                <p className="mt-1 text-xs text-[#64748B]">{item.usage}</p>
+                <p className="font-mono text-xs font-bold text-[#17171A]">{item.label}</p>
+                <p className="mt-1 text-xs text-[#756E66]">{item.usage}</p>
               </figcaption>
             </figure>
           ))}
@@ -386,10 +391,11 @@ export default function StyleguidePage() {
 
       {/* CTABand */}
       <CTABand
-        title="Ready to launch a cleaner US CPL campaign?"
-        subtitle="Preview of CTABand with animated navy glow, moving grid, Amber primary CTA, and secondary publisher link."
+        title="Ready to scale with Quality Leads?"
+        highlight="Quality Leads?"
+        subtitle="Preview of CTABand with ink-950 surface, soft orange edge glows, orange gradient primary CTA, and white outline secondary button."
         primaryButton={{ label: "Get Quality Leads", href: "/contact?type=advertiser" }}
-        secondaryButton={{ label: "Join as Publisher", href: "/contact?type=publisher" }}
+        secondaryButton={{ label: "Become a Publisher", href: "/contact?type=publisher" }}
       />
     </>
   );

@@ -17,15 +17,15 @@ export default function NotFound() {
   const nf = site.ui.notFound;
 
   return (
-    <section className="flex min-h-[65vh] items-center justify-center bg-[#F8FAFC] px-4 py-24">
+    <section className="flex min-h-[65vh] items-center justify-center bg-[#FBF6F0] px-4 py-24">
       <div className="mx-auto max-w-xl text-center">
         <Badge variant="default" className="mb-4">
           {nf.eyebrow} • 404
         </Badge>
-        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0A1F44] sm:text-5xl">
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#17171A] sm:text-5xl">
           {nf.title}
         </h1>
-        <p className="mt-4 text-base leading-7 text-[#475569]">{nf.description}</p>
+        <p className="mt-4 text-base leading-7 text-[#5B5650]">{nf.description}</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button asChild variant="amber" size="lg">
@@ -39,8 +39,8 @@ export default function NotFound() {
           </Button>
         </div>
 
-        <div className="mt-10 border-t border-[#E2E8F0] pt-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+        <div className="mt-10 border-t border-[#E7DDD1] pt-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#756E66]">
             Key Pages
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
@@ -48,7 +48,7 @@ export default function NotFound() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 text-xs font-semibold text-[#0A1F44] transition-colors hover:border-[#0B63F6] hover:text-[#0B63F6]"
+                className="rounded-full border border-[#D8CCC0] bg-white px-4 py-1.5 text-xs font-semibold text-[#17171A] transition-colors hover:border-[#F07A1A] hover:text-[#F07A1A]"
               >
                 {link.label}
               </Link>

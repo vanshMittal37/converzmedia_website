@@ -11,16 +11,17 @@ export type PageThemeName =
   | "verticals";
 
 /**
- * Single unified brand palette across every page & vertical:
- * Navy 950 #071633 | Navy 900 #0A1F44 | Navy 700 #1E3A6E
- * Blue 600 #0B63F6 | Blue 700 #0A52CC | Blue 100 #DCE9FF | Blue 50 #EEF4FF
+ * Single unified warm agency palette across every page & vertical:
+ * Ink 950 #0E0E10 | Ink 900 #17171A | Ink 800 #232326
+ * Orange 500 #F07A1A | Orange 600 #DB6410 | Orange 100 #FDE6D0
+ * Cream 50 #FBF6F0 | Cream 100 #F5ECE1 | White #FFFFFF
  */
 export const UNIFIED_THEME = {
-  from: "#0A1F44",
-  via: "#1E3A6E",
-  to: "#0B63F6",
-  soft: "#EEF4FF",
-  border: "#DCE9FF",
+  from: "#17171A",
+  via: "#232326",
+  to: "#F07A1A",
+  soft: "#FDE6D0",
+  border: "#E7DDD1",
 } as const;
 
 export const PAGE_THEMES: Record<PageThemeName, typeof UNIFIED_THEME> = {

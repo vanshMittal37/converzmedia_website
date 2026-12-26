@@ -11,13 +11,23 @@ import type { FaqItem } from "@/lib/schemas";
 export interface FAQAccordionProps {
   items: FaqItem[];
   withJsonLd?: boolean;
+  defaultOpenFirst?: boolean;
 }
 
-export function FAQAccordion({ items, withJsonLd = true }: FAQAccordionProps) {
+export function FAQAccordion({
+  items,
+  withJsonLd = true,
+  defaultOpenFirst = false,
+}: FAQAccordionProps) {
   return (
     <>
       {withJsonLd && <JsonLd data={buildFaqJsonLd(items)} />}
-      <Accordion type="single" collapsible className="space-y-3">
+      <Accordion
+        type="single"
+        collapsible
+        defaultValue={defaultOpenFirst && items.length > 0 ? "faq-item-0" : undefined}
+        className="space-y-3"
+      >
         {items.map((item, idx) => (
           <AccordionItem key={item.question} value={`faq-item-${idx}`}>
             <AccordionTrigger>{item.question}</AccordionTrigger>

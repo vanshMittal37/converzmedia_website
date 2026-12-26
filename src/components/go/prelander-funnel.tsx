@@ -170,11 +170,11 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
         >
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h1 className="mt-6 font-heading text-3xl font-extrabold text-[#0A1F44]">
+        <h1 className="mt-6 font-heading text-3xl font-extrabold text-[#17171A]">
           {prelander.thankYou.title}
         </h1>
-        <p className="mt-3 text-base leading-7 text-[#475569]">{prelander.thankYou.description}</p>
-        <p className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs text-[#64748B]">
+        <p className="mt-3 text-base leading-7 text-[#5B5650]">{prelander.thankYou.description}</p>
+        <p className="mt-4 rounded-xl border border-[#E7DDD1] bg-[#FBF6F0] p-4 text-xs text-[#756E66]">
           {prelander.thankYou.note}
         </p>
       </div>
@@ -185,7 +185,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
     <div className="w-full">
       {/* Hero OR Active Multi-Step Funnel */}
       <section
-        className="border-b border-[#E2E8F0] py-10 sm:py-16"
+        className="border-b border-[#E7DDD1] py-10 sm:py-16"
         style={{
           background: `radial-gradient(circle at 80% 10%, ${hexToRgba(prelander.color, 0.12)} 0%, #FFFFFF 55%)`,
         }}
@@ -202,10 +202,10 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
               >
                 {prelander.hero.eyebrow}
               </span>
-              <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-[#0A1F44] sm:text-5xl">
+              <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-[#17171A] sm:text-5xl">
                 {prelander.hero.title}
               </h1>
-              <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-[#475569]">
+              <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-[#5B5650]">
                 {prelander.hero.subtitle}
               </p>
 
@@ -225,7 +225,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                     value={answers.zip ?? ""}
                     onChange={(e) => setAnswer("zip", e.target.value.replace(/\D/g, ""))}
                     placeholder={prelander.hero.zipPlaceholder ?? "Enter 5-digit ZIP"}
-                    className="h-14 flex-1 rounded-xl border-2 border-[#CBD5E1] bg-white px-4 text-center text-lg font-semibold text-[#0A1F44] focus:outline-none sm:text-left"
+                    className="h-14 flex-1 rounded-xl border-2 border-[#D8CCC0] bg-white px-4 text-center text-lg font-semibold text-[#17171A] focus:outline-none sm:text-left"
                   />
                   <button
                     type="submit"
@@ -238,10 +238,10 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                 </form>
               ) : (
                 prelander.hero.slider && (
-                  <div className="mx-auto mt-8 max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+                  <div className="mx-auto mt-8 max-w-md rounded-2xl border border-[#E7DDD1] bg-white p-6 shadow-sm">
                     <label
                       htmlFor="hero_loan_slider"
-                      className="text-xs font-bold uppercase tracking-wider text-[#64748B]"
+                      className="text-xs font-bold uppercase tracking-wider text-[#756E66]"
                     >
                       {prelander.hero.slider.label}
                     </label>
@@ -259,9 +259,9 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                       step={prelander.hero.slider.step}
                       value={Number(answers.loan_amount ?? prelander.hero.slider.defaultValue)}
                       onChange={(e) => setAnswer("loan_amount", e.target.value)}
-                      className="mt-5 h-2 w-full cursor-pointer accent-[#0B63F6]"
+                      className="mt-5 h-2 w-full cursor-pointer accent-[#F07A1A]"
                     />
-                    <div className="mt-2 flex justify-between text-xs text-[#64748B]">
+                    <div className="mt-2 flex justify-between text-xs text-[#756E66]">
                       <span>${prelander.hero.slider.min.toLocaleString()}</span>
                       <span>${prelander.hero.slider.max.toLocaleString()}</span>
                     </div>
@@ -286,14 +286,14 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
             </div>
           ) : (
             /* Guided One-Question-Per-Screen Card */
-            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-[0_12px_32px_-16px_rgba(7,22,51,0.14)] sm:p-8">
-              <div className="mb-3 flex items-center justify-between text-xs font-bold text-[#64748B]">
+            <div className="rounded-3xl border border-[#E7DDD1] bg-white p-6 shadow-[0_12px_32px_-16px_rgba(14,14,16,0.14)] sm:p-8">
+              <div className="mb-3 flex items-center justify-between text-xs font-bold text-[#756E66]">
                 <span>
                   Step {stepIndex + 1} of {totalSteps}
                 </span>
                 <span style={{ color: prelander.color }}>{progress}%</span>
               </div>
-              <div className="mb-7 h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+              <div className="mb-7 h-2 w-full overflow-hidden rounded-full bg-[#F5ECE1]">
                 <div
                   className="h-full rounded-full transition-all duration-200"
                   style={{ width: `${progress}%`, backgroundColor: prelander.color }}
@@ -302,11 +302,11 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
 
               {currentStep && currentStep.inputType !== "consent" ? (
                 <form onSubmit={handleNext}>
-                  <h2 className="font-heading text-2xl font-extrabold text-[#0A1F44] sm:text-3xl">
+                  <h2 className="font-heading text-2xl font-extrabold text-[#17171A] sm:text-3xl">
                     {currentStep.question}
                   </h2>
                   {currentStep.helperText && (
-                    <p className="mt-2 text-sm text-[#64748B]">{currentStep.helperText}</p>
+                    <p className="mt-2 text-sm text-[#756E66]">{currentStep.helperText}</p>
                   )}
 
                   {currentStep.inputType === "choice" && currentStep.options && (
@@ -321,14 +321,14 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                               setAnswer(currentStep.id, opt);
                               setStepIndex((prev) => Math.min(totalSteps - 1, prev + 1));
                             }}
-                            className="flex min-h-[56px] items-center justify-between rounded-2xl border-2 px-5 py-3.5 text-left text-sm font-bold text-[#0A1F44] transition-colors hover:bg-[#F8FAFC]"
+                            className="flex min-h-[56px] items-center justify-between rounded-2xl border-2 px-5 py-3.5 text-left text-sm font-bold text-[#17171A] transition-colors hover:bg-[#FBF6F0]"
                             style={{
-                              borderColor: selected ? prelander.color : "#E2E8F0",
+                              borderColor: selected ? prelander.color : "#E7DDD1",
                               backgroundColor: selected ? hexToRgba(prelander.color, 0.08) : "#FFFFFF",
                             }}
                           >
                             <span>{opt}</span>
-                            <ArrowRight className="h-4 w-4 shrink-0 text-[#64748B]" aria-hidden="true" />
+                            <ArrowRight className="h-4 w-4 shrink-0 text-[#756E66]" aria-hidden="true" />
                           </button>
                         );
                       })}
@@ -399,7 +399,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                           setAnswer(currentStep.id, v);
                         }}
                         placeholder={currentStep.placeholder}
-                        className="h-14 w-full rounded-xl border-2 border-[#CBD5E1] px-4 text-lg font-medium text-[#0A1F44] focus:outline-none"
+                        className="h-14 w-full rounded-xl border-2 border-[#D8CCC0] px-4 text-lg font-medium text-[#17171A] focus:outline-none"
                       />
                       <button
                         type="submit"
@@ -425,7 +425,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                       if (stepIndex === 0) setStarted(false);
                       else setStepIndex((prev) => Math.max(0, prev - 1));
                     }}
-                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#64748B] hover:text-[#0A1F44]"
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#756E66] hover:text-[#17171A]"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     Back
@@ -449,36 +449,36 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                     <input key={k} type="hidden" name={k} value={v} />
                   ))}
 
-                  <h2 className="font-heading text-2xl font-extrabold text-[#0A1F44]">
+                  <h2 className="font-heading text-2xl font-extrabold text-[#17171A]">
                     {currentStep?.question}
                   </h2>
                   {currentStep?.helperText && (
-                    <p className="text-sm text-[#64748B]">{currentStep.helperText}</p>
+                    <p className="text-sm text-[#756E66]">{currentStep.helperText}</p>
                   )}
 
-                  <div className="rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-4 text-xs leading-6 text-[#334155]">
+                  <div className="rounded-2xl border border-[#D8CCC0] bg-[#FBF6F0] p-4 text-xs leading-6 text-[#3F3B36]">
                     {prelander.consent.text}
                   </div>
 
-                  <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#0A1F44]">
+                  <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#17171A]">
                     <input
                       type="checkbox"
                       name="consent"
                       required
                       checked={consentChecked}
                       onChange={(e) => setConsentChecked(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1]"
+                      className="mt-0.5 h-4 w-4 rounded border-[#D8CCC0]"
                     />
                     <span>
                       {prelander.consent.checkboxLabel}{" "}
-                      <Link href="/privacy-policy" target="_blank" className="underline text-[#0B63F6]">
+                      <Link href="/privacy-policy" target="_blank" className="underline text-[#F07A1A]">
                         Privacy Policy
                       </Link>{" "}
                       &amp;{" "}
                       <Link
                         href="/terms-and-conditions"
                         target="_blank"
-                        className="underline text-[#0B63F6]"
+                        className="underline text-[#F07A1A]"
                       >
                         Terms &amp; Conditions
                       </Link>
@@ -505,7 +505,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                   <button
                     type="button"
                     onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#64748B] hover:text-[#0A1F44]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#756E66] hover:text-[#17171A]"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     Back
@@ -525,7 +525,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
             return (
               <div
                 key={b.title}
-                className="flex items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
+                className="flex items-start gap-3 rounded-2xl border border-[#E7DDD1] bg-[#FBF6F0] p-5"
               >
                 <div
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -534,8 +534,8 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="font-heading text-sm font-bold text-[#0A1F44]">{b.title}</h2>
-                  <p className="mt-1 text-xs leading-5 text-[#475569]">{b.description}</p>
+                  <h2 className="font-heading text-sm font-bold text-[#17171A]">{b.title}</h2>
+                  <p className="mt-1 text-xs leading-5 text-[#5B5650]">{b.description}</p>
                 </div>
               </div>
             );
@@ -544,22 +544,22 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
       </section>
 
       {/* How It Works in 3 Steps */}
-      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-12">
+      <section className="border-t border-[#E7DDD1] bg-[#FBF6F0] py-12">
         <div className="mx-auto max-w-4xl px-4">
-          <h2 className="text-center font-heading text-2xl font-extrabold text-[#0A1F44]">
+          <h2 className="text-center font-heading text-2xl font-extrabold text-[#17171A]">
             {prelander.howItWorks.title}
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {prelander.howItWorks.steps.map((s) => (
-              <div key={s.number} className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+              <div key={s.number} className="rounded-2xl border border-[#E7DDD1] bg-white p-6">
                 <span
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-extrabold text-white"
                   style={{ backgroundColor: prelander.color }}
                 >
                   {s.number}
                 </span>
-                <h3 className="mt-4 font-heading text-base font-bold text-[#0A1F44]">{s.title}</h3>
-                <p className="mt-1.5 text-sm leading-6 text-[#475569]">{s.description}</p>
+                <h3 className="mt-4 font-heading text-base font-bold text-[#17171A]">{s.title}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{s.description}</p>
               </div>
             ))}
           </div>
@@ -567,21 +567,21 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-[#E2E8F0] bg-white py-12">
+      <section className="border-t border-[#E7DDD1] bg-white py-12">
         <div className="mx-auto max-w-3xl px-4">
-          <h2 className="text-center font-heading text-2xl font-extrabold text-[#0A1F44]">
+          <h2 className="text-center font-heading text-2xl font-extrabold text-[#17171A]">
             Frequently Asked Questions
           </h2>
           <div className="mt-6 space-y-3">
             {prelander.faq.map((item) => (
               <details
                 key={item.question}
-                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4"
+                className="rounded-2xl border border-[#E7DDD1] bg-[#FBF6F0] px-5 py-4"
               >
-                <summary className="cursor-pointer font-heading text-sm font-bold text-[#0A1F44]">
+                <summary className="cursor-pointer font-heading text-sm font-bold text-[#17171A]">
                   {item.question}
                 </summary>
-                <p className="mt-2.5 text-sm leading-6 text-[#475569]">{item.answer}</p>
+                <p className="mt-2.5 text-sm leading-6 text-[#5B5650]">{item.answer}</p>
               </details>
             ))}
           </div>

@@ -47,7 +47,7 @@ export function ParallaxHero({
     <section
       ref={sectionRef}
       className={cn(
-        "relative overflow-hidden bg-[#0A1F44]",
+        "relative overflow-hidden bg-[#17171A]",
         compact ? "pb-20 pt-14 sm:pb-24 sm:pt-18" : "pb-20 pt-14 sm:pb-28 sm:pt-20"
       )}
     >
@@ -72,7 +72,7 @@ export function ParallaxHero({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(125deg, color-mix(in srgb, #0A1F44 86%, var(--theme-from, #0B63F6)) 0%, color-mix(in srgb, var(--theme-from, #0B63F6) 72%, #0A1F44) 48%, color-mix(in srgb, var(--theme-to, #0B63F6) 68%, #0A1F44) 100%)",
+            "linear-gradient(125deg, color-mix(in srgb, #17171A 86%, var(--theme-from, #F07A1A)) 0%, color-mix(in srgb, var(--theme-from, #F07A1A) 72%, #17171A) 48%, color-mix(in srgb, var(--theme-to, #F07A1A) 68%, #17171A) 100%)",
           opacity: 0.84,
         }}
         aria-hidden="true"
@@ -85,12 +85,12 @@ export function ParallaxHero({
       {/* Ambient theme glow orbs */}
       <div
         className="hero-mesh-orb-a pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full blur-3xl"
-        style={{ background: "var(--theme-to, #0B63F6)", opacity: 0.28 }}
+        style={{ background: "var(--theme-to, #F07A1A)", opacity: 0.28 }}
         aria-hidden="true"
       />
       <div
         className="hero-mesh-orb-b pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full blur-3xl"
-        style={{ background: "var(--theme-via, #1E3A6E)", opacity: 0.26 }}
+        style={{ background: "var(--theme-via, #232326)", opacity: 0.26 }}
         aria-hidden="true"
       />
 
@@ -106,7 +106,7 @@ export function ParallaxHero({
             <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
               <span
                 className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: "var(--theme-to, #60A5FA)" }}
+                style={{ backgroundColor: "var(--theme-to, #F7A23B)" }}
                 aria-hidden="true"
               />
               {eyebrow}

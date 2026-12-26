@@ -5,12 +5,12 @@
     "name":  "Education",
     "shortName":  "Education",
     "model":  "CPL",
-    "color":  "#0B63F6",
+    "color":  "#F07A1A",
     "icon":  "GraduationCap",
     "cardSummary":  "Prospective US students exploring online degrees, certifications, trade programs, and career training.",
     "image":  {
-                  "src":  "/media/vertical-education.jpg",
-                  "alt":  "Diverse university students walking and talking on a modern campus"
+                  "src":  "/media/vertical-education.webp",
+                  "alt":  "Black graduation cap with golden-orange tassel on hardcover books under warm lighting"
               },
     "seo":  {
                 "title":  "Education CPL Leads â€” US Student Demand",

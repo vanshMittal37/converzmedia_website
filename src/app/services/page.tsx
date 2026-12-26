@@ -3,17 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { GeometricHero } from "@/components/geometric-hero";
+import { DarkPageHero } from "@/components/dark-page-hero";
 import { JsonLd } from "@/components/json-ld";
 import { PageTheme } from "@/components/page-theme";
-import {
-  FloatingGlassCard,
-  GradientBlobs,
-  MagneticButton,
-  ParallaxImage,
-  RevealText,
-} from "@/components/motion/index";
+import { MagneticButton } from "@/components/motion/index";
 import {
   BlueCursorRipple,
   CampaignStickyCounter,
@@ -30,7 +23,7 @@ import {
   type EntranceVariant,
   type HoverVariant,
 } from "@/components/motion/tiles";
-import { FAQAccordion, Section, SectionHeading } from "@/components/sections";
+import { CTABand, FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getServicesPageContent, getSiteContent } from "@/lib/content";
 import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 
@@ -45,18 +38,18 @@ export function generateMetadata(): Metadata {
 }
 
 const TRAFFIC_IMAGES = [
-  "/media/brand-home-hero.jpg",
-  "/media/brand-media-buying.jpg",
-  "/media/brand-dashboard.jpg",
-  "/media/brand-publishers.jpg",
+  "/media/channel-social.webp",
+  "/media/channel-paid.webp",
+  "/media/channel-email.webp",
+  "/media/channel-publisher.webp",
 ];
 
 const MGMT_IMAGES = [
-  "/media/brand-team.jpg",
-  "/media/brand-media-buying.jpg",
-  "/media/brand-home-hero.jpg",
-  "/media/brand-quality.jpg",
-  "/media/brand-meeting.jpg",
+  "/media/home-hero.webp",
+  "/media/media-buying.webp",
+  "/media/meeting.webp",
+  "/media/quality.webp",
+  "/media/team-work.webp",
 ];
 
 export default function ServicesPage() {
@@ -66,7 +59,7 @@ export default function ServicesPage() {
   const verticalMap = new Map(verticals.map((v) => [v.slug, v]));
 
   return (
-    <PageTheme theme={page.theme ?? "services"}>
+    <PageTheme theme="services">
       <JsonLd
         data={buildServiceJsonLd({
           name: page.cplSection.title,
@@ -84,10 +77,8 @@ export default function ServicesPage() {
         })}
       />
 
-      {/* 1. SCULPTED NAVY-LEFT + TRAPEZIUM UN-BLURRED PHOTO HERO */}
-      <GeometricHero
-        variant="trapezium"
-        darkLeft
+      {/* 1. HOME-STYLE INK-950 HERO */}
+      <DarkPageHero
         breadcrumbs={[
           { name: site.ui.breadcrumbHome, path: "/" },
           { name: page.hero.eyebrow, path: "/services" },
@@ -96,27 +87,23 @@ export default function ServicesPage() {
         title={page.hero.title}
         highlightPhrase="Around Results"
         subtitle={page.hero.subtitle}
-        imageSrc="/media/brand-media-buying.jpg"
-        imageAlt="Media buyer managing campaigns at dual monitors"
+        imageSrc="/media/media-buying.webp"
+        imageAlt="Media buyer managing campaigns at dual monitors under warm orange LED light"
         primaryButton={page.hero.primaryButton}
         secondaryButton={page.hero.secondaryButton}
-        chips={[
-          { label: "CPL Primary Model", sublabel: "Qualified US leads" },
-          { label: "Real-Time API", sublabel: "Schema-matched post" },
-        ]}
       />
 
       {/* Sticky Sub-Nav */}
       <nav
         aria-label="Service sections"
-        className="sticky top-[76px] z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md"
+        className="sticky top-[76px] z-30 border-b border-[#EFE4D8] bg-[#FBF6F0]/95 backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-[1240px] gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
           {page.subNav.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="theme-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5 sm:text-sm"
+              className="shrink-0 rounded-full border border-[#FDE6D0] bg-white px-4 py-1.5 text-xs font-bold text-[#17171A] transition-colors hover:border-[#F07A1A] hover:bg-[#FDE6D0] sm:text-sm"
             >
               {item.label}
             </a>
@@ -124,29 +111,30 @@ export default function ServicesPage() {
         </div>
       </nav>
 
-      {/* 2. WHITE: Split CPL Showcase + Delivery Bento */}
+      {/* 2. CREAM-50: Split CPL Showcase + Lead Types + Delivery Flow */}
       <Section id={page.cplSection.id} variant="white" className="scroll-mt-32">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Badge className="theme-gradient-bg mb-4 border-0 text-white">
+            <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#DB6410]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F07A1A]" aria-hidden="true" />
               {page.cplSection.badge}
-            </Badge>
-            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0A1F44] sm:text-4xl">
+            </p>
+            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#17171A] sm:text-4xl">
               {page.cplSection.title}
             </h2>
-            <p className="mt-4 text-base leading-7 text-[#475569] sm:text-lg">
+            <p className="mt-4 text-base leading-7 text-[#5B5650] sm:text-lg">
               {page.cplSection.description}
             </p>
-            <div className="theme-soft-bg mt-6 rounded-2xl border p-6">
-              <h3 className="font-heading text-base font-bold text-[#0A1F44]">
+            <div className="mt-6 rounded-2xl border border-[#FDE6D0] bg-[#F5ECE1] p-6">
+              <h3 className="font-heading text-base font-bold text-[#17171A]">
                 {page.cplSection.pricingTitle}
               </h3>
-              <p className="mt-1.5 text-sm leading-6 text-[#334155]">
+              <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">
                 {page.cplSection.pricingDescription}
               </p>
             </div>
             <div className="mt-7">
-              <MagneticButton href={page.cplSection.cta.href} variant="amber">
+              <MagneticButton href={page.cplSection.cta.href} variant="theme">
                 {page.cplSection.cta.label}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </MagneticButton>
@@ -154,27 +142,23 @@ export default function ServicesPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-3xl border border-[#DCE9FF] shadow-2xl">
+            <div className="relative overflow-hidden rounded-[24px] border border-[#232326] shadow-xl">
               <Image
-                src="/media/brand-team.jpg"
-                alt="US CPL lead generation strategy"
+                src="/media/home-hero.webp"
+                alt="US CPL lead generation strategy team"
                 width={680}
                 height={460}
                 className="h-80 w-full object-cover sm:h-96"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(11,99,246,0.1) 0%, rgba(7,22,51,0.78) 100%)",
-                }}
+                className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/85 via-[#0E0E10]/15 to-transparent"
               />
               <div className="absolute bottom-5 left-5 right-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {page.cplSection.leadTypes.map((lt) => (
                   <div
                     key={lt.title}
-                    className="rounded-xl border border-white/25 bg-white/15 px-3 py-2.5 text-center text-xs font-bold text-white backdrop-blur-md"
+                    className="rounded-xl border border-white/20 bg-[#17171A]/85 px-3 py-2.5 text-center text-xs font-bold text-white backdrop-blur-md"
                   >
                     {lt.title}
                   </div>
@@ -184,9 +168,8 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        {/* 2. Lead Types: E12 skew-in + H4 + custom micro-icons */}
         <div className="mt-14">
-          <h3 className="font-heading text-xl font-bold text-[#0A1F44]">
+          <h3 className="font-heading text-xl font-bold text-[#17171A]">
             {page.cplSection.leadTypesTitle}
           </h3>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
@@ -196,15 +179,15 @@ export default function ServicesPage() {
                 variant="E12"
                 index={idx}
                 direction={idx % 2 === 0 ? "left" : "right"}
-                stagger={0.12}
+                stagger={0.1}
               >
-                <TileHoverCard hover="H4" accentColor="#0B63F6" className="h-full rounded-2xl">
-                  <div className="flex h-full flex-col rounded-2xl border border-[#DCE9FF] bg-[#EEF4FF]/55 p-6">
-                    <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
+                <TileHoverCard hover="H4" accentColor="#F07A1A" className="h-full rounded-[20px]">
+                  <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-sm">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                       <LeadTypeMicroIcon index={idx} />
                     </div>
-                    <h4 className="font-heading text-lg font-bold text-[#0A1F44]">{lt.title}</h4>
-                    <p className="mt-1.5 text-sm leading-6 text-[#475569]">{lt.description}</p>
+                    <h4 className="font-heading text-lg font-bold text-[#17171A]">{lt.title}</h4>
+                    <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{lt.description}</p>
                   </div>
                 </TileHoverCard>
               </TileEntrance>
@@ -212,9 +195,8 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        {/* 3. Delivery Methods: E5 + flowing data packets -> CRM */}
         <div className="mt-14">
-          <h3 className="font-heading text-xl font-bold text-[#0A1F44]">
+          <h3 className="font-heading text-xl font-bold text-[#17171A]">
             {page.cplSection.deliveryTitle}
           </h3>
           <div className="mt-5">
@@ -228,108 +210,102 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      {/* 4. DARK NAVY/TEAL BAND: Traffic Solutions reusing the 4 unique Home channel components */}
-      <section id={page.trafficSolutions.id} className="relative scroll-mt-32 overflow-hidden bg-[#0A1F44] py-20 text-white">
-        <GradientBlobs className="opacity-65" />
-        <div className="footer-grid-moving pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow={page.trafficSolutions.eyebrow}
-            title={page.trafficSolutions.title}
-            subtext={page.trafficSolutions.subtitle}
-            tone="navy"
-          />
+      {/* 3. CREAM-100: Traffic Solutions Dark Image Tiles (4 unique animations) */}
+      <Section id={page.trafficSolutions.id} variant="slate" className="scroll-mt-32">
+        <SectionHeading
+          eyebrow={page.trafficSolutions.eyebrow}
+          title={page.trafficSolutions.title}
+          subtext={page.trafficSolutions.subtitle}
+        />
 
-          <div className="mt-12 grid gap-5 md:grid-cols-12">
-            {page.trafficSolutions.items.map((channel, idx) => {
-              const span = idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
-              const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
-              const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
-              const accents = ["#0B63F6", "#1E3A6E", "#0B63F6", "#60A5FA"];
-              const iconNode =
-                idx === 0 ? (
-                  <MetaSocialBurstIcon />
-                ) : idx === 1 ? (
-                  <PaidSocialMegaphoneIcon />
-                ) : idx === 2 ? (
-                  <EmailFlyIcon />
-                ) : (
-                  <NetworkNodesIcon />
-                );
+        <div className="mt-10 grid gap-5 md:grid-cols-12">
+          {page.trafficSolutions.items.map((channel, idx) => {
+            const span = idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
+            const entrances: EntranceVariant[] = ["E1", "E2", "E3", "E4"];
+            const hovers: HoverVariant[] = ["H5", "H1", "H8", "H2"];
+            const iconNode =
+              idx === 0 ? (
+                <MetaSocialBurstIcon />
+              ) : idx === 1 ? (
+                <PaidSocialMegaphoneIcon />
+              ) : idx === 2 ? (
+                <EmailFlyIcon />
+              ) : (
+                <NetworkNodesIcon />
+              );
 
-              const cardInner = (
-                <div className="relative flex min-h-[265px] h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/15 p-7">
-                  <Image
-                    src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/brand-media-buying.jpg"}
-                    alt={channel.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 55vw"
-                    className="tile-h5-img object-cover opacity-40 transition-transform duration-700"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="tile-h5-overlay absolute inset-0 transition-all duration-500"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, rgba(7,22,51,0.66) 0%, rgba(7,22,51,0.48) 100%)",
-                    }}
-                  />
-                  <div className="relative z-10 flex h-14 w-fit items-center justify-center rounded-2xl border border-white/25 bg-white/15 px-3 text-white backdrop-blur-md">
-                    {iconNode}
-                  </div>
-                  <div className="relative z-10 mt-6">
-                    <h3 className="font-heading text-2xl font-extrabold text-white">
-                      {channel.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-100">{channel.howItWorks}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {channel.bestFitSlugs.map((slug) => {
-                        const v = verticalMap.get(slug);
-                        if (!v) return null;
-                        return (
-                          <Link
-                            key={slug}
-                            href={`/verticals/${v.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#0A1F44] transition-transform hover:-translate-y-0.5"
-                          >
-                            <span
-                              className="h-2 w-2 rounded-full"
-                              style={{ backgroundColor: v.color }}
-                              aria-hidden="true"
-                            />
-                            {v.shortName}
-                          </Link>
-                        );
-                      })}
-                    </div>
+            const cardInner = (
+              <div className="group relative flex min-h-[260px] h-full flex-col justify-between overflow-hidden rounded-[22px] border border-[#232326] bg-[#17171A] p-7 text-white">
+                <Image
+                  src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/channel-social.webp"}
+                  alt={channel.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 55vw"
+                  className="tile-h5-img object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/92 via-[#0E0E10]/55 to-[#0E0E10]/25"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-14 -right-14 h-36 w-36 rounded-full bg-[#F07A1A]/25 blur-2xl"
+                />
+                <div className="relative z-10 flex h-12 w-fit items-center justify-center rounded-xl border border-[#F07A1A]/40 bg-[#0E0E10]/65 px-3 text-[#F7A23B] backdrop-blur-sm">
+                  {iconNode}
+                </div>
+                <div className="relative z-10 mt-6">
+                  <h3 className="font-heading text-2xl font-extrabold text-white">
+                    {channel.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#B9B3AC]">{channel.howItWorks}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {channel.bestFitSlugs.map((slug) => {
+                      const v = verticalMap.get(slug);
+                      if (!v) return null;
+                      return (
+                        <Link
+                          key={slug}
+                          href={`/verticals/${v.slug}`}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#17171A] transition-colors hover:bg-[#FDE6D0]"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#F07A1A]" aria-hidden="true" />
+                          {v.shortName}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
-              );
+              </div>
+            );
 
-              return (
-                <TileEntrance
-                  key={channel.title}
-                  variant={entrances[idx] ?? "E1"}
-                  index={idx}
-                  stagger={0.12}
-                  className={span}
+            return (
+              <TileEntrance
+                key={channel.title}
+                variant={entrances[idx] ?? "E1"}
+                index={idx}
+                stagger={0.1}
+                className={span}
+              >
+                <TileHoverCard
+                  hover={hovers[idx] ?? "H5"}
+                  accentColor="#F07A1A"
+                  className="h-full rounded-[22px] shadow-md"
                 >
-                  <TileHoverCard
-                    hover={hovers[idx] ?? "H4"}
-                    accentColor={accents[idx] ?? "#0B63F6"}
-                    className="h-full rounded-3xl shadow-xl"
-                  >
-                    {idx === 0 ? <BlueCursorRipple className="rounded-3xl">{cardInner}</BlueCursorRipple> : cardInner}
-                  </TileHoverCard>
-                </TileEntrance>
-              );
-            })}
-          </div>
+                  {idx === 0 ? (
+                    <BlueCursorRipple className="rounded-[22px]">{cardInner}</BlueCursorRipple>
+                  ) : (
+                    cardInner
+                  )}
+                </TileHoverCard>
+              </TileEntrance>
+            );
+          })}
         </div>
-      </section>
+      </Section>
 
-      {/* 5. SOFT TINTED: Media Buying Bento Grid — E7 zoom-out + H1 tilt + micro-icons */}
-      <Section id={page.mediaBuying.id} variant="tinted" className="scroll-mt-32">
+      {/* 4. CREAM-50: Media Buying Bento Grid (E7 + H1) */}
+      <Section id={page.mediaBuying.id} variant="white" className="scroll-mt-32">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -337,21 +313,13 @@ export default function ServicesPage() {
               title={page.mediaBuying.title}
               subtext={page.mediaBuying.subtitle}
             />
-            <div className="relative mt-8 overflow-hidden rounded-3xl shadow-xl">
+            <div className="relative mt-8 overflow-hidden rounded-[24px] border border-[#EFE4D8] shadow-lg">
               <Image
-                src="/media/brand-dashboard.jpg"
-                alt="In-house media buying & optimization"
+                src="/media/dashboard.webp"
+                alt="In-house media buying & optimization dashboard"
                 width={600}
                 height={380}
                 className="h-64 w-full object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(11,99,246,0.12) 0%, rgba(7,22,51,0.7) 100%)",
-                }}
               />
             </div>
           </div>
@@ -362,16 +330,16 @@ export default function ServicesPage() {
                 key={item.title}
                 variant="E7"
                 index={idx}
-                stagger={0.1}
+                stagger={0.08}
                 className={idx === 4 ? "sm:col-span-2" : ""}
               >
-                <TileHoverCard hover="H1" accentColor="#0B63F6" className="h-full rounded-2xl">
-                  <div className="flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
-                    <div className="theme-icon-chip mb-4 flex h-11 w-11 items-center justify-center rounded-xl">
+                <TileHoverCard hover="H1" accentColor="#F07A1A" className="h-full rounded-[20px]">
+                  <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-sm">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                       <MediaBuyingMicroIcon index={idx} />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-[#0A1F44]">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-[#475569]">{item.description}</p>
+                    <h3 className="font-heading text-lg font-bold text-[#17171A]">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{item.description}</p>
                   </div>
                 </TileHoverCard>
               </TileEntrance>
@@ -380,69 +348,61 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      {/* 6. WHITE: Campaign Management StickyStory + Progress Line + Counting Numbers */}
-      <Section id={page.campaignManagement.id} variant="white" className="scroll-mt-32">
+      {/* 5. CREAM-100: Campaign Management StickyStory */}
+      <Section id={page.campaignManagement.id} variant="slate" className="scroll-mt-32">
         <SectionHeading
           eyebrow={page.campaignManagement.eyebrow}
           title={page.campaignManagement.title}
           subtext={page.campaignManagement.subtitle}
-          className="mb-14"
+          className="mb-12"
         />
         <CampaignStickyCounter
           steps={page.campaignManagement.steps.map((s, idx) => ({
             number: s.number,
             title: s.title,
             description: s.description,
-            image: MGMT_IMAGES[idx % MGMT_IMAGES.length] ?? "/media/brand-team.jpg",
+            image: MGMT_IMAGES[idx % MGMT_IMAGES.length] ?? "/media/home-hero.webp",
             imageAlt: `${s.title} — Campaign Management`,
           }))}
         />
       </Section>
 
-      {/* 7. SOFT TINTED: CPI Secondary Spotlight — E3 flip + H8 shine + micro-icons */}
-      <Section id={page.cpiSection.id} variant="tinted" className="scroll-mt-32">
-        <div className="overflow-hidden rounded-3xl border border-[#DCE9FF] bg-white shadow-xl">
+      {/* 6. CREAM-50: CPI Secondary Feature Split (Dark Left + Light Cards Right) */}
+      <Section id={page.cpiSection.id} variant="white" className="scroll-mt-32">
+        <div className="overflow-hidden rounded-[24px] border border-[#EFE4D8] bg-white shadow-md">
           <div className="grid lg:grid-cols-12">
-            <div className="relative min-h-[240px] lg:col-span-4">
-              <Image
-                src="/media/brand-media-buying.jpg"
-                alt="Mobile app install CPI secondary service"
-                fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover"
-              />
+            <div className="relative overflow-hidden bg-[#17171A] p-8 text-white lg:col-span-4">
               <div
                 aria-hidden="true"
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(7,22,51,0.62) 0%, rgba(7,22,51,0.45) 100%)",
-                }}
+                className="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full opacity-35 blur-[80px]"
+                style={{ background: "radial-gradient(circle, #F07A1A 0%, transparent 70%)" }}
               />
-              <div className="relative z-10 flex h-full flex-col justify-between p-7 text-white">
-                <Badge variant="blue" className="w-fit border-white/30 bg-white/95 text-[#0A52CC]">
+              <div className="relative flex h-full flex-col justify-between">
+                <Badge variant="orange" className="w-fit">
                   {page.cpiSection.badge}
                 </Badge>
                 <div className="mt-8">
                   <h2 className="font-heading text-2xl font-extrabold text-white">
                     {page.cpiSection.title}
                   </h2>
+                  <p className="mt-3 text-sm leading-6 text-[#B9B3AC]">
+                    {page.cpiSection.description}
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className="p-8 lg:col-span-8">
-              <p className="text-base leading-7 text-[#475569]">{page.cpiSection.description}</p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-3">
                 {page.cpiSection.features.map((f, idx) => (
-                  <TileEntrance key={f.title} variant="E3" index={idx} stagger={0.12}>
-                    <TileHoverCard hover="H8" accentColor="#0B63F6" className="h-full rounded-2xl">
-                      <div className="flex h-full flex-col rounded-2xl border border-[#DCE9FF] bg-[#EEF4FF]/45 p-5">
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B63F6]/15 text-[#0A52CC]">
+                  <TileEntrance key={f.title} variant="E3" index={idx} stagger={0.1}>
+                    <TileHoverCard hover="H8" accentColor="#F07A1A" className="h-full rounded-[20px]">
+                      <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-[#FBF6F0] p-5">
+                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                           <CpiFeatureMicroIcon index={idx} />
                         </div>
-                        <h3 className="font-heading text-base font-bold text-[#0A1F44]">{f.title}</h3>
-                        <p className="mt-1.5 text-sm leading-6 text-[#475569]">{f.description}</p>
+                        <h3 className="font-heading text-base font-bold text-[#17171A]">{f.title}</h3>
+                        <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{f.description}</p>
                       </div>
                     </TileHoverCard>
                   </TileEntrance>
@@ -459,56 +419,26 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      {/* 7. FAQ */}
-      <Section variant="white">
+      {/* 7. CREAM-100: FAQ */}
+      <Section variant="slate">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} />
           </div>
           <div className="lg:col-span-8">
-            <FAQAccordion items={page.faq.items} withJsonLd />
+            <FAQAccordion items={page.faq.items} withJsonLd defaultOpenFirst />
           </div>
         </div>
       </Section>
 
-      {/* 8. FULL-WIDTH PARALLAX CTA BAND */}
-      <section className="relative overflow-hidden py-24 text-center text-white">
-        <ParallaxImage
-          src="/media/brand-media-buying.jpg"
-          alt="Launch a US CPL campaign"
-          className="absolute inset-0"
-          imageClassName="opacity-45"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(7,22,51,0.72) 0%, rgba(7,22,51,0.56) 55%, rgba(7,22,51,0.68) 100%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-2xl px-4">
-          <RevealText
-            as="h2"
-            text={page.finalCta.title}
-            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
-          />
-          <p className="mt-4 text-base leading-7 text-slate-100 sm:text-lg">
-            {page.finalCta.subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton href={page.finalCta.primaryButton.href} variant="amber">
-              {page.finalCta.primaryButton.label}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </MagneticButton>
-            {page.finalCta.secondaryButton && (
-              <MagneticButton href={page.finalCta.secondaryButton.href} variant="outline-light">
-                {page.finalCta.secondaryButton.label}
-              </MagneticButton>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* 8. DARK INK-950 CTA BAND */}
+      <CTABand
+        title={page.finalCta.title}
+        highlight="CPL"
+        subtitle={page.finalCta.subtitle}
+        primaryButton={page.finalCta.primaryButton}
+        secondaryButton={page.finalCta.secondaryButton}
+      />
     </PageTheme>
   );
 }

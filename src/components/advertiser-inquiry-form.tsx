@@ -58,15 +58,15 @@ export function AdvertiserInquiryForm({
     return (
       <div
         role="status"
-        className="rounded-3xl border border-[#DCE9FF] bg-[#EEF4FF] p-8 text-center sm:p-12"
+        className="rounded-3xl border border-[#FDE6D0] bg-[#F5ECE1] p-8 text-center sm:p-12"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0B63F6]/15 text-[#0B63F6]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F07A1A]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#0A1F44]">
+        <h3 className="mt-4 font-heading text-2xl font-extrabold text-[#17171A]">
           {content.successTitle}
         </h3>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#334155]">
+        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#3F3B36]">
           {content.successMessage}
         </p>
       </div>
@@ -179,7 +179,7 @@ export function AdvertiserInquiryForm({
         <div className="space-y-2.5">
           <div>
             <Label>{content.fields.verticals.label}</Label>
-            <p className="mt-1 text-xs text-[#64748B]">{content.fields.verticals.helper}</p>
+            <p className="mt-1 text-xs text-[#756E66]">{content.fields.verticals.helper}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {verticals.map((v) => {
@@ -194,14 +194,14 @@ export function AdvertiserInquiryForm({
                     "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all",
                     active
                       ? "shadow-sm"
-                      : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0B63F6]"
+                      : "border-[#D8CCC0] bg-white text-[#3F3B36] hover:border-[#F07A1A]"
                   )}
                   style={
                     active
                       ? {
                           backgroundColor: hexToRgba(v.color, 0.14),
                           borderColor: v.color,
-                          color: "#0A1F44",
+                          color: "#17171A",
                         }
                       : undefined
                   }
@@ -232,7 +232,7 @@ export function AdvertiserInquiryForm({
               name="monthlyVolume"
               required
               defaultValue=""
-              className="flex h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-sm text-[#0A1F44] focus-visible:border-[#0B63F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63F6]/20"
+              className="flex h-11 w-full rounded-xl border border-[#D8CCC0] bg-white px-4 py-2 text-sm text-[#17171A] focus-visible:border-[#F07A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F07A1A]/20"
             >
               <option value="">{content.fields.monthlyVolume.placeholder}</option>
               {content.fields.monthlyVolume.options.map((opt) => (
@@ -279,12 +279,12 @@ export function AdvertiserInquiryForm({
         </div>
 
         <div className="space-y-1.5">
-          <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#475569]">
+          <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#5B5650]">
             <input
               type="checkbox"
               name="consent"
               required
-              className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#0B63F6] focus:ring-[#0B63F6]"
+              className="mt-0.5 h-4 w-4 rounded border-[#D8CCC0] text-[#F07A1A] focus:ring-[#F07A1A]"
             />
             <span>{content.fields.consent.label}</span>
           </label>

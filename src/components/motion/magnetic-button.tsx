@@ -6,9 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Consistent MagneticButton mapped to the single Navy + Electric Blue pill button system:
- * - Primary ("amber" / "theme"): solid electric blue #0B63F6, white text, hover #0A52CC + lift
- * - Secondary ("outline-light"): white outline on dark navy, hover fills navy-700
+ * Consistent MagneticButton (10px radius, orange gradient primary / white outline dark secondary):
  */
 export function MagneticButton({
   href,
@@ -40,17 +38,17 @@ export function MagneticButton({
   }
 
   const innerClasses = cn(
-    "group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-7 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63F6] focus-visible:ring-offset-2 sm:text-base",
+    "group relative inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-[10px] px-6 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F07A1A] focus-visible:ring-offset-2",
     variant === "outline-light"
-      ? "border border-white/80 bg-transparent text-white hover:border-white hover:bg-[#1E3A6E] hover:-translate-y-0.5"
-      : "bg-[#0B63F6] text-white shadow-[0_8px_20px_-8px_rgba(11,99,246,0.55)] hover:bg-[#0A52CC] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(11,99,246,0.65)]",
+      ? "border border-white/75 bg-transparent text-white hover:border-white hover:bg-white/10 hover:-translate-y-0.5"
+      : "bg-[linear-gradient(135deg,#F7A23B_0%,#E8661A_100%)] text-white shadow-[0_8px_20px_-8px_rgba(240,122,26,0.5)] hover:bg-[#DB6410] hover:bg-none hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-6px_rgba(240,122,26,0.65)]",
     className
   );
 
   const shine = (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
     />
   );
 
