@@ -2,15 +2,18 @@ import Image from "next/image";
 
 /**
  * Static right-side visual for the Home page hero:
+ * - Modern asymmetric rounded frame (soft leaf/editorial silhouette: large top-left & bottom-right curves)
  * - Zero animations (no float, tilt, zoom, shine, pulse, or scroll effects)
- * - Soft radial orange glow behind the photo blending smoothly into #0E0E10
- * - Large thin orange outline of the Converz Media C-arrow logo icon (~12% opacity)
+ * - Large thin orange outline of the Converz Media C-arrow logo icon (~12% opacity) behind the photo
  * - Two small orange dot grids (top-right & bottom-left, ~25% opacity, edge-faded)
- * - 3 thin orange parallel lines matching the slanted frame angle
- * - Offset secondary slanted outline (18px right & down, 40% opacity)
- * - Crisp, even SVG slanted border over the static team photo
+ * - 3 thin subtle orange accent lines matching the frame geometry
+ * - Offset secondary outline shifted 18px right & down (12px on mobile), thin orange, 40% opacity
+ * - Crisp, even 1.5px orange border + soft orange shadow underneath
  */
 export function HomeHeroVisual() {
+  const frameRadius =
+    "rounded-tr-[24px] rounded-bl-[24px] rounded-tl-[72px] rounded-br-[72px] sm:rounded-tl-[96px] sm:rounded-br-[96px]";
+
   return (
     <div className="relative mx-auto w-full max-w-[600px] pb-6 pr-5 pt-4 sm:pb-8 sm:pr-7 sm:pt-6">
       {/* Large, thin outline of the logo icon (half C + sharp arrow) behind the photo */}
@@ -62,49 +65,34 @@ export function HomeHeroVisual() {
         }}
       />
 
-      {/* 3 thin orange lines matching the exact angle of the slanted sides (54/420 slope) */}
+      {/* 3 thin orange vertical-edge accent lines aligned with the frame */}
       <svg
         aria-hidden="true"
         viewBox="0 0 640 460"
         fill="none"
-        className="pointer-events-none absolute -inset-x-6 -inset-y-4 hidden h-[calc(100%+2rem)] w-[calc(100%+3rem)] lg:block"
+        className="pointer-events-none absolute -inset-x-5 -inset-y-4 hidden h-[calc(100%+2rem)] w-[calc(100%+2.5rem)] lg:block"
       >
-        <line x1="68" y1="0" x2="10" y2="460" stroke="#F07A1A" strokeOpacity="0.24" strokeWidth="1" />
-        <line x1="56" y1="0" x2="-2" y2="460" stroke="#F07A1A" strokeOpacity="0.14" strokeWidth="1" />
-        <line x1="636" y1="0" x2="578" y2="460" stroke="#F07A1A" strokeOpacity="0.22" strokeWidth="1" />
+        <line x1="12" y1="88" x2="12" y2="420" stroke="#F07A1A" strokeOpacity="0.22" strokeWidth="1" />
+        <line x1="2" y1="124" x2="2" y2="440" stroke="#F07A1A" strokeOpacity="0.12" strokeWidth="1" />
+        <line x1="632" y1="24" x2="632" y2="332" stroke="#F07A1A" strokeOpacity="0.2" strokeWidth="1" />
       </svg>
 
-      {/* Main slanted photo wrapper with soft orange drop shadow */}
+      {/* Main photo wrapper with soft orange drop shadow */}
       <div
         className="relative"
         style={{
           filter: "drop-shadow(0 26px 46px rgba(240, 122, 26, 0.2))",
         }}
       >
-        {/* Secondary slanted outline shifted 18px right and 18px down (thin orange, 40% opacity) */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 600 420"
-          preserveAspectRatio="none"
-          fill="none"
-          className="pointer-events-none absolute inset-0 h-full w-full translate-x-[12px] translate-y-[12px] sm:translate-x-[18px] sm:translate-y-[18px]"
-        >
-          <polygon
-            points="54,1 599,1 546,419 1,419"
-            stroke="#F07A1A"
-            strokeOpacity="0.4"
-            strokeWidth="1.25"
-            vectorEffect="non-scaling-stroke"
-            strokeLinejoin="round"
-          />
-        </svg>
-
-        {/* Static slanted photo container */}
+        {/* Secondary outline behind it, shifted 18px right & down (12px on mobile), 40% opacity */}
         <div
-          className="relative h-[240px] w-full overflow-hidden bg-[#17171A] sm:h-[340px] lg:h-[400px]"
-          style={{
-            clipPath: "polygon(9% 0%, 100% 0%, 91% 100%, 0% 100%)",
-          }}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 translate-x-[12px] translate-y-[12px] border border-[#F07A1A]/40 sm:translate-x-[18px] sm:translate-y-[18px] ${frameRadius}`}
+        />
+
+        {/* Static asymmetric rounded photo frame with crisp, even 1.5px orange border */}
+        <div
+          className={`relative h-[240px] w-full overflow-hidden border-[1.5px] border-[#F07A1A]/85 bg-[#17171A] sm:h-[340px] lg:h-[400px] ${frameRadius}`}
         >
           <Image
             src="/media/home-hero.webp"
@@ -115,24 +103,6 @@ export function HomeHeroVisual() {
             className="object-cover object-center"
           />
         </div>
-
-        {/* Even, thin orange SVG border tracing the exact same slanted polygon */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 600 420"
-          preserveAspectRatio="none"
-          fill="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        >
-          <polygon
-            points="54,1 599,1 546,419 1,419"
-            stroke="#F07A1A"
-            strokeOpacity="0.85"
-            strokeWidth="1.5"
-            vectorEffect="non-scaling-stroke"
-            strokeLinejoin="round"
-          />
-        </svg>
       </div>
     </div>
   );
