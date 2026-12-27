@@ -647,10 +647,40 @@
   }
 }
 
+/* ---------------- PremiumCard Unified Hover Helpers ---------------- */
+.premium-card .premium-card-photo {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.premium-card:hover .premium-card-photo {
+  transform: scale(1.05);
+}
+
+.premium-card .premium-card-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.premium-card:hover .premium-card-arrow {
+  transform: translateX(6px);
+}
+
+.premium-card .premium-card-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.premium-card:hover .premium-card-icon {
+  transform: scale(1.1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logo-fade-in,
   .hero-card-float,
   .orange-glow-breathe {
     animation: none;
+  }
+  .premium-card:hover .premium-card-photo,
+  .premium-card:hover .premium-card-arrow,
+  .premium-card:hover .premium-card-icon {
+    transform: none !important;
   }
 }

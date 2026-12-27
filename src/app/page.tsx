@@ -31,6 +31,7 @@ import {
 } from "@/components/motion/tiles";
 import { ReportingTrendCard } from "@/components/home/reporting-trend-card";
 import { HomeHeroVisual } from "@/components/home/hero-visual";
+import { CountUpNumber, PremiumCard } from "@/components/motion/premium-card";
 import { FAQAccordion } from "@/components/sections";
 import { getAllVerticals, getHomePageContent } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
@@ -185,9 +186,9 @@ export default function HomePage() {
               {page.services.primary.highlights.map((item, idx) => {
                 const Icon = CPL_ICONS[idx % CPL_ICONS.length] ?? Target;
                 return (
-                  <TileEntrance key={item.title} variant="E2" index={idx} stagger={0.08}>
-                    <div className="group flex h-full items-start gap-4 rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-[0_1px_2px_rgba(14,14,16,0.04),0_10px_28px_-14px_rgba(14,14,16,0.08)] transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_18px_36px_-16px_rgba(240,122,26,0.22)]">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410] transition-transform duration-200 group-hover:scale-105">
+                  <PremiumCard key={item.title} index={idx} tone="light" radiusClass="rounded-[20px]">
+                    <div className="flex h-full items-start gap-4 rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-[0_1px_2px_rgba(14,14,16,0.04),0_10px_28px_-14px_rgba(14,14,16,0.08)]">
+                      <span className="premium-card-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
@@ -199,7 +200,7 @@ export default function HomePage() {
                         </p>
                       </div>
                     </div>
-                  </TileEntrance>
+                  </PremiumCard>
                 );
               })}
             </div>
@@ -240,48 +241,38 @@ export default function HomePage() {
                   );
 
                 return (
-                  <TileEntrance
+                  <PremiumCard
                     key={item.title}
-                    variant={entrances[idx] ?? "E1"}
                     index={idx}
-                    stagger={0.09}
+                    tone="dark"
+                    radiusClass="rounded-[20px]"
                     className="w-[240px] shrink-0 lg:w-auto"
                   >
-                    <TileHoverCard
-                      hover={hovers[idx] ?? "H5"}
-                      accentColor="#F07A1A"
-                      className="h-full rounded-[20px] shadow-md"
-                    >
-                      <div className="group relative flex min-h-[250px] h-full flex-col justify-between overflow-hidden rounded-[20px] border border-[#232326] bg-[#17171A] p-5">
-                        <Image
-                          src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/channel-social.webp"}
-                          alt={item.title}
-                          fill
-                          sizes="(max-width: 1024px) 240px, 22vw"
-                          className="tile-h5-img object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/92 via-[#0E0E10]/48 to-[#0E0E10]/20"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -bottom-12 -right-12 h-32 w-32 rounded-full bg-[#F07A1A]/25 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                        />
-                        <div className="relative z-10 flex h-11 w-fit items-center justify-center rounded-xl border border-[#F07A1A]/40 bg-[#0E0E10]/65 px-2.5 text-[#F7A23B] backdrop-blur-sm">
-                          {iconNode}
-                        </div>
-                        <div className="relative z-10 mt-10">
-                          <h3 className="font-heading text-base font-bold leading-snug text-white">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#B9B3AC]">
-                            {item.description}
-                          </p>
-                        </div>
+                    <div className="relative flex min-h-[250px] h-full flex-col justify-between overflow-hidden rounded-[20px] border border-[#232326] bg-[#17171A] p-5">
+                      <Image
+                        src={TRAFFIC_IMAGES[idx % TRAFFIC_IMAGES.length] ?? "/media/channel-social.webp"}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 1024px) 240px, 22vw"
+                        className="premium-card-photo object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/92 via-[#0E0E10]/48 to-[#0E0E10]/20"
+                      />
+                      <div className="relative z-10 flex h-11 w-fit items-center justify-center rounded-xl border border-[#F07A1A]/40 bg-[#0E0E10]/65 px-2.5 text-[#F7A23B] backdrop-blur-sm">
+                        {iconNode}
                       </div>
-                    </TileHoverCard>
-                  </TileEntrance>
+                      <div className="relative z-10 mt-10">
+                        <h3 className="font-heading text-base font-bold leading-snug text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#B9B3AC]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </PremiumCard>
                 );
               })}
             </div>
@@ -320,17 +311,17 @@ export default function HomePage() {
               const Icon = getIcon(v.icon);
               const img = VERTICAL_BACKDROPS[v.slug] ?? "/media/vertical-auto-insurance.webp";
               return (
-                <TileEntrance key={v.slug} variant="E6" index={idx} stagger={0.08}>
+                <PremiumCard key={v.slug} index={idx} tone="dark" radiusClass="rounded-[22px]">
                   <Link
                     href={`/verticals/${v.slug}`}
-                    className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-[22px] border border-[#232326] bg-[#17171A] p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_22px_40px_-16px_rgba(240,122,26,0.3)]"
+                    className="relative flex h-[220px] flex-col justify-end overflow-hidden rounded-[22px] border border-[#232326] bg-[#17171A] p-5"
                   >
                     <Image
                       src={img}
                       alt={v.name}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-108"
+                      className="premium-card-photo object-cover"
                     />
                     <div
                       aria-hidden="true"
@@ -338,19 +329,19 @@ export default function HomePage() {
                     />
                     <div className="relative z-10 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F07A1A]/20 text-[#F7A23B] backdrop-blur-sm">
+                        <span className="premium-card-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F07A1A]/20 text-[#F7A23B] backdrop-blur-sm">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <h3 className="truncate font-heading text-base font-bold text-white">
                           {v.name}
                         </h3>
                       </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#0E0E10]/55 text-white transition-colors group-hover:border-[#F07A1A] group-hover:bg-[#F07A1A]">
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#0E0E10]/55 text-white">
+                        <ArrowRight className="premium-card-arrow h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
                   </Link>
-                </TileEntrance>
+                </PremiumCard>
               );
             })}
           </div>
@@ -398,36 +389,32 @@ export default function HomePage() {
               {page.process.steps.map((step, idx) => {
                 const Icon = PROCESS_ICONS[idx % PROCESS_ICONS.length] ?? ClipboardList;
                 return (
-                  <TileEntrance
-                    key={step.number}
-                    variant="E13"
-                    index={idx}
-                    stagger={0.1}
-                    className="relative"
-                  >
-                    <div className="flex h-full flex-col rounded-2xl border border-[#EFE4D8] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A]">
-                      <div className="mb-3 flex items-center justify-between">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="font-mono text-xs font-bold text-[#F07A1A]">
-                          {step.number}
-                        </span>
+                  <div key={step.number} className="relative">
+                    <PremiumCard index={idx} tone="light" radiusClass="rounded-[20px]">
+                      <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-5 shadow-sm">
+                        <div className="mb-3 flex items-center justify-between">
+                          <span className="premium-card-icon flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="font-mono text-xs font-bold text-[#F07A1A]">
+                            <CountUpNumber value={step.number} />
+                          </span>
+                        </div>
+                        <h3 className="font-heading text-base font-bold text-[#17171A]">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-5 text-[#5B5650]">
+                          {step.description}
+                        </p>
                       </div>
-                      <h3 className="font-heading text-base font-bold text-[#17171A]">
-                        {step.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-5 text-[#5B5650]">
-                        {step.description}
-                      </p>
-                    </div>
+                    </PremiumCard>
                     {idx < page.process.steps.length - 1 && (
                       <ArrowRight
                         aria-hidden="true"
                         className="absolute -right-3 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-[#F07A1A] lg:block"
                       />
                     )}
-                  </TileEntrance>
+                  </div>
                 );
               })}
             </div>
@@ -440,8 +427,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Left Dark Card */}
-            <TileEntrance variant="E12" direction="left" className="lg:col-span-6">
-              <div className="relative h-full overflow-hidden rounded-[24px] border border-[#232326] bg-[#17171A] p-7 text-white shadow-[0_24px_60px_-24px_rgba(14,14,16,0.45)] sm:p-9">
+            <PremiumCard index={0} tone="dark" radiusClass="rounded-[24px]" className="lg:col-span-6">
+              <div className="relative h-full overflow-hidden rounded-[24px] border border-[#232326] bg-[#17171A] p-7 text-white sm:p-9">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full opacity-35 blur-[85px]"
@@ -473,11 +460,11 @@ export default function HomePage() {
                   </ul>
                 </div>
               </div>
-            </TileEntrance>
+            </PremiumCard>
 
             {/* Right Light Card */}
-            <TileEntrance variant="E12" direction="right" index={1} className="lg:col-span-6">
-              <div className="grid h-full gap-6 rounded-[24px] border border-[#EFE4D8] bg-[#F5ECE1] p-7 shadow-sm sm:grid-cols-12 sm:items-center sm:p-9">
+            <PremiumCard index={1} tone="light" radiusClass="rounded-[24px]" className="lg:col-span-6">
+              <div className="grid h-full gap-6 rounded-[24px] border border-[#EFE4D8] bg-[#F5ECE1] p-7 sm:grid-cols-12 sm:items-center sm:p-9">
                 <div className="sm:col-span-6">
                   <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#DB6410]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#F07A1A]" aria-hidden="true" />
@@ -495,7 +482,7 @@ export default function HomePage() {
                   <ReportingTrendCard labels={page.reporting.mockup.channelLabels} />
                 </div>
               </div>
-            </TileEntrance>
+            </PremiumCard>
           </div>
         </div>
       </section>
@@ -517,58 +504,62 @@ export default function HomePage() {
 
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
               {/* Dark Advertisers Card */}
-              <div className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#232326] bg-[#17171A] p-7 text-white shadow-lg">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full opacity-40 blur-[70px]"
-                  style={{ background: "radial-gradient(circle, #F07A1A 0%, transparent 70%)" }}
-                />
-                <div className="relative">
-                  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B]">
-                    <Handshake className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-heading text-xl font-extrabold text-white">For Advertisers</h3>
-                  <p className="mt-1 text-xs font-semibold text-[#F7A23B]">
-                    {page.partners.advertiser.title}
-                  </p>
-                  <p className="mt-3 text-sm leading-6 text-[#B9B3AC]">
-                    {page.partners.advertiser.description}
-                  </p>
+              <PremiumCard index={0} tone="dark" radiusClass="rounded-[22px]">
+                <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-[#232326] bg-[#17171A] p-7 text-white">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full opacity-40 blur-[70px]"
+                    style={{ background: "radial-gradient(circle, #F07A1A 0%, transparent 70%)" }}
+                  />
+                  <div className="relative">
+                    <span className="premium-card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B]">
+                      <Handshake className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-heading text-xl font-extrabold text-white">For Advertisers</h3>
+                    <p className="mt-1 text-xs font-semibold text-[#F7A23B]">
+                      {page.partners.advertiser.title}
+                    </p>
+                    <p className="mt-3 text-sm leading-6 text-[#B9B3AC]">
+                      {page.partners.advertiser.description}
+                    </p>
+                  </div>
+                  <div className="relative mt-6">
+                    <MagneticButton href={page.partners.advertiser.cta.href} variant="theme">
+                      {page.partners.advertiser.cta.label}
+                      <ArrowRight className="premium-card-arrow h-4 w-4" aria-hidden="true" />
+                    </MagneticButton>
+                  </div>
                 </div>
-                <div className="relative mt-6">
-                  <MagneticButton href={page.partners.advertiser.cta.href} variant="theme">
-                    {page.partners.advertiser.cta.label}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </MagneticButton>
-                </div>
-              </div>
+              </PremiumCard>
 
               {/* Light Publishers Card */}
-              <div className="flex flex-col justify-between rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A]">
-                <div>
-                  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
-                    <Layers className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-heading text-xl font-extrabold text-[#17171A]">
-                    For Publishers
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#DB6410]">
-                    {page.partners.publisher.title}
-                  </p>
-                  <p className="mt-3 text-sm leading-6 text-[#5B5650]">
-                    {page.partners.publisher.description}
-                  </p>
+              <PremiumCard index={1} tone="light" radiusClass="rounded-[22px]">
+                <div className="flex h-full flex-col justify-between rounded-[22px] border border-[#EFE4D8] bg-white p-7">
+                  <div>
+                    <span className="premium-card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                      <Layers className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-heading text-xl font-extrabold text-[#17171A]">
+                      For Publishers
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-[#DB6410]">
+                      {page.partners.publisher.title}
+                    </p>
+                    <p className="mt-3 text-sm leading-6 text-[#5B5650]">
+                      {page.partners.publisher.description}
+                    </p>
+                  </div>
+                  <div className="mt-6">
+                    <Link
+                      href={page.partners.publisher.cta.href}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-[#F07A1A] bg-transparent px-6 text-sm font-semibold text-[#DB6410] transition-colors hover:bg-[#FDE6D0]"
+                    >
+                      {page.partners.publisher.cta.label}
+                      <ArrowRight className="premium-card-arrow h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-                <div className="mt-6">
-                  <Link
-                    href={page.partners.publisher.cta.href}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-[#F07A1A] bg-transparent px-6 text-sm font-semibold text-[#DB6410] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDE6D0]"
-                  >
-                    {page.partners.publisher.cta.label}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
+              </PremiumCard>
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Check, XCircle } from "lucide-react";
 import { DarkPageHero } from "@/components/dark-page-hero";
 import { PageTheme } from "@/components/page-theme";
+import { PremiumCard } from "@/components/motion/premium-card";
 import { PublisherRegistrationForm } from "@/components/publisher-registration-form";
 import {
   PublisherBenefitIcon,
@@ -62,25 +63,23 @@ export default function PublishersPage() {
                     ? "md:col-span-6 lg:col-span-3"
                     : "md:col-span-6 lg:col-span-4";
             return (
-              <TileEntrance
+              <PremiumCard
                 key={item.title}
-                variant="E10"
                 index={idx}
-                stagger={0.08}
+                tone="light"
+                radiusClass="rounded-[22px]"
                 className={span}
               >
-                <TileHoverCard hover="H10" accentColor="#F07A1A" className="h-full rounded-[22px]">
-                  <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:border-[#F07A1A]">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
-                      <PublisherBenefitIcon index={idx} />
-                    </div>
-                    <h3 className="mt-5 font-heading text-lg font-bold text-[#17171A]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-[#5B5650]">{item.description}</p>
+                <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7">
+                  <div className="premium-card-icon flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                    <PublisherBenefitIcon index={idx} />
                   </div>
-                </TileHoverCard>
-              </TileEntrance>
+                  <h3 className="mt-5 font-heading text-lg font-bold text-[#17171A]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#5B5650]">{item.description}</p>
+                </div>
+              </PremiumCard>
             );
           })}
         </div>

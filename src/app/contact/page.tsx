@@ -7,6 +7,7 @@ import { DarkPageHero } from "@/components/dark-page-hero";
 import { Button } from "@/components/ui/button";
 import { PageTheme } from "@/components/page-theme";
 import { ContactForm } from "@/components/contact-form";
+import { PremiumCard } from "@/components/motion/premium-card";
 import {
   ContactEnvelopeIcon,
   ContactSocialPop,
@@ -103,9 +104,9 @@ export default async function ContactPage({
       {/* 2. CREAM-50: Contact Channel Cards */}
       <Section variant="white">
         <div className={`grid gap-6 ${whatsappConfigured ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-          <TileEntrance variant="E5" index={0} stagger={0.1}>
-            <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_18px_36px_-16px_rgba(240,122,26,0.22)]">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+          <PremiumCard index={0} tone="light" radiusClass="rounded-[22px]">
+            <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7">
+              <div className="premium-card-icon flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                 <ContactEnvelopeIcon />
               </div>
               <h2 className="mt-5 font-heading text-xl font-bold text-[#17171A]">
@@ -120,12 +121,12 @@ export default async function ContactPage({
                 </Button>
               </div>
             </div>
-          </TileEntrance>
+          </PremiumCard>
 
           {whatsappConfigured && (
-            <TileEntrance variant="E5" index={1} stagger={0.1}>
-              <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_18px_36px_-16px_rgba(240,122,26,0.22)]">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+            <PremiumCard index={1} tone="light" radiusClass="rounded-[22px]">
+              <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7">
+                <div className="premium-card-icon flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                   <ContactTypingBubbleIcon />
                 </div>
                 <h2 className="mt-5 font-heading text-xl font-bold text-[#17171A]">
@@ -142,12 +143,12 @@ export default async function ContactPage({
                   </Button>
                 </div>
               </div>
-            </TileEntrance>
+            </PremiumCard>
           )}
 
-          <TileEntrance variant="E5" index={whatsappConfigured ? 2 : 1} stagger={0.1}>
-            <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_18px_36px_-16px_rgba(240,122,26,0.22)]">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+          <PremiumCard index={whatsappConfigured ? 2 : 1} tone="light" radiusClass="rounded-[22px]">
+            <div className="flex h-full flex-col rounded-[22px] border border-[#EFE4D8] bg-white p-7">
+              <div className="premium-card-icon flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
                 <ContactTypingBubbleIcon />
               </div>
               <h2 className="mt-5 font-heading text-xl font-bold text-[#17171A]">
@@ -173,7 +174,7 @@ export default async function ContactPage({
                 ))}
               </div>
             </div>
-          </TileEntrance>
+          </PremiumCard>
         </div>
       </Section>
 

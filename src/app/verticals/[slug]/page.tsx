@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check, ShieldCheck, Users } from "lucide-react";
 import { DarkPageHero } from "@/components/dark-page-hero";
 import { PageTheme } from "@/components/page-theme";
+import { PremiumCard } from "@/components/motion/premium-card";
 import { VerticalLeadFlow } from "@/components/verticals/vertical-lead-flow";
 import { CTABand, FAQAccordion, Section, SectionHeading } from "@/components/sections";
 import { getAllVerticals, getSiteContent, getVerticalBySlug } from "@/lib/content";
@@ -138,7 +139,7 @@ export default async function VerticalDetailPage({
           title={`Lead types & qualification fields for ${vertical.shortName}.`}
         />
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-[22px] border border-[#EFE4D8] bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F07A1A]">
+          <div className="rounded-[22px] border border-[#EFE4D8] bg-white p-7">
             <h3 className="font-heading text-lg font-bold text-[#17171A]">Lead Types</h3>
             <ul className="mt-4 space-y-3">
               {vertical.leadTypes.map((item) => (
@@ -176,23 +177,22 @@ export default async function VerticalDetailPage({
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {vertical.trafficSources.slice(0, 4).map((src, idx) => (
-            <div
-              key={src}
-              className="group relative flex h-[170px] flex-col justify-end overflow-hidden rounded-[20px] border border-[#232326] bg-[#17171A] p-5 shadow-md"
-            >
-              <Image
-                src={CHANNEL_IMGS[idx % CHANNEL_IMGS.length] ?? "/media/channel-social.webp"}
-                alt={src}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/92 via-[#0E0E10]/45 to-[#0E0E10]/15"
-              />
-              <p className="relative z-10 font-heading text-sm font-bold text-white">{src}</p>
-            </div>
+            <PremiumCard key={src} index={idx} tone="dark" radiusClass="rounded-[20px]">
+              <div className="relative flex h-[170px] flex-col justify-end overflow-hidden rounded-[20px] border border-[#232326] bg-[#17171A] p-5">
+                <Image
+                  src={CHANNEL_IMGS[idx % CHANNEL_IMGS.length] ?? "/media/channel-social.webp"}
+                  alt={src}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="premium-card-photo object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/92 via-[#0E0E10]/45 to-[#0E0E10]/15"
+                />
+                <p className="relative z-10 font-heading text-sm font-bold text-white">{src}</p>
+              </div>
+            </PremiumCard>
           ))}
         </div>
 
@@ -306,40 +306,41 @@ export default async function VerticalDetailPage({
       <Section variant="slate">
         <SectionHeading eyebrow="More Verticals" title="Explore Related US Verticals" />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {otherVerticals.map((other) => {
+          {otherVerticals.map((other, idx) => {
             const OtherIcon = getIcon(other.icon);
             const img = VERTICAL_HERO_FALLBACKS[other.slug] ?? "/media/vertical-auto-insurance.webp";
             return (
-              <Link
-                key={other.slug}
-                href={`/verticals/${other.slug}`}
-                className="group relative flex h-[200px] flex-col justify-end overflow-hidden rounded-[22px] border border-[#232326] bg-[#17171A] p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-[#F07A1A] hover:shadow-[0_20px_38px_-16px_rgba(240,122,26,0.3)]"
-              >
-                <Image
-                  src={img}
-                  alt={other.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-108"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/94 via-[#0E0E10]/38 to-transparent"
-                />
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F07A1A]/20 text-[#F7A23B] backdrop-blur-sm">
-                      <OtherIcon className="h-4 w-4" aria-hidden="true" />
+              <PremiumCard key={other.slug} index={idx} tone="dark" radiusClass="rounded-[22px]">
+                <Link
+                  href={`/verticals/${other.slug}`}
+                  className="relative flex h-[200px] flex-col justify-end overflow-hidden rounded-[22px] border border-[#232326] bg-[#17171A] p-5"
+                >
+                  <Image
+                    src={img}
+                    alt={other.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="premium-card-photo object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0E0E10]/94 via-[#0E0E10]/38 to-transparent"
+                  />
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="premium-card-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F07A1A]/20 text-[#F7A23B] backdrop-blur-sm">
+                        <OtherIcon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <h3 className="truncate font-heading text-sm font-bold text-white">
+                        {other.name}
+                      </h3>
+                    </div>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#0E0E10]/60 text-white">
+                      <ArrowRight className="premium-card-arrow h-4 w-4" aria-hidden="true" />
                     </span>
-                    <h3 className="truncate font-heading text-sm font-bold text-white">
-                      {other.name}
-                    </h3>
                   </div>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#0E0E10]/60 text-white transition-colors group-hover:border-[#F07A1A] group-hover:bg-[#F07A1A]">
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
+                </Link>
+              </PremiumCard>
             );
           })}
         </div>

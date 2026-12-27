@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Check, ShieldCheck } from "lucide-react";
 import { DarkPageHero } from "@/components/dark-page-hero";
 import { PageTheme } from "@/components/page-theme";
+import { PremiumCard } from "@/components/motion/premium-card";
 import {
   PublisherStandardIcon,
   QualityVerticalPipeline,
@@ -76,17 +77,16 @@ export default function QualityCompliancePage() {
 
             {confirmedCommitments.length > 0 ? (
               <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {confirmedCommitments.map((item) => (
-                  <div
-                    key={item.key}
-                    className="rounded-[20px] border border-[#232326] bg-[#0E0E10]/70 p-6 transition-colors hover:border-[#F07A1A]/50"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B]">
-                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                {confirmedCommitments.map((item, idx) => (
+                  <PremiumCard key={item.key} index={idx} tone="dark" radiusClass="rounded-[20px]">
+                    <div className="h-full rounded-[20px] border border-[#232326] bg-[#0E0E10]/70 p-6">
+                      <div className="premium-card-icon flex h-11 w-11 items-center justify-center rounded-full bg-[#F07A1A]/15 text-[#F7A23B]">
+                        <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-4 font-heading text-lg font-bold text-white">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-[#B9B3AC]">{item.description}</p>
                     </div>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#B9B3AC]">{item.description}</p>
-                  </div>
+                  </PremiumCard>
                 ))}
               </div>
             ) : (
@@ -112,23 +112,15 @@ export default function QualityCompliancePage() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {page.publisherStandards.items.map((item, idx) => (
-            <TileEntrance
-              key={item.title}
-              variant="E12"
-              index={idx}
-              direction={idx % 2 === 0 ? "left" : "right"}
-              stagger={0.1}
-            >
-              <TileHoverCard hover="H2" accentColor="#F07A1A" className="h-full rounded-[20px]">
-                <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-sm">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
-                    <PublisherStandardIcon index={idx} />
-                  </div>
-                  <h3 className="mt-5 font-heading text-lg font-bold text-[#17171A]">{item.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-[#5B5650]">{item.description}</p>
+            <PremiumCard key={item.title} index={idx} tone="light" radiusClass="rounded-[20px]">
+              <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6">
+                <div className="premium-card-icon flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                  <PublisherStandardIcon index={idx} />
                 </div>
-              </TileHoverCard>
-            </TileEntrance>
+                <h3 className="mt-5 font-heading text-lg font-bold text-[#17171A]">{item.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-[#5B5650]">{item.description}</p>
+              </div>
+            </PremiumCard>
           ))}
         </div>
       </Section>

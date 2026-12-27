@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { DarkPageHero } from "@/components/dark-page-hero";
 import { JsonLd } from "@/components/json-ld";
 import { PageTheme } from "@/components/page-theme";
+import { PremiumCard } from "@/components/motion/premium-card";
 import { MagneticButton } from "@/components/motion/index";
 import {
   BlueCursorRipple,
@@ -174,23 +175,15 @@ export default function ServicesPage() {
           </h3>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
             {page.cplSection.leadTypes.map((lt, idx) => (
-              <TileEntrance
-                key={lt.title}
-                variant="E12"
-                index={idx}
-                direction={idx % 2 === 0 ? "left" : "right"}
-                stagger={0.1}
-              >
-                <TileHoverCard hover="H4" accentColor="#F07A1A" className="h-full rounded-[20px]">
-                  <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-sm">
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
-                      <LeadTypeMicroIcon index={idx} />
-                    </div>
-                    <h4 className="font-heading text-lg font-bold text-[#17171A]">{lt.title}</h4>
-                    <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{lt.description}</p>
+              <PremiumCard key={lt.title} index={idx} tone="light" radiusClass="rounded-[20px]">
+                <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                    <LeadTypeMicroIcon index={idx} />
                   </div>
-                </TileHoverCard>
-              </TileEntrance>
+                  <h4 className="font-heading text-lg font-bold text-[#17171A]">{lt.title}</h4>
+                  <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{lt.description}</p>
+                </div>
+              </PremiumCard>
             ))}
           </div>
         </div>
@@ -326,23 +319,21 @@ export default function ServicesPage() {
 
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             {page.mediaBuying.items.map((item, idx) => (
-              <TileEntrance
+              <PremiumCard
                 key={item.title}
-                variant="E7"
                 index={idx}
-                stagger={0.08}
+                tone="light"
+                radiusClass="rounded-[20px]"
                 className={idx === 4 ? "sm:col-span-2" : ""}
               >
-                <TileHoverCard hover="H1" accentColor="#F07A1A" className="h-full rounded-[20px]">
-                  <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6 shadow-sm">
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
-                      <MediaBuyingMicroIcon index={idx} />
-                    </div>
-                    <h3 className="font-heading text-lg font-bold text-[#17171A]">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{item.description}</p>
+                <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-white p-6">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                    <MediaBuyingMicroIcon index={idx} />
                   </div>
-                </TileHoverCard>
-              </TileEntrance>
+                  <h3 className="font-heading text-lg font-bold text-[#17171A]">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{item.description}</p>
+                </div>
+              </PremiumCard>
             ))}
           </div>
         </div>
@@ -395,17 +386,15 @@ export default function ServicesPage() {
             <div className="p-8 lg:col-span-8">
               <div className="grid gap-4 sm:grid-cols-3">
                 {page.cpiSection.features.map((f, idx) => (
-                  <TileEntrance key={f.title} variant="E3" index={idx} stagger={0.1}>
-                    <TileHoverCard hover="H8" accentColor="#F07A1A" className="h-full rounded-[20px]">
-                      <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-[#FBF6F0] p-5">
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
-                          <CpiFeatureMicroIcon index={idx} />
-                        </div>
-                        <h3 className="font-heading text-base font-bold text-[#17171A]">{f.title}</h3>
-                        <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{f.description}</p>
+                  <PremiumCard key={f.title} index={idx} tone="light" radiusClass="rounded-[20px]">
+                    <div className="flex h-full flex-col rounded-[20px] border border-[#EFE4D8] bg-[#FBF6F0] p-5">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE6D0] text-[#DB6410]">
+                        <CpiFeatureMicroIcon index={idx} />
                       </div>
-                    </TileHoverCard>
-                  </TileEntrance>
+                      <h3 className="font-heading text-base font-bold text-[#17171A]">{f.title}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-[#5B5650]">{f.description}</p>
+                    </div>
+                  </PremiumCard>
                 ))}
               </div>
               <div className="mt-6">
