@@ -18,7 +18,7 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { PageTheme } from "@/components/page-theme";
-import { MagneticButton, ParallaxImage, RevealText } from "@/components/motion/index";
+import { MagneticButton, RevealText } from "@/components/motion/index";
 import {
   EmailFlyIcon,
   MetaSocialBurstIcon,
@@ -30,6 +30,7 @@ import {
   type HoverVariant,
 } from "@/components/motion/tiles";
 import { ReportingTrendCard } from "@/components/home/reporting-trend-card";
+import { HomeHeroVisual } from "@/components/home/hero-visual";
 import { FAQAccordion } from "@/components/sections";
 import { getAllVerticals, getHomePageContent } from "@/lib/content";
 import { getIcon } from "@/lib/icons";
@@ -74,50 +75,17 @@ export default function HomePage() {
 
   return (
     <PageTheme theme="home">
-      {/* 1. HERO (ink-950 background, orange glow, curved lines, slanted hero image with parallax) */}
+      {/* 1. HERO (ink-950 background, soft orange glow, static slanted hero visual on right) */}
       <section className="relative overflow-hidden bg-[#0E0E10] pb-14 pt-12 text-white sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-16">
-        {/* Soft warm orange glow */}
+        {/* Soft static orange glow blending smoothly into #0E0E10 with no hard edge */}
         <div
           aria-hidden="true"
-          className="orange-glow-breathe pointer-events-none absolute -right-24 -top-24 h-[520px] w-[520px] rounded-full blur-[120px]"
+          className="pointer-events-none absolute -right-40 -top-36 h-[680px] w-[760px]"
           style={{
-            background: "radial-gradient(circle, #F7A23B 0%, #E8661A 45%, transparent 72%)",
+            background:
+              "radial-gradient(ellipse at 65% 42%, rgba(240, 122, 26, 0.24) 0%, rgba(232, 102, 26, 0.1) 34%, rgba(14, 14, 16, 0) 70%)",
           }}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/4 h-[340px] w-[340px] rounded-full opacity-20 blur-[110px]"
-          style={{
-            background: "radial-gradient(circle, #F07A1A 0%, transparent 70%)",
-          }}
-        />
-        {/* Thin curved orange lines on the right */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 640"
-          fill="none"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
-        >
-          <path
-            d="M780 680C940 420 1120 180 1480 -40"
-            stroke="#F07A1A"
-            strokeOpacity="0.35"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M840 680C1010 430 1190 210 1480 30"
-            stroke="#F7A23B"
-            strokeOpacity="0.22"
-            strokeWidth="1"
-          />
-          <path
-            d="M720 680C890 440 1070 150 1460 -80"
-            stroke="#E8661A"
-            strokeOpacity="0.2"
-            strokeWidth="1"
-          />
-        </svg>
 
         <div className="relative mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
@@ -187,29 +155,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right column: Slanted/parallelogram hero image with orange glowing edge + slow parallax */}
-            <TileEntrance variant="E2" index={1} className="relative lg:col-span-6">
-              <div className="relative mx-auto max-w-[600px]">
-                {/* Orange glowing back frame */}
-                <div
-                  aria-hidden="true"
-                  className="hero-slant-frame orange-glow-breathe absolute -inset-1.5 bg-[linear-gradient(135deg,#F7A23B_0%,#E8661A_55%,transparent_100%)] blur-[10px]"
-                />
-                <div className="hero-slant-frame relative h-[300px] w-full overflow-hidden border border-[#F07A1A]/50 bg-[#17171A] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.75)] sm:h-[370px] lg:h-[420px]">
-                  <ParallaxImage
-                    src="/media/home-hero.webp"
-                    alt="Converz Media team collaborating under the glowing orange office logo"
-                    priority
-                    className="h-full w-full"
-                    imageClassName="object-cover object-center"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0E0E10]/30 via-transparent to-[#F07A1A]/10"
-                  />
-                </div>
-              </div>
-            </TileEntrance>
+            {/* Right column: Static slanted hero visual (no animation) */}
+            <div className="relative min-w-0 lg:col-span-6">
+              <HomeHeroVisual />
+            </div>
           </div>
         </div>
       </section>
