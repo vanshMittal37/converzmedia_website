@@ -2,14 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, Lock } from "lucide-react";
-import { submitPrelanderLeadAction } from "@/lib/actions/prelander";
-import type { FormActionState } from "@/lib/actions/email-utils";
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Lock } from "lucide-react";
+import { TurnstileWidget } from "@/components/turnstile-widget";
 import type { PrelanderContent } from "@/lib/schemas";
 import { getIcon } from "@/lib/icons";
 import { hexToRgba } from "@/lib/utils";
 
-const INITIAL_STATE: FormActionState = { status: "idle" };
 const UTM_KEYS = [
   "utm_source",
   "utm_medium",
@@ -36,12 +34,20 @@ function fireLeadEvent(slug: string) {
   }
 }
 
-export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) {
+export function PrelanderFunnel({
+  prelander,
+  turnstileSiteKey,
+}: {
+  prelander: PrelanderContent;
+  turnstileSiteKey?: string;
+}) {
   const storageKey = `cm_prelander_${prelander.slug}`;
-  const [state, formAction, isPending] = React.useActionState(
-    submitPrelanderLeadAction,
-    INITIAL_STATE
-  );
+  const [submitStatus, setSubmitStatus] = React.useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
+  const [honeypot, setHoneypot] = React.useState("");
+  const [turnstileToken, setTurnstileToken] = React.useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = React.useState(0);
+  const isPending = submitStatus === "submitting";
 
   const [started, setStarted] = React.useState(false);
   const [stepIndex, setStepIndex] = React.useState(0);
@@ -89,7 +95,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
 
   // Persist progress in sessionStorage
   React.useEffect(() => {
-    if (state.status === "success") {
+    if (submitStatus === "success") {
       try {
         window.sessionStorage.removeItem(storageKey);
       } catch {
@@ -106,7 +112,7 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
     } catch {
       // Ignore.
     }
-  }, [started, stepIndex, answers, storageKey, state.status, prelander.slug]);
+  }, [started, stepIndex, answers, storageKey, submitStatus, prelander.slug]);
 
   const totalSteps = prelander.steps.length;
   const currentStep = prelander.steps[stepIndex];
@@ -161,7 +167,84 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
     setStepIndex((prev) => Math.min(totalSteps - 1, prev + 1));
   }
 
-  if (state.status === "success") {
+  function resetTurnstile() {
+    setTurnstileToken("");
+    setTurnstileResetKey((prev) => prev + 1);
+  }
+
+  async function handleFinalSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitError(null);
+
+    if (!consentChecked) {
+      setSubmitStatus("error");
+      setSubmitError("Please agree to the consent terms before submitting.");
+      return;
+    }
+
+    const fullName = (answers.full_name ?? "").trim();
+    const email = (answers.email ?? "").trim();
+    const phone = (answers.phone ?? "").trim();
+
+    if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, "").length < 7) {
+      setSubmitStatus("error");
+      setSubmitError("Please go back and ensure your name, email, and phone number are valid.");
+      return;
+    }
+
+    if (turnstileSiteKey && !turnstileToken) {
+      setSubmitStatus("error");
+      setSubmitError("Please complete the security verification check before submitting.");
+      return;
+    }
+
+    setSubmitStatus("submitting");
+
+    try {
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType: "prelander",
+          data: {
+            slug: prelander.slug,
+            full_name: fullName,
+            email,
+            phone,
+            consent: true,
+            fax_number: honeypot,
+            turnstileToken,
+            answers,
+            utmParams,
+          },
+        }),
+      });
+
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || !result?.ok) {
+        setSubmitStatus("error");
+        setSubmitError(result?.message || "We could not submit your request right now. Please try again.");
+        resetTurnstile();
+        return;
+      }
+
+      setAnswers({});
+      setConsentChecked(false);
+      setHoneypot("");
+      resetTurnstile();
+      setSubmitStatus("success");
+    } catch {
+      setSubmitStatus("error");
+      setSubmitError("A network error occurred while submitting your request. Please try again.");
+      resetTurnstile();
+    }
+  }
+
+  if (submitStatus === "success") {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
         <div
@@ -433,21 +516,20 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                 </form>
               ) : (
                 /* Final Consent & Submit Step */
-                <form action={formAction} className="space-y-5">
-                  <input type="hidden" name="slug" value={prelander.slug} />
+                <form onSubmit={handleFinalSubmit} noValidate className="space-y-5">
                   {/* Honeypot */}
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="go_fax">Fax</label>
-                    <input id="go_fax" name="fax_number" type="text" tabIndex={-1} autoComplete="off" />
+                    <input
+                      id="go_fax"
+                      name="fax_number"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
                   </div>
-                  {/* Hidden answers */}
-                  {Object.entries(answers).map(([k, v]) => (
-                    <input key={k} type="hidden" name={k} value={v} />
-                  ))}
-                  {/* Hidden UTM & click IDs */}
-                  {Object.entries(utmParams).map(([k, v]) => (
-                    <input key={k} type="hidden" name={k} value={v} />
-                  ))}
 
                   <h2 className="font-heading text-2xl font-extrabold text-[#17171A]">
                     {currentStep?.question}
@@ -486,9 +568,21 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                     </span>
                   </label>
 
-                  {state.status === "error" && state.message && (
+                  {turnstileSiteKey && (
+                    <TurnstileWidget
+                      siteKey={turnstileSiteKey}
+                      theme="light"
+                      resetKey={turnstileResetKey}
+                      onVerify={(token) => setTurnstileToken(token)}
+                      onExpire={() => setTurnstileToken("")}
+                      onError={() => setTurnstileToken("")}
+                      className="pt-1"
+                    />
+                  )}
+
+                  {submitStatus === "error" && submitError && (
                     <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                      {state.message}
+                      {submitError}
                     </p>
                   )}
 
@@ -498,7 +592,11 @@ export function PrelanderFunnel({ prelander }: { prelander: PrelanderContent }) 
                     className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-base font-bold text-white shadow-md transition-opacity disabled:opacity-50"
                     style={{ backgroundColor: prelander.color }}
                   >
-                    <Lock className="h-4 w-4" aria-hidden="true" />
+                    {isPending ? (
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Lock className="h-4 w-4" aria-hidden="true" />
+                    )}
                     {isPending ? "Submitting..." : "Submit Request"}
                   </button>
 

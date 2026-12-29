@@ -16,5 +16,10 @@ export default function GoPersonalLoansPage() {
   const prelander = getPrelanderBySlug("personal-loans");
   if (!prelander) notFound();
 
-  return <PrelanderFunnel prelander={prelander} />;
+  return (
+    <PrelanderFunnel
+      prelander={prelander}
+      turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || undefined}
+    />
+  );
 }
