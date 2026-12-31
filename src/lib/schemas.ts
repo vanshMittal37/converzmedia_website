@@ -52,6 +52,8 @@ export const siteSchema = z.object({
   logoLight: z.string().min(1),
   logoIcon: z.string().min(1).optional(),
   favicon: z.string().min(1).optional(),
+  icon96: z.string().min(1).optional(),
+  icon192: z.string().min(1).optional(),
   icon512: z.string().min(1).optional(),
   appleTouchIcon: z.string().min(1).optional(),
   logoAlt: z.string().min(1),

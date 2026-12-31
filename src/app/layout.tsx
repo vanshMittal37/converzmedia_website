@@ -43,11 +43,19 @@ export function generateMetadata(): Metadata {
     description: site.seo.defaultDescription,
     icons: {
       icon: [
-        { url: site.favicon ?? "/media/favicon.ico" },
+        { url: site.favicon ?? "/favicon.ico", sizes: "any" },
+        { url: site.icon96 ?? "/media/icon-96.png", sizes: "96x96", type: "image/png" },
+        { url: site.icon192 ?? "/media/icon-192.png", sizes: "192x192", type: "image/png" },
         { url: site.icon512 ?? "/media/icon-512.png", sizes: "512x512", type: "image/png" },
       ],
-      shortcut: site.favicon ?? "/media/favicon.ico",
-      apple: [{ url: site.appleTouchIcon ?? "/media/apple-touch-icon.png", sizes: "180x180" }],
+      shortcut: site.favicon ?? "/favicon.ico",
+      apple: [
+        {
+          url: site.appleTouchIcon ?? "/media/apple-touch-icon.png",
+          sizes: "180x180",
+          type: "image/png",
+        },
+      ],
     },
     openGraph: {
       type: "website",
